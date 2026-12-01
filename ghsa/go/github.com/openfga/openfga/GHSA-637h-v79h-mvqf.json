@@ -1,0 +1,59 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-01T02:54:10Z",
+  "Package": {
+    "Ecosystem": "GO",
+    "Name": "github.com/openfga/openfga"
+  },
+  "Advisory": {
+    "DatabaseId": 544508,
+    "Id": "GSA_kwCzR0hTQS02MzdoLXY3OWgtbXZxZs4ACE78",
+    "GhsaId": "GHSA-637h-v79h-mvqf",
+    "References": [
+      {
+        "Url": "https://github.com/openfga/openfga/security/advisories/GHSA-637h-v79h-mvqf"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137181"
+      },
+      {
+        "Url": "https://github.com/openfga/openfga/commit/9b420733fc2ef7607e3287405ebaad144c90775e"
+      },
+      {
+        "Url": "https://github.com/openfga/openfga/releases/tag/v1.23.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-637h-v79h-mvqf"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-637h-v79h-mvqf"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-137181"
+      }
+    ],
+    "Description": "In OpenFGA, the Check or BatchCheck APIs, as well as ListObjects or StreamedListObjects with `--listObjects-pipeline-enabled=false`, could return incorrect results.\n\n### Preconditions\n\nThis applies if all of the following are true:\n\n1. An application uses Check, BatchCheck, or ListObjects/StreamedListObjects with `--listObjects-pipeline-enabled=false` to enforce access, and\n2. The authorization model contains a relation that (directly or through other relations) uses `and`, `or` or `but not`, and\n3. One of the following occurs:\n    - A request reaches its server-side deadline (`--request-timeout`, or `--listObjects-deadline` for ListObjects) before evaluation finishes. That request could return an incorrect result.\n    - Check query caching is enabled (`--check-query-cache-enabled`) and a Check is cancelled before it finishes due to a client cancellation, a deadline, or OpenFGA cancelling a branch once another branch has settled the result. The check could cache an incorrect result that later requests reuse.\n\n### Fix\n\nUpgrade to OpenFGA v1.23.0 or greater.\n\n### Acknowledgements\n\nOpenFGA would like to thank @andrewloux for the discovery, responsible disclosure, and remediation.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-01T02:54:09Z",
+    "Severity": "HIGH",
+    "Summary": "OpenFGA: Request timeouts can cause OpenFGA to grant unauthorized access",
+    "UpdatedAt": "2026-12-01T02:54:10Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.23.0"
+      },
+      "VulnerableVersionRange": "\u003e= 1.10.3, \u003c 1.23.0"
+    }
+  ]
+}

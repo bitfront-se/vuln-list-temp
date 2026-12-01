@@ -1,0 +1,62 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-01T00:37:14Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "codebase-memory-mcp"
+  },
+  "Advisory": {
+    "DatabaseId": 544486,
+    "Id": "GSA_kwCzR0hTQS12cGdoLWczamctZ2d4Oc4ACE7m",
+    "GhsaId": "GHSA-vpgh-g3jg-ggx9",
+    "References": [
+      {
+        "Url": "https://github.com/DeusData/codebase-memory-mcp/security/advisories/GHSA-vpgh-g3jg-ggx9"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-114494"
+      },
+      {
+        "Url": "https://github.com/DeusData/codebase-memory-mcp/pull/941"
+      },
+      {
+        "Url": "https://github.com/DeusData/codebase-memory-mcp/commit/e69e0844dbc1c737ebd3d17e97007d0f5cf16beb"
+      },
+      {
+        "Url": "https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.9.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-vpgh-g3jg-ggx9"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-vpgh-g3jg-ggx9"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-114494"
+      }
+    ],
+    "Description": "### Summary\n\nBefore 0.9.0 the Cypher parser did not bound the number of projection items in a `RETURN` or `WITH` clause, while the projection executors indexed fixed 32-element stack arrays with a loop bounded by the parsed count. A query with more than 32 projection items written through the `query_graph` tool wrote past those arrays. A related path read uninitialized stack slots when building result columns, even when no node matched.\n\n### Impact\n\nStack memory corruption in the server process from a single tool argument: a reliable crash, and potentially worse depending on layout. Reachable by any caller of `query_graph`, including an agent whose queries are influenced by untrusted content.\n\n### Patches\n\nFixed in stable 0.9.0. Projection counts are checked before execution. In the verified v0.12.1 release, RETURN is bounded to 32 items and WITH to 16 items; oversized clauses are rejected rather than silently truncated. Both projection-limit regressions passed in the release-source verification.\n\n### Workarounds\n\nUpgrade to a fixed release. codebase-memory-mcp recommends v0.12.1, which has been verified to contain this fix.\n\n### Credit\n\nReported privately by Aaron (@aaronjmars). codebase-memory-mcpthanks them for the thorough report and re-verification.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-01T00:37:12Z",
+    "Severity": "HIGH",
+    "Summary": "codebase-memory-mcp: Stack out-of-bounds write in query_graph via a RETURN or WITH clause with more than 32 items",
+    "UpdatedAt": "2026-12-01T00:37:14Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.8,
+      "VectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.9.0"
+      },
+      "VulnerableVersionRange": "\u003c 0.9.0"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-01T01:24:14Z",
+  "Package": {
+    "Ecosystem": "GO",
+    "Name": "github.com/google/go-eventlog"
+  },
+  "Advisory": {
+    "DatabaseId": 544493,
+    "Id": "GSA_kwCzR0hTQS1xOHIyLWg3YzUtMjl2cM4ACE7t",
+    "GhsaId": "GHSA-q8r2-h7c5-29vp",
+    "References": [
+      {
+        "Url": "https://github.com/golang/vulndb/issues/6893"
+      },
+      {
+        "Url": "https://github.com/google/go-eventlog/pull/31"
+      },
+      {
+        "Url": "https://github.com/google/go-eventlog/pull/39"
+      },
+      {
+        "Url": "https://github.com/google/go-eventlog/commit/1991f15bc4b01cffc4e329e9e532c1ae930ae5aa"
+      },
+      {
+        "Url": "https://github.com/google/go-eventlog/commit/b0628052fd1b55164cbaec071b0fb83d379a40f2"
+      },
+      {
+        "Url": "https://bschaatsbergen.com/posts/attacking-rats-verifiers-through-the-tcg-event-log"
+      },
+      {
+        "Url": "https://github.com/google/go-eventlog/releases/tag/v0.0.3"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-q8r2-h7c5-29vp"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-q8r2-h7c5-29vp"
+      }
+    ],
+    "Description": "In github.com/google/go-eventlog/tcg, Event exposes UntrustedType, which returns the raw event type header from the TCG event log without verifying that the event data matches its digest. Callers that dispatch on Event.UntrustedType after ParseAndReplay can be tricked by a modified event type field for events whose digests are not verified against EventData.\n\n-Note: The listed fix addresses an attacker-controlled unknown event type causing recursion or panic and denial of service.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-01T01:24:13Z",
+    "Severity": "HIGH",
+    "Summary": "Go Event Log: Denial of service through unknown event types",
+    "UpdatedAt": "2026-12-01T01:24:14Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.0.3-0.20261001001437-1991f15bc4b0"
+      },
+      "VulnerableVersionRange": "\u003c 0.0.3-0.20261001001437-1991f15bc4b0"
+    }
+  ]
+}
