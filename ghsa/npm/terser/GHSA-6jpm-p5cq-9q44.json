@@ -1,0 +1,71 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-01T18:35:14Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "terser"
+  },
+  "Advisory": {
+    "DatabaseId": 545006,
+    "Id": "GSA_kwCzR0hTQS02anBtLXA1Y3EtOXE0NM4ACFDu",
+    "GhsaId": "GHSA-6jpm-p5cq-9q44",
+    "References": [
+      {
+        "Url": "https://github.com/terser/terser/security/advisories/GHSA-6jpm-p5cq-9q44"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140012"
+      },
+      {
+        "Url": "https://github.com/terser/terser/commit/a63e814e816405e1d9cad106b1aeaa29c5c12bdc"
+      },
+      {
+        "Url": "https://github.com/terser/terser/commit/bab93bde6e2156cdd2fdd27eadc4dffd7362dee3"
+      },
+      {
+        "Url": "https://github.com/terser/terser/releases/tag/v4.8.2"
+      },
+      {
+        "Url": "https://github.com/terser/terser/releases/tag/v5.51.3"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-6jpm-p5cq-9q44"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-6jpm-p5cq-9q44"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-140012"
+      }
+    ],
+    "Description": "### Impact\n\nLeakage of user source code, which may include comments, constants with secret tokens, etc.\n\nWhen using Terser with an input sourcemap (sourceMap.content), and this input sourcemap has original source information (`sourcesContent`), Terser leaks this `sourcesContent` into the output, even when the user specified `includeSources: false` to opt-out.\n\n### Details\n\nTo help developers debug their JS applications, Terser's minify function reads and produces [source maps](https://developer.mozilla.org/en-US/docs/Glossary/Source_map).\n\nTo minify a JS file that has a corresponding source map, and generate a source map in turn, we call Terser's minify function like so:\n\n```js\nconst out = await minify(INPUTFILE, {\n    sourceMap: {\n        content: INPUTMAP,\n    },\n});\nout.map // output source map\n```\n\nSource maps may contain the content of files, in their `sourcesContent` property. Files which may include secrets.\n \nTerser shouldn't include `sourcesContent` by default, unless we pass `includeSources: true` under `sourceMap` options.\n\nBut it does include the `sourcesContent` of  the INPUTMAP even if `includeSources: false`, which is the leak we're discussing.\n\n### Patches\n\nThe problem will be patched in version `5.51.3`, and `4.8.2`.\n\n### Workarounds\n\nDo not use an input sourcemap (`sourceMap.content` option).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-01T18:35:11Z",
+    "Severity": "MODERATE",
+    "Summary": "Terser: Input sourcemap sourcesContent leaks, revealing input source code",
+    "UpdatedAt": "2026-12-01T18:35:14Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 5.3,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "5.51.3"
+      },
+      "VulnerableVersionRange": "\u003e= 5.0.0, \u003c 5.51.3"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.8.2"
+      },
+      "VulnerableVersionRange": "\u003c 4.8.2"
+    }
+  ]
+}

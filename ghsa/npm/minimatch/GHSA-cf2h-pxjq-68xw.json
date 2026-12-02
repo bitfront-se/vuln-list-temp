@@ -1,0 +1,56 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-01T18:00:16Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "minimatch"
+  },
+  "Advisory": {
+    "DatabaseId": 544926,
+    "Id": "GSA_kwCzR0hTQS1jZjJoLXB4anEtNjh4d84ACFCe",
+    "GhsaId": "GHSA-cf2h-pxjq-68xw",
+    "References": [
+      {
+        "Url": "https://github.com/isaacs/minimatch/security/advisories/GHSA-cf2h-pxjq-68xw"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140008"
+      },
+      {
+        "Url": "https://github.com/isaacs/minimatch/commit/8a26917fa43e2b865dd6017f7acf6ac2fd5190cd"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-cf2h-pxjq-68xw"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-cf2h-pxjq-68xw"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-140008"
+      }
+    ],
+    "Description": "**Summary.** `mergeRows()` (`src/index.ts` ~813-852, introduced in 2e1d896) iterates every part position and, for each row with a wildcard there, copies and joins the whole row to build a Map key. For a pattern made of many wildcard-only path parts this is quadratic in the number of parts, even with a single row. It runs in `new Minimatch`, so any uncached pattern pays it.\n\n**Measured** on 11.0.6 with a pattern of `*` parts joined by `/`: 1000 parts 22 ms, 2000 parts 72 ms, 4000 parts 190 ms, 8000 parts 805 ms (about 4× per doubling). Extrapolated to the 64 KB pattern limit (~32,000 parts), one compile blocks for roughly 13 s. A leading brace group of distinct words multiplies the rows and the cost.\n\n**Suggested fix.** Build merge keys incrementally (or hash per position) instead of joining the full row at each position, or skip merging when there is only one row; and count the work against `braceExpandMax` or a new limit.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-01T18:00:15Z",
+    "Severity": "HIGH",
+    "Summary": "minimatch: Quadratic compile time for long wildcard patterns (regression in 11.0.0 `mergeRows`)",
+    "UpdatedAt": "2026-12-01T18:00:16Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "11.0.7"
+      },
+      "VulnerableVersionRange": "\u003e= 11.0.0, \u003c= 11.0.6"
+    }
+  ]
+}

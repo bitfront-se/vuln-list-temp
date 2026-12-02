@@ -1,0 +1,68 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-01T19:02:49Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "vite"
+  },
+  "Advisory": {
+    "DatabaseId": 545011,
+    "Id": "GSA_kwCzR0hTQS1xcHByLXJ4cjQtampxMs4ACFDz",
+    "GhsaId": "GHSA-qppr-rxr4-jjq2",
+    "References": [
+      {
+        "Url": "https://github.com/vitejs/vite/security/advisories/GHSA-qppr-rxr4-jjq2"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140098"
+      },
+      {
+        "Url": "https://github.com/vitejs/vite/pull/23168"
+      },
+      {
+        "Url": "https://github.com/vitejs/vite/pull/24206"
+      },
+      {
+        "Url": "https://github.com/vitejs/vite/commit/a78fb8a28db01e83611120012bd5d1189bab68aa"
+      },
+      {
+        "Url": "https://github.com/vitejs/vite/commit/e258ce140eef64cf89ff38c410125abd8726f274"
+      },
+      {
+        "Url": "https://github.com/vitejs/vite/releases/tag/v8.4.0-beta.2"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-qppr-rxr4-jjq2"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-qppr-rxr4-jjq2"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-140098"
+      }
+    ],
+    "Description": "\u003e [!IMPORTANT]\n\u003e **This advisory only affects beta versions.**\n\n### Summary\n\nWith 8.4.0-beta.1, the contents of files that are outside [`server.fs.allow`](https://vite.dev/config/server-options#server-fs-allow) and not included in [`server.fs.deny`](https://vite.dev/config/server-options#server-fs-deny) can be returned to the browser.\n\n### Impact\n\nOnly apps that match the following conditions are affected:\n\n- explicitly exposes the Vite dev server to the network (using `--host` or [`server.host` config option](https://vitejs.dev/config/server-options.html#server-host))\n- the sensitive file exists is not specified by [server.fs.deny](https://vite.dev/config/server-options#server-fs-deny)\n- Uses v8.4.0-beta.1\n\n### Details\n\nIn 8.4.0-beta.1, a dev server can be made to serve any file outside `server.fs.allow` that is not matched by `server.fs.deny`, with two unauthenticated GET requests and no preconditions:\n\n1. `GET /@fs/\u003cabsolute-path\u003e?worker\u0026import`. The worker plugin generates a `WorkerWrapper` module whose body embeds the request-chosen path, and in doing so registers the absolute path in `config.environments.client.safeModulePaths`.\n2. `GET /@fs/\u003cabsolute-path\u003e` 200 with the file content. The safeModulePaths check short-circuits before the `fs.allow` check.\n\nOnly `server.fs.deny` matches keep working after registration. `?sharedworker\u0026import` triggers the same flow, and `?wasm` / `?init\u0026import` / `?source\u0026import` queries register `.wasm` files the same way.\n\nThis is new in 8.4. The poisoning write (`fileToDevUrl` → `safeModulePaths.addId`) was introduced by commit https://github.com/vitejs/vite/commit/e258ce140eef64cf89ff38c410125abd8726f274 (https://github.com/vitejs/vite/pull/23168).\n\n### PoC\n\nMinimal reproduction (two requests):\n\n```\n# 1) Before registration — correctly denied\nGET /@fs/etc/passwd\n-\u003e 403 Restricted (\"The request id /etc/passwd is outside...\")\n\n# 2) Register the path via the worker query\nGET /@fs/etc/passwd?worker\u0026import\n-\u003e 200\n-\u003e body: export default function WorkerWrapper(options) {\n     return new Worker(\"/@fs/etc/passwd?worker_file\u0026type=module\", ...)\n   }\n\n# 3) Read — now allowed\nGET /@fs/etc/passwd\n-\u003e 200 (text/javascript)\n-\u003e body: root:x:0:0:root:/root:/bin/bash daemon:x:1:1:daemon:...\n```",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-01T19:02:48Z",
+    "Severity": "MODERATE",
+    "Summary": "Vite [beta only]: files otuside `server.fs.allow` and not included in `server.fs.deny` can be served by two requests using `?worker`",
+    "UpdatedAt": "2026-12-01T19:02:49Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "8.4.0-beta.2"
+      },
+      "VulnerableVersionRange": "= 8.4.0-beta.1"
+    }
+  ]
+}

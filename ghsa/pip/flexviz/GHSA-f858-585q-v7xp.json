@@ -1,0 +1,61 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-01T17:41:16Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "flexviz"
+  },
+  "Advisory": {
+    "DatabaseId": 544922,
+    "Id": "GSA_kwCzR0hTQS1mODU4LTU4NXEtdjd4cM4ACFCa",
+    "GhsaId": "GHSA-f858-585q-v7xp",
+    "References": [
+      {
+        "Url": "https://github.com/flex-analytics/flexviz/security/advisories/GHSA-f858-585q-v7xp"
+      },
+      {
+        "Url": "https://github.com/maplibre/maplibre-gl-js/security/advisories/GHSA-jrc7-96c5-q579"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-85061"
+      },
+      {
+        "Url": "https://github.com/flex-analytics/flexviz/pull/105"
+      },
+      {
+        "Url": "https://github.com/flex-analytics/flexviz/commit/7476be755794e30ab0b40bebf3c84d8c37ab835d"
+      },
+      {
+        "Url": "https://github.com/flex-analytics/flexviz/releases/tag/v0.1.0b5"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-f858-585q-v7xp"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-f858-585q-v7xp"
+      }
+    ],
+    "Description": "### Impact\n\nFlexViz 0.1.0b1 to 0.1.0b4 load plotly.js 3.0.0, which bundles maplibre-gl 4.7.1. This maplibre-gl version has CVE-2026-85061: its attribution sanitizer can let an HTML event handler through.\n\nFlexViz passes the layout of each figure in a spec to Plotly unchanged. A crafted spec with a map figure can set an inline map style whose source attribution holds HTML. When a person opens such a spec, for example through a `/view` share URL or the Import button, script runs in their browser on the origin of the FlexViz server. No click is necessary.\n\nThe FlexViz server has no authentication. So the script can query the data sources registered on that server and send the results elsewhere. The attacker only needs the victim to open a link to a FlexViz server that the victim can reach, also on localhost or a trusted network.\n\n### Patches\n\nFlexViz 0.1.0b5 loads plotly.js 4.1.1, which bundles maplibre-gl 6.9.0 with the fix. Upgrade to 0.1.0b5 or later.\n\n### Workarounds\n\n```py\npip install flexviz==0.1.0b5\n```\n\nA more recent version can be used as well.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-01T17:41:14Z",
+    "Severity": "HIGH",
+    "Summary": "FlexViz: Cross-site scripting through a map style in a shared or imported dashboard spec",
+    "UpdatedAt": "2026-12-01T17:41:16Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 8.2,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.1.0b5"
+      },
+      "VulnerableVersionRange": "\u003e= 0.1.0b1, \u003c= 0.1.0b4"
+    }
+  ]
+}

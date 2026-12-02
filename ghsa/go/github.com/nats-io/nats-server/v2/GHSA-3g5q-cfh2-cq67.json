@@ -1,0 +1,71 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-01T21:20:08Z",
+  "Package": {
+    "Ecosystem": "GO",
+    "Name": "github.com/nats-io/nats-server/v2"
+  },
+  "Advisory": {
+    "DatabaseId": 545024,
+    "Id": "GSA_kwCzR0hTQS0zZzVxLWNmaDItY3E2N84ACFEA",
+    "GhsaId": "GHSA-3g5q-cfh2-cq67",
+    "References": [
+      {
+        "Url": "https://github.com/nats-io/nats-server/security/advisories/GHSA-3g5q-cfh2-cq67"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-58250"
+      },
+      {
+        "Url": "https://github.com/nats-io/nats-server/commit/8dcb26eaea78fdcbe96dbee5986d6019fd5cb94a"
+      },
+      {
+        "Url": "https://github.com/nats-io/nats-server/commit/fc5fe39177533e9dbdd651d2458285bfae1dde27"
+      },
+      {
+        "Url": "https://github.com/nats-io/nats-server/releases/tag/v2.11.17"
+      },
+      {
+        "Url": "https://github.com/nats-io/nats-server/releases/tag/v2.12.8"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-3g5q-cfh2-cq67"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-3g5q-cfh2-cq67"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-58250"
+      }
+    ],
+    "Description": "### Background\n\nNATS.io is a high performance open source pub-sub distributed communication technology, built for the cloud, on-premise, IoT and edge computing.\n\nThe NATS Server supports leafnode connections between servers.\n\n### Problem Description\n\nAn unauthenticated peer with network access to a leafnode listener with compression enabled could crash the server during the pre-authentication leafnode handshake.\n\nThe issue occurs after repeated leafnode `INFO` protocol messages before a leafnode connection had completed authentication and account setup. Certain state expected later in the handshake could be nil and then later dereferenced, causing a process panic.\n\n### Affected Versions\n\nVersions v2.12.7, v2.11.16 and below are vulnerable. The issue is fixed in v2.12.8 and v2.11.17.\n\n### Workarounds\n\nDisabling leafnode compression can mitigate the issue until fixed versions are deployed.\n\n### Resources\n\n * GHSA advisory: \u003chttps://github.com/nats-io/nats-server/security/advisories/GHSA-3g5q-cfh2-cq67\u003e\n * Credit: Koda Reef",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-01T21:20:07Z",
+    "Severity": "HIGH",
+    "Summary": "NATS Server: Denial of service via repeated pre-authentication leafnode INFO messages",
+    "UpdatedAt": "2026-12-01T21:20:08Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 8.6,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.12.8"
+      },
+      "VulnerableVersionRange": "\u003e= 2.12.0-RC.1, \u003c 2.12.8"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.11.17"
+      },
+      "VulnerableVersionRange": "\u003c 2.11.17"
+    }
+  ]
+}
