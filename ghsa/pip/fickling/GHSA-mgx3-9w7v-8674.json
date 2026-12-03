@@ -1,0 +1,58 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-02T22:43:27Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "fickling"
+  },
+  "Advisory": {
+    "DatabaseId": 369295,
+    "Id": "GSA_kwCzR0hTQS1tZ3gzLTl3N3YtODY3NM4ABaKP",
+    "GhsaId": "GHSA-mgx3-9w7v-8674",
+    "References": [
+      {
+        "Url": "https://github.com/trailofbits/fickling/security/advisories/GHSA-cffv-grgg-g429"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-14535"
+      },
+      {
+        "Url": "https://github.com/trailofbits/fickling/pull/278"
+      },
+      {
+        "Url": "https://github.com/trailofbits/fickling/commit/41ce7cb01edd97072994039574a2301ebb3f463d"
+      },
+      {
+        "Url": "https://github.com/trailofbits/fickling/releases/tag/v0.1.12"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-mgx3-9w7v-8674"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-mgx3-9w7v-8674"
+      }
+    ],
+    "Description": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-cffv-grgg-g429. This link is maintained to preserve external references.\n\n### Original Description\nIn Trail of Bits fickling versions up to and including 0.1.11, the UnsafeImportsML analysis pass unconditionally calls AnalysisContext.shorten_code(node) on every import node it inspects, regardless of whether the import is flagged as unsafe. This call registers the shortened code representation in the shared AnalysisContext.reported_shortened_code set. When the MLAllowlist analysis pass subsequently runs, it calls the same shorten_code() method, receives already_reported=True for every import, and executes a continue statement that skips its allowlist check entirely. This renders MLAllowlist dead code for all imports — it never evaluates whether an import is in the ML allowlist or not. The MLAllowlist pass was designed to catch imports of modules outside the known-safe ML ecosystem (torch, numpy, transformers, etc.) that slip past the UnsafeImports denylist. With MLAllowlist inoperative, any standard library module not in the UNSAFE_IMPORTS denylist can be invoked via pickle deserialization while fickling's check_safety() returns LIKELY_SAFE. The fickling.load() API chains check_safety() into pickle.loads() as an explicit security gate, meaning a LIKELY_SAFE verdict causes the payload to be deserialized and executed. The root cause is shared mutable state between independently-correct analysis passes — UnsafeImportsML works as designed in isolation, MLAllowlist works as designed in isolation, but the shared reported_shortened_code set causes UnsafeImportsML to poison MLAllowlist's deduplication logic.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-07-04T15:30:23Z",
+    "Severity": "HIGH",
+    "Summary": "Duplicate Advisory: Fickling MLAllowlist analysis can miss non-allowlisted imports",
+    "UpdatedAt": "2026-12-02T22:43:27Z",
+    "WithdrawnAt": "2026-12-02T22:43:24Z",
+    "CVSS": {
+      "Score": 8.8,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.1.12"
+      },
+      "VulnerableVersionRange": "\u003e= 0.1.4, \u003c 0.1.12"
+    }
+  ]
+}

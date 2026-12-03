@@ -1,0 +1,53 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-02T21:14:20Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@convex-dev/auth"
+  },
+  "Advisory": {
+    "DatabaseId": 546000,
+    "Id": "GSA_kwCzR0hTQS1jM3JnLWp3cTktMzIzM84ACFTQ",
+    "GhsaId": "GHSA-c3rg-jwq9-3233",
+    "References": [
+      {
+        "Url": "https://github.com/get-convex/convex-auth/security/advisories/GHSA-c3rg-jwq9-3233"
+      },
+      {
+        "Url": "https://github.com/convex/convex-auth/releases/tag/v0.0.95"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-c3rg-jwq9-3233"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-c3rg-jwq9-3233"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-141544"
+      }
+    ],
+    "Description": "### Impact\nApps using an Email or Phone OTP provider could allow an unauthenticated caller unlimited attempts at guessing a verification code.\n\nExposure depends on the length of the code the provider generates. Short numeric codes (fewer than 8 digits) are reachable by brute force within their lifetime; longer ones are much less so.\n\n### Patches\nUpgrading to v0.0.95 closes the attack vector with no further changes required.\n\n### Workarounds\nIf unable to patch, ensuring `generateVerificationToken` returns a minimum 8 digit code greatly reduces risk.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-02T21:14:18Z",
+    "Severity": "HIGH",
+    "Summary": "Convex Auth: Sign-in rate limiting bypass allows verification code brute force",
+    "UpdatedAt": "2026-12-02T21:14:20Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.4,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.0.95"
+      },
+      "VulnerableVersionRange": "\u003c 0.0.95"
+    }
+  ]
+}
