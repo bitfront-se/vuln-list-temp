@@ -1,0 +1,52 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-03T22:54:47Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "openssl-encrypt"
+  },
+  "Advisory": {
+    "DatabaseId": 410873,
+    "Id": "GSA_kwCzR0hTQS1xOWY2LXE2bTUtZjVoMs4ABkT5",
+    "GhsaId": "GHSA-q9f6-q6m5-f5h2",
+    "References": [
+      {
+        "Url": "https://github.com/jahlives/openssl_encrypt/security/advisories/GHSA-p9g8-wvh4-2jmx"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-74870"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/openssl-encrypt-before-hardware-pepper-information-disclosure"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-q9f6-q6m5-f5h2"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-q9f6-q6m5-f5h2"
+      }
+    ],
+    "Description": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-p9g8-wvh4-2jmx. This link is maintained to preserve external references.\n\n### Original Description\nopenssl_encrypt (pip) versions \u003c= 1.4.7 contain an information exposure vulnerability where the 'hsm fido2-test' and 'hsm onlykey-test' diagnostic commands unconditionally print the full derived hardware pepper as hex to stdout/stderr (crypt_cli.py, handle_hsm_command). The printed value can persist in terminal scrollback, session recordings, or CI logs. Impact is limited because the pepper is derived from a random per-invocation test salt and is salt-bound, so the leaked value cannot be used to decrypt real files. A related plugin issue logged raw prf_data outside the secret-redaction path. Fixed in 1.4.8 (and 1.5.0) by removing the hex dumps and routing plugin debug output through the redaction layer.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-08-17T12:32:21Z",
+    "Severity": "HIGH",
+    "Summary": "Duplicate Advisory: openssl-encrypt HSM diagnostics and debug logging expose hardware-derived data",
+    "UpdatedAt": "2026-12-03T22:54:47Z",
+    "WithdrawnAt": "2026-12-03T22:54:43Z",
+    "CVSS": {
+      "Score": 3.3,
+      "VectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.4.8"
+      },
+      "VulnerableVersionRange": "\u003c 1.4.8"
+    }
+  ]
+}

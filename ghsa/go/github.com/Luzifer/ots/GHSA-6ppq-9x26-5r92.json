@@ -1,0 +1,52 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-03T21:33:02Z",
+  "Package": {
+    "Ecosystem": "GO",
+    "Name": "github.com/Luzifer/ots"
+  },
+  "Advisory": {
+    "DatabaseId": 547315,
+    "Id": "GSA_kwCzR0hTQS02cHBxLTl4MjYtNXI5Ms4ACFnz",
+    "GhsaId": "GHSA-6ppq-9x26-5r92",
+    "References": [
+      {
+        "Url": "https://github.com/Luzifer/ots/security/advisories/GHSA-6ppq-9x26-5r92"
+      },
+      {
+        "Url": "https://github.com/Luzifer/ots/commit/035019e443819919190a0c1e4cd96e2ff33aa754"
+      },
+      {
+        "Url": "https://github.com/Luzifer/ots/releases#release-v1.21.8"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-6ppq-9x26-5r92"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-6ppq-9x26-5r92"
+      }
+    ],
+    "Description": "### Summary\n\nOTS allows clients to override the configured secret expiry through the `expire` query parameter on the secret creation endpoint. When a server is configured with a positive `SECRET_EXPIRY` value, sending `expire=0` bypasses the configured maximum TTL and creates a secret without an expiration time.\n\n### Impact\n\nAn unauthenticated remote attacker can create secrets that do not expire automatically, even when the instance operator configured a maximum secret lifetime through `SECRET_EXPIRY`.\n\nThis bypasses the configured retention policy for unread secrets. The secret is still removed when it is read successfully, but if it is never read, it can remain stored indefinitely.\n\nThe issue affects both Redis-backed and in-memory storage. In Redis, a zero expiration is passed to go-redis `Set`, which creates the key without an expiration. In the memory backend, zero duration similarly results in no expiry timestamp being set.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-03T21:32:59Z",
+    "Severity": "MODERATE",
+    "Summary": "OTS Expire override allows creation of non-expiring secrets despite configured maximum TTL",
+    "UpdatedAt": "2026-12-03T21:33:02Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 5.3,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.21.8"
+      },
+      "VulnerableVersionRange": "\u003c 1.21.8"
+    }
+  ]
+}
