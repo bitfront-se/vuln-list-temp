@@ -1,0 +1,62 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-04T22:19:19Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "filelock"
+  },
+  "Advisory": {
+    "DatabaseId": 548077,
+    "Id": "GSA_kwCzR0hTQS0yMndjLWo4YzktN2d4Z84ACFzt",
+    "GhsaId": "GHSA-22wc-j8c9-7gxg",
+    "References": [
+      {
+        "Url": "https://github.com/tox-dev/filelock/security/advisories/GHSA-22wc-j8c9-7gxg"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144395"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/pull/1096"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/commit/d7324f591a2532e28427dae342d73680cc4cf6e7"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/releases/tag/4.3.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-22wc-j8c9-7gxg"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-22wc-j8c9-7gxg"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-144395"
+      }
+    ],
+    "Description": "## Impact\n\nOn POSIX, another account with rename access in a shared, non-sticky lock directory can redirect a SQLite-backed `ReadWriteLock` operation to a file writable by the locking process. A cross-account overwrite was confirmed on Linux. The affected setup also required a victim-owned directory that the other account could previously read.\n\n## Affected version and mitigation\n\nThe confirmed affected release is filelock 4.2.12. Upgrade to 4.3.0 or later.\n\nFilelock now creates the final database link inside a fresh owner-only directory, verifies its permissions and requires the link to exist when SQLite opens it. Upgrade every process sharing the database before resuming operations. Until then, keep its parent writable only by the locking account or use a sticky shared parent. [Fix in PR #1096](https://github.com/tox-dev/filelock/pull/1096).\n\n## Credits\n\nOSS Scanner: ANT-2026-XYOWG885.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-04T22:19:18Z",
+    "Severity": "MODERATE",
+    "Summary": "filelock: ReadWriteLock can overwrite victim-owned files through a directory swap",
+    "UpdatedAt": "2026-12-04T22:19:19Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 4.4,
+      "VectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:H/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.3.0"
+      },
+      "VulnerableVersionRange": "\u003c 4.3.0"
+    }
+  ]
+}

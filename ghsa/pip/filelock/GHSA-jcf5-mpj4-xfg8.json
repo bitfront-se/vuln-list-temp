@@ -1,0 +1,62 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-04T21:37:57Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "filelock"
+  },
+  "Advisory": {
+    "DatabaseId": 548050,
+    "Id": "GSA_kwCzR0hTQS1qY2Y1LW1wajQteGZnOM4ACFzS",
+    "GhsaId": "GHSA-jcf5-mpj4-xfg8",
+    "References": [
+      {
+        "Url": "https://github.com/tox-dev/filelock/security/advisories/GHSA-jcf5-mpj4-xfg8"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144349"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/pull/973"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/commit/f000cc7dc095718273ae26c959072c0d9a50ff7d"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/releases/tag/4.3.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-jcf5-mpj4-xfg8"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-jcf5-mpj4-xfg8"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-144349"
+      }
+    ],
+    "Description": "## Impact\n\nOn POSIX, `ReadWriteLock` can remove empty directories from an unrelated directory owned by the locking account. This requires a shared parent without the sticky bit where another local account can rename directories. The confirmed impact is confined to empty directories.\n\n## Affected versions and fix\n\nVersions 4.2.1 through 4.2.12 are affected. Upgrade to filelock `4.3.0` or later. Cleanup verifies that it removed a link to the lock database before removing directories. An interrupted acquisition can leave an empty directory behind without blocking future acquisitions. [PR #973](https://github.com/tox-dev/filelock/pull/973)\n\n## Workaround\n\nUse a parent directory where untrusted accounts cannot rename entries.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-KHP4PR98).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-04T21:37:56Z",
+    "Severity": "MODERATE",
+    "Summary": "filelock: ReadWriteLock can remove unrelated empty directories",
+    "UpdatedAt": "2026-12-04T21:37:57Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 4.4,
+      "VectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.3.0"
+      },
+      "VulnerableVersionRange": "\u003e= 4.2.1, \u003c= 4.2.12"
+    }
+  ]
+}

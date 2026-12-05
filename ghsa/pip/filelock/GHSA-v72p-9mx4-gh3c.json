@@ -1,0 +1,62 @@
+{
+  "Severity": "LOW",
+  "UpdatedAt": "2026-12-04T22:40:24Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "filelock"
+  },
+  "Advisory": {
+    "DatabaseId": 548087,
+    "Id": "GSA_kwCzR0hTQS12NzJwLTlteDQtZ2gzY84ACFz3",
+    "GhsaId": "GHSA-v72p-9mx4-gh3c",
+    "References": [
+      {
+        "Url": "https://github.com/tox-dev/filelock/security/advisories/GHSA-v72p-9mx4-gh3c"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144352"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/pull/979"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/commit/2fa1dd6bf4341a78a511374e710bb2967ea28092"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/releases/tag/4.3.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-v72p-9mx4-gh3c"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-v72p-9mx4-gh3c"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-144352"
+      }
+    ],
+    "Description": "## Impact\n\nTwo `ReadWriteLock` callers can both acquire a write lock if the shared SQLite database advertises a write format that SQLite treats as read-only. Another account needs write access to the lock database.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. The lock rejects an unsupported SQLite write format before granting a hold. [PR #979](https://github.com/tox-dev/filelock/pull/979)\n\n## Workaround\n\nRestrict write access to the lock database and its directory to trusted participants.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-8CJFU5GI).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-04T22:40:23Z",
+    "Severity": "LOW",
+    "Summary": "filelock: ReadWriteLock write holds overlap on read-only SQLite header",
+    "UpdatedAt": "2026-12-04T22:40:24Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 3.6,
+      "VectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:L"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.3.0"
+      },
+      "VulnerableVersionRange": "\u003c 4.3.0"
+    }
+  ]
+}

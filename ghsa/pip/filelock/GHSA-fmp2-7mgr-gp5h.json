@@ -1,0 +1,62 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-04T22:51:31Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "filelock"
+  },
+  "Advisory": {
+    "DatabaseId": 548097,
+    "Id": "GSA_kwCzR0hTQS1mbXAyLTdtZ3ItZ3A1aM4ACF0B",
+    "GhsaId": "GHSA-fmp2-7mgr-gp5h",
+    "References": [
+      {
+        "Url": "https://github.com/tox-dev/filelock/security/advisories/GHSA-fmp2-7mgr-gp5h"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144334"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/pull/1036"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/commit/4f7a3d72f74157a638fa0a79dac45865f0cb8358"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/releases/tag/4.3.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-fmp2-7mgr-gp5h"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-fmp2-7mgr-gp5h"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-144334"
+      }
+    ],
+    "Description": "## Impact\n\nOn Windows, a local account allowed to create drive-root directories can influence the owner identity recorded by `SoftFileLock` and `MarkerSoftFileLock`, including for locks in a private directory. If the holder dies, later processes can mistake the dead owner's marker for a remote hold and leave the lock unavailable.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nWindows now skips the Linux PID-namespace probe. Use the native Windows `FileLock` where suitable. For an existing stranded marker, verify that the holder has exited before using `break_lock()`. A finite lifetime can also expire a live holder. [Fix in PR #1036](https://github.com/tox-dev/filelock/pull/1036)\n\n## Credits\n\nScan `filelock-20261116-009`; finding `ANT-2026-K9PQD1EN`.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-04T22:51:31Z",
+    "Severity": "MODERATE",
+    "Summary": "filelock: Planted Windows path prevents private soft-lock recovery",
+    "UpdatedAt": "2026-12-04T22:51:31Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 4.7,
+      "VectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.3.0"
+      },
+      "VulnerableVersionRange": "\u003c 4.3.0"
+    }
+  ]
+}

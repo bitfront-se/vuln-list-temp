@@ -1,0 +1,62 @@
+{
+  "Severity": "LOW",
+  "UpdatedAt": "2026-12-04T22:42:52Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "filelock"
+  },
+  "Advisory": {
+    "DatabaseId": 548091,
+    "Id": "GSA_kwCzR0hTQS02OXJ2LTlneHctcjJqaM4ACFz7",
+    "GhsaId": "GHSA-69rv-9gxw-r2jh",
+    "References": [
+      {
+        "Url": "https://github.com/tox-dev/filelock/security/advisories/GHSA-69rv-9gxw-r2jh"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144351"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/pull/975"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/commit/dc52a59fe437d6470e24127759af30a0952bab6a"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/releases/tag/4.3.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-69rv-9gxw-r2jh"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-69rv-9gxw-r2jh"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-144351"
+      }
+    ],
+    "Description": "## Impact\n\nDuring stale-marker recovery, `SoftFileLock` can admit two holders if another account can create entries in a shared sticky lock directory. This requires a POSIX filesystem that supports atomic name exchange. An affected caller can enter a critical section while its peer still holds the lock.\n\n## Affected versions and fix\n\nVersions 4.2.1 through 4.2.12 are affected. Upgrade to filelock `4.3.0` or later. Recovery keeps foreign-owned records away from the public lock path. [PR #975](https://github.com/tox-dev/filelock/pull/975)\n\n## Workaround\n\nKeep the lock in a directory writable only by trusted participants.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-5VU02NND).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-04T22:42:51Z",
+    "Severity": "LOW",
+    "Summary": "filelock: SoftFileLock recovery can admit two holders through a foreign-owned record",
+    "UpdatedAt": "2026-12-04T22:42:52Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 3.6,
+      "VectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:L"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.3.0"
+      },
+      "VulnerableVersionRange": "\u003e= 4.2.1, \u003c= 4.2.12"
+    }
+  ]
+}

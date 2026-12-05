@@ -1,0 +1,62 @@
+{
+  "Severity": "LOW",
+  "UpdatedAt": "2026-12-04T22:43:15Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "filelock"
+  },
+  "Advisory": {
+    "DatabaseId": 548092,
+    "Id": "GSA_kwCzR0hTQS14M2Y0LWczcTYtZjk4Nc4ACFz8",
+    "GhsaId": "GHSA-x3f4-g3q6-f985",
+    "References": [
+      {
+        "Url": "https://github.com/tox-dev/filelock/security/advisories/GHSA-x3f4-g3q6-f985"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144386"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/pull/982"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/commit/184931a64dd221e68f41586bcab91a2f9e59b419"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/releases/tag/4.3.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-x3f4-g3q6-f985"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-x3f4-g3q6-f985"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-144386"
+      }
+    ],
+    "Description": "## Impact\n\nA `SoftReadWriteLock` heartbeat can overwrite the beginning of an unrelated file with holder-record data. This requires a shared directory where another account can rename entries and a filesystem that reuses inode numbers. The overwrite was confirmed on ext4.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. The heartbeat verifies the holder token on the open descriptor before writing. A mismatch marks the hold as lost. The fix does not protect a lock directory that another account can replace. [PR #982](https://github.com/tox-dev/filelock/pull/982)\n\n## Workaround\n\nKeep the lock and its records in a directory where only trusted accounts can rename entries.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-CC0VMGLC).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-04T22:43:14Z",
+    "Severity": "LOW",
+    "Summary": "filelock: SoftReadWriteLock heartbeat overwrites victim-owned files after inode reuse",
+    "UpdatedAt": "2026-12-04T22:43:15Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 2.5,
+      "VectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.3.0"
+      },
+      "VulnerableVersionRange": "\u003c 4.3.0"
+    }
+  ]
+}

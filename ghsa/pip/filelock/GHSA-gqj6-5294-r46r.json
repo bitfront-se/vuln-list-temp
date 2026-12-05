@@ -1,0 +1,62 @@
+{
+  "Severity": "LOW",
+  "UpdatedAt": "2026-12-04T22:50:05Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "filelock"
+  },
+  "Advisory": {
+    "DatabaseId": 548094,
+    "Id": "GSA_kwCzR0hTQS1ncWo2LTUyOTQtcjQ2cs4ACFz-",
+    "GhsaId": "GHSA-gqj6-5294-r46r",
+    "References": [
+      {
+        "Url": "https://github.com/tox-dev/filelock/security/advisories/GHSA-gqj6-5294-r46r"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144381"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/pull/978"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/commit/f028e2bea5e8c45c47b30a9c33ec38b015d5da22"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/releases/tag/4.3.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-gqj6-5294-r46r"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-gqj6-5294-r46r"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-144381"
+      }
+    ],
+    "Description": "## Impact\n\nIn a group-writable directory without the sticky bit, `StrictSoftFileLock` can mistake an unrelated directory owned by the locking account for its coordination directory. It can change that directory's permissions and create a claims directory inside it, disrupting access for other users.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. The lock checks the claims directory and its entries before changing permissions. [PR #978](https://github.com/tox-dev/filelock/pull/978)\n\n## Workaround\n\nUse a trusted parent directory where other accounts cannot rename entries.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-8ERL4V7J).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-04T22:50:04Z",
+    "Severity": "LOW",
+    "Summary": "filelock: Strict soft lock can chmod unrelated directory",
+    "UpdatedAt": "2026-12-04T22:50:05Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 3.6,
+      "VectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:L"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.3.0"
+      },
+      "VulnerableVersionRange": "\u003c 4.3.0"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "Severity": "LOW",
+  "UpdatedAt": "2026-12-04T22:50:37Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "filelock"
+  },
+  "Advisory": {
+    "DatabaseId": 548095,
+    "Id": "GSA_kwCzR0hTQS03bXg2LThxdmgtcHZjNM4ACFz_",
+    "GhsaId": "GHSA-7mx6-8qvh-pvc4",
+    "References": [
+      {
+        "Url": "https://github.com/tox-dev/filelock/security/advisories/GHSA-7mx6-8qvh-pvc4"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144382"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/pull/977"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/releases/tag/4.3.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-7mx6-8qvh-pvc4"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-7mx6-8qvh-pvc4"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-144382"
+      }
+    ],
+    "Description": "## Impact\n\nA Linux user namespace can report the same overflow UID for unrelated host accounts. When the namespace shares a sticky lock directory with the host, `SoftReadWriteLock` can accept another account's protocol tree as trusted and admit a reader while a writer holds the lock.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. The ownership check rejects an ambiguous overflow UID instead of treating matching numeric IDs as proof of ownership. [PR #977](https://github.com/tox-dev/filelock/pull/977)\n\n## Workaround\n\nUse a lock directory with a verified, mapped owner where untrusted accounts cannot supply or replace the protocol tree.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-50TKW02X).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-04T22:50:36Z",
+    "Severity": "LOW",
+    "Summary": "filelock: Linux overflow UID can admit attacker-owned lock trees",
+    "UpdatedAt": "2026-12-04T22:50:37Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 3.6,
+      "VectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:L"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.3.0"
+      },
+      "VulnerableVersionRange": "\u003c 4.3.0"
+    }
+  ]
+}

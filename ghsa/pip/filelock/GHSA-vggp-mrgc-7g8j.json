@@ -1,0 +1,62 @@
+{
+  "Severity": "LOW",
+  "UpdatedAt": "2026-12-04T22:41:09Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "filelock"
+  },
+  "Advisory": {
+    "DatabaseId": 548089,
+    "Id": "GSA_kwCzR0hTQS12Z2dwLW1yZ2MtN2c4as4ACFz5",
+    "GhsaId": "GHSA-vggp-mrgc-7g8j",
+    "References": [
+      {
+        "Url": "https://github.com/tox-dev/filelock/security/advisories/GHSA-vggp-mrgc-7g8j"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144385"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/pull/980"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/commit/2ed77b40eda2bc7fbd0e14a5cad175295f4973b6"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/releases/tag/4.3.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-vggp-mrgc-7g8j"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-vggp-mrgc-7g8j"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-144385"
+      }
+    ],
+    "Description": "## Impact\n\nTwo `ReadWriteLock` callers can both enter write critical sections if another account can modify their shared SQLite lock database. The overlap can occur when the database changes to write-ahead logging (WAL) while acquisition is waiting.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. After beginning the transaction, the lock checks SQLite's active journal mode and refuses a WAL transaction. [PR #980](https://github.com/tox-dev/filelock/pull/980)\n\n## Workaround\n\nRestrict write access to the lock database and its directory to trusted participants.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-HQPO34NX).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-04T22:41:08Z",
+    "Severity": "LOW",
+    "Summary": "filelock: ReadWriteLock write holds overlap after WAL header race",
+    "UpdatedAt": "2026-12-04T22:41:09Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 3.6,
+      "VectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:L"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.3.0"
+      },
+      "VulnerableVersionRange": "\u003c 4.3.0"
+    }
+  ]
+}

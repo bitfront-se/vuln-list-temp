@@ -1,0 +1,62 @@
+{
+  "Severity": "LOW",
+  "UpdatedAt": "2026-12-04T22:44:04Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "filelock"
+  },
+  "Advisory": {
+    "DatabaseId": 548093,
+    "Id": "GSA_kwCzR0hTQS1oang4LTgzajQtOXgzcc4ACFz9",
+    "GhsaId": "GHSA-hjx8-83j4-9x3q",
+    "References": [
+      {
+        "Url": "https://github.com/tox-dev/filelock/security/advisories/GHSA-hjx8-83j4-9x3q"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144353"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/pull/976"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/commit/4c4010fc87a432a903c2ea8a2766d9b6f4a66000"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/releases/tag/4.3.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-hjx8-83j4-9x3q"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-hjx8-83j4-9x3q"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-144353"
+      }
+    ],
+    "Description": "## Impact\n\nA `ReadWriteLock` database can retain an untrusted SQLite journal after its directory changes from shared to private. Opening the database can delete an unrelated file that the locking account has permission to read and remove. Changing directory permissions does not remove existing journals.\n\n## Affected versions and fix\n\nThe confirmed affected version is 4.2.12. Upgrade to filelock `4.3.0` or later. When SQLite side files are present, the lock opens the database through a private hard link. [PR #976](https://github.com/tox-dev/filelock/pull/976)\n\n## Workaround\n\nBefore upgrading, use a fresh private lock directory and database. Coordinate the move with all participants while no lock is held.\n\n## Credits\n\nReported by OSS Scanner (ANT-2026-J39GB53S).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-04T22:44:03Z",
+    "Severity": "LOW",
+    "Summary": "filelock: ReadWriteLock can delete a private file from a leftover SQLite journal",
+    "UpdatedAt": "2026-12-04T22:44:04Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 3.3,
+      "VectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:N/I:L/A:L"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.3.0"
+      },
+      "VulnerableVersionRange": "\u003c 4.3.0"
+    }
+  ]
+}

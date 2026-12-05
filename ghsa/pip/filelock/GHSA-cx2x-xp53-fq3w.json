@@ -1,0 +1,62 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-04T21:41:47Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "filelock"
+  },
+  "Advisory": {
+    "DatabaseId": 548054,
+    "Id": "GSA_kwCzR0hTQS1jeDJ4LXhwNTMtZnEzd84ACFzW",
+    "GhsaId": "GHSA-cx2x-xp53-fq3w",
+    "References": [
+      {
+        "Url": "https://github.com/tox-dev/filelock/security/advisories/GHSA-cx2x-xp53-fq3w"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144335"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/pull/1031"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/commit/c427c56c6df5f95f5cf0ff9c075f76a775df1a0d"
+      },
+      {
+        "Url": "https://github.com/tox-dev/filelock/releases/tag/4.3.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-cx2x-xp53-fq3w"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-cx2x-xp53-fq3w"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-144335"
+      }
+    ],
+    "Description": "## Impact\n\nOn POSIX, an `AsyncReadWriteLock` constructor failure could prevent a forked child from resetting unrelated locks, including locks in private directories. The process had to retain the failed construction and then fork. A local account able to populate an optional lock path could cause the initial failure. Overlapping holds were demonstrated only when the child reused an active SQLite lock before exec, an unsupported operation.\n\n## Affected versions and mitigation\n\nConfirmed affected: `= 4.2.12`. Upgrade to `4.3.0`.\n\nThe wrapper now registers for fork cleanup after construction succeeds. Keep optional lock paths in trusted directories. On the affected release, restart the process before forking after a retained constructor failure. Children must still exec or exit before using an inherited active SQLite lock. [Fix in PR #1031](https://github.com/tox-dev/filelock/pull/1031)\n\n## Credits\n\nScan `filelock-20261116-009`; finding `ANT-2026-M5X2RGHK`.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-04T21:41:46Z",
+    "Severity": "MODERATE",
+    "Summary": "filelock: Failed async lock construction disables fork resets for other locks",
+    "UpdatedAt": "2026-12-04T21:41:47Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 4.7,
+      "VectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.3.0"
+      },
+      "VulnerableVersionRange": "\u003c 4.3.0"
+    }
+  ]
+}
