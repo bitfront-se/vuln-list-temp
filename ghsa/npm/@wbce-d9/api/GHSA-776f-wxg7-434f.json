@@ -1,0 +1,52 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-08T18:11:03Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@wbce-d9/api"
+  },
+  "Advisory": {
+    "DatabaseId": 550746,
+    "Id": "GSA_kwCzR0hTQS03NzZmLXd4ZzctNDM0Zs4ACGda",
+    "GhsaId": "GHSA-776f-wxg7-434f",
+    "References": [
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-776f-wxg7-434f"
+      },
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/pull/437"
+      },
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/commit/a6ec87c3b5057b5616a611169020f9ebdb1348d8"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-776f-wxg7-434f"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-776f-wxg7-434f"
+      }
+    ],
+    "Description": "\u003e Port of upstream [GHSA-jr94-gj3h-c8rf](https://github.com/advisories/GHSA-jr94-gj3h-c8rf) (CVE-2026-26185). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #437, released in `@wbce-d9/api` 12.7.0 and `@wbce/directus9` 12.0.22.\n\n### Summary\n\nA timing-based user enumeration vulnerability exists in the password reset functionality. When an invalid reset_url parameter is provided, the response time differs by approximately 500ms between existing and non-existing users, enabling reliable user enumeration.\n\n### Details\n\nThe password reset endpoint implements a timing protection mechanism to prevent user enumeration; however, URL validation executes before the timing protection is applied. This allows an attacker to distinguish between valid and invalid user accounts based on response timing differences.\n\n### Impact\n\nThis vulnerability violates user privacy and may facilitate targeted phishing attacks by allowing attackers to confirm the existence of user accounts.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-08T18:11:00Z",
+    "Severity": "MODERATE",
+    "Summary": "d9: Directus Vulnerable to User Enumeration via Password Reset Timing Attack",
+    "UpdatedAt": "2026-12-08T18:11:03Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 5.3,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "12.7.0"
+      },
+      "VulnerableVersionRange": "\u003c= 12.6.1"
+    }
+  ]
+}

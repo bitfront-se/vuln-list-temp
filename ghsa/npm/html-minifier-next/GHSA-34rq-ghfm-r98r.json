@@ -1,0 +1,59 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-08T21:16:12Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "html-minifier-next"
+  },
+  "Advisory": {
+    "DatabaseId": 552345,
+    "Id": "GSA_kwCzR0hTQS0zNHJxLWdoZm0tcjk4cs4ACG2Z",
+    "GhsaId": "GHSA-34rq-ghfm-r98r",
+    "References": [
+      {
+        "Url": "https://github.com/j9t/html-minifier-next/security/advisories/GHSA-34rq-ghfm-r98r"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104205"
+      },
+      {
+        "Url": "https://github.com/j9t/html-minifier-next/pull/319"
+      },
+      {
+        "Url": "https://github.com/j9t/html-minifier-next/commit/6727b949f88d9b67dcf580483ca7149f82ea134d"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-34rq-ghfm-r98r"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-34rq-ghfm-r98r"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-104205"
+      }
+    ],
+    "Description": "### Impact\n\nJSON script content is minified by round-tripping it through `JSON.parse()`/`JSON.stringify()`. `JSON.stringify()` writes `\u003c` and `/` literally, so any `\\u003C` escaping in the source is lost.\n\nFrameworks seem to add that escaping (Nuxt, Next.js, and JSON-LD generators) precisely so that a nested `\u003c/script\u003e` inside the data cannot terminate the container, and such payloads routinely carry user-supplied content. Removing it lets the payload break out of its `\u003cscript\u003e` element and become live DOM—including a second, executing `\u003cscript\u003e`. The output still passes HTML validation, so nothing downstream catches it.\n\nRecognized JSON script types are affected: `application/json`, `application/ld+json`, `application/manifest+json`, `application/vnd.geo+json`, `application/problem+json`, `application/merge-patch+json`, `application/json-patch+json`, `importmap`, and `speculationrules`.\n\nMinification is applied automatically, with no option to disable it, so no configuration is required to be affected.\n\n### Repro\n\nTested with HTML Minifier Next 7.5.1 on Node 24.18.\n\n```js\nimport { minify } from 'html-minifier-next'\n\nconst html = '\u003c!DOCTYPE html\u003e\u003chtml lang=\"en\"\u003e\u003chead\u003e\u003ctitle\u003et\u003c/title\u003e\u003c/head\u003e\u003cbody\u003e'\n  + '\u003cscript type=\"application/json\"\u003e'\n  + '{\"c\":\"\\\\u003Cscript\u003ealert(1)\\\\u003C\\\\u002Fscript\u003e\\\\u003Cp\u003einjected\\\\u003C\\\\u002Fp\u003e\"}'\n  + '\u003c/script\u003e\u003cp\u003ereal\u003c/p\u003e\u003c/body\u003e\u003c/html\u003e'\n\nconsole.log(await minify(html, {}))\n```\n\nExpected: the JSON content is left as-is apart from whitespace.\n\nActual: the escapes are decoded, so the output contains a literal `\u003c/script\u003e`:\n\n```html\n\u003cscript type=\"application/json\"\u003e{\"c\":\"\u003cscript\u003ealert(1)\u003c/script\u003e\u003cp\u003einjected\u003c/p\u003e\"}\u003c/script\u003e\n```\n\nThat literal `\u003c/script\u003e` ends the script element. Parsing the output confirms two `\u003cp\u003e` elements where the input had one, the second having escaped the payload.\n\n### Patches\n\nFixed in 7.5.2 by re-escaping after stringifying:\n\n```js\nJSON.stringify(JSON.parse(text)).replace(/\u003c/g, '\\\\u003C')\n```\n\nThe parsed value is unchanged (`\u003c` and `\\u003C` are the same character to a JSON parser), and payloads without markup come out byte-identical.\n\n### Workarounds\n\nNone for affected versions—JSON script minification is unconditional. Upgrade to 7.5.2.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-08T21:16:09Z",
+    "Severity": "MODERATE",
+    "Summary": "HTML Minifier Next: JSON script minification decodes `\\u003C` escapes, allowing payload breakout from `\u003cscript\u003e`",
+    "UpdatedAt": "2026-12-08T21:16:12Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.1,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "7.5.2"
+      },
+      "VulnerableVersionRange": "\u003e= 4.6.0, \u003c 7.5.2"
+    }
+  ]
+}

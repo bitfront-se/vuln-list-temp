@@ -1,0 +1,49 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-08T16:31:53Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@wbce-d9/api"
+  },
+  "Advisory": {
+    "DatabaseId": 550736,
+    "Id": "GSA_kwCzR0hTQS14aGdqLXg0bWotNmM5M84ACGdQ",
+    "GhsaId": "GHSA-xhgj-x4mj-6c93",
+    "References": [
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-xhgj-x4mj-6c93"
+      },
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/commit/cd9638dbf8b3f911aca3f1aaf57dca32027cf661"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-xhgj-x4mj-6c93"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-xhgj-x4mj-6c93"
+      }
+    ],
+    "Description": "### Summary\nThe URL import feature validates the target IP against a deny list before fetching. The\nDNS-rebinding vector (CVE-2023-26492) is mitigated because the actual connected socket\nIP is re-checked. However the default deny list only contains `0.0.0.0` and\n`169.254.169.254`, so RFC1918, CGNAT and IPv6 ranges are reachable out of the box, there\nis no allowlist, and no redirect limit is configured. An authenticated user with import\npermission can reach internal services and read their responses (full-read SSRF).\n\n### Details\n- `api/src/services/files.ts:274-278`: `importOne` fetches the user URL via axios.\n- `api/src/request/request-interceptor.ts:16-28`: resolves the hostname and calls\n  `validateIP` before the request.\n- `api/src/request/response-interceptor.ts:5`: re-validates the real\n  `config.request.socket.remoteAddress` (this is what defeats the CVE-2023-26492\n  rebinding vector).\n- `api/src/request/validate-ip.ts:39-81`: only for a `0.0.0.0` entry are loopback and\n  local interfaces added; other private ranges are not blocked unless explicitly listed.\n- `api/src/env.ts:308`: default `IMPORT_IP_DENY_LIST: ['0.0.0.0', '169.254.169.254']`.\n- No `maxRedirects`/`followRedirects` is set anywhere (search negative), so axios\n  follows up to 21 redirects; intermediate hops do not pass the request interceptor, and\n  there is no explicit protocol allowlist.\n\n### PoC\nAs a user with create permission on `directus_files`:\n```\nPOST /files/import\nContent-Type: application/json\n\n{ \"url\": \"http://10.0.0.5/internal-service\", \"data\": {} }\n```\nWith default configuration the request to the private-range host succeeds and the\nresponse is stored as a file, retrievable via `/assets`/`/files`.\n\n### Impact\nServer-side request forgery (CWE-918). Reach and read internal-network services from the\nserver. The specific CVE-2023-26492 rebinding-to-metadata vector is already mitigated;\nthis report covers the residual class weaknesses.\n\n**Suggested fix:** block RFC1918, CGNAT (100.64/10) and IPv6 private/loopback/link-local\nranges by default (or move to an allowlist model); cap and per-hop validate redirects;\nrestrict protocols to http/https.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-08T16:31:50Z",
+    "Severity": "MODERATE",
+    "Summary": "d9 SSRF via file import: default deny list does not cover private/IPv6 ranges; redirects are unbounded and not re-validated per hop",
+    "UpdatedAt": "2026-12-08T16:31:53Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "12.6.0"
+      },
+      "VulnerableVersionRange": "\u003c= 12.5.11"
+    }
+  ]
+}

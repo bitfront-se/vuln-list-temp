@@ -1,0 +1,62 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-08T16:32:21Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@mobilenext/mobile-mcp"
+  },
+  "Advisory": {
+    "DatabaseId": 550737,
+    "Id": "GSA_kwCzR0hTQS03ZmN2LTRocjYtNTRmd84ACGdR",
+    "GhsaId": "GHSA-7fcv-4hr6-54fw",
+    "References": [
+      {
+        "Url": "https://github.com/mobile-next/mobile-mcp/security/advisories/GHSA-7fcv-4hr6-54fw"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-108391"
+      },
+      {
+        "Url": "https://github.com/mobile-next/mobile-mcp/pull/306"
+      },
+      {
+        "Url": "https://github.com/mobile-next/mobile-mcp/commit/f223952d389910675a3db598cf5424520abbfc35"
+      },
+      {
+        "Url": "https://github.com/mobile-next/mobile-mcp/releases/tag/0.0.51"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-7fcv-4hr6-54fw"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-7fcv-4hr6-54fw"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-108391"
+      }
+    ],
+    "Description": "## Summary\n\nWhen mobile-mcp was started in SSE mode (`--port`), the Express server bound to all network interfaces (0.0.0.0) with no authentication or access controls. Any machine on the same network could connect and invoke every MCP tool, including installing apps, taking screenshots, typing arbitrary text and opening URLs on any attached mobile device.\n\nSSE mode was opt-in via `--port`; the default stdio transport was not affected.\n\n## Details\n\n`app.listen(port, callback)` was called without a host, so Express bound to `0.0.0.0` while the log message printed `localhost`. The `/mcp` endpoints had no middleware: no API key, bearer token, CORS restriction or IP allowlist.\n\n```typescript\napp.listen(port, () =\u003e {\n    error(`mobile-mcp ${getAgentVersion()} sse server listening on http://localhost:${port}/mcp`);\n});\n```\n\n## PoC\n\n```bash\n# mobile-mcp started with: npx @mobilenext/mobile-mcp --port 3000\n# from any machine on the same network:\ncurl -N http://\u003ctarget-ip\u003e:3000/mcp\ncurl -X POST \"http://\u003ctarget-ip\u003e:3000/mcp\" -H \"Content-Type: application/json\" \\\n  -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"mobile_take_screenshot\",\"arguments\":{\"device\":\"\u003cdevice-id\u003e\"}}}'\n```\n\n## Impact\n\nAn attacker on the same network as a developer running mobile-mcp in SSE mode could, without credentials, capture screenshots of attached devices, install arbitrary apps, inject keystrokes and open attacker-controlled URLs.\n\n## Fix\n\nFixed in 0.0.51 (#306): `--port` was replaced by `--listen [host:]port`, which binds to `localhost` by default, and optional Bearer authentication was added via `MOBILEMCP_AUTH`. The SSE transport has since been replaced by Streamable HTTP.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-08T16:32:18Z",
+    "Severity": "HIGH",
+    "Summary": "Mobile Next: HTTP server mode is reachable from the network without authentication",
+    "UpdatedAt": "2026-12-08T16:32:21Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.0.51"
+      },
+      "VulnerableVersionRange": "\u003c 0.0.51"
+    }
+  ]
+}

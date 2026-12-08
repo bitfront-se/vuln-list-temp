@@ -1,0 +1,49 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-08T16:13:14Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@wbce-d9/api"
+  },
+  "Advisory": {
+    "DatabaseId": 550735,
+    "Id": "GSA_kwCzR0hTQS1mNDJwLWZmcHEtamg1Y84ACGdP",
+    "GhsaId": "GHSA-f42p-ffpq-jh5c",
+    "References": [
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-f42p-ffpq-jh5c"
+      },
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/commit/e0655b1bf7b332620e22022d116deff1b163977b"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-f42p-ffpq-jh5c"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-f42p-ffpq-jh5c"
+      }
+    ],
+    "Description": "### Summary\nThe central login redirect validator only rejects targets starting with `//`. Targets using a backslash (`/\\evil.example`, `\\/evil.example`) are neither parseable as a URL nor start with `//`, so they are accepted as relative. Browsers normalize backslashes to slashes for special schemes, turning such a `Location` into a protocol-relative authority, i.e. an open redirect. Additionally the PUBLIC_URL comparison ignores the port. This validator is the only redirect guard on the SSO start routes, so the bypass propagates to them.\n\n### Details\nFile `api/src/utils/is-redirect-allowed-on-login.ts`:\n- Lines 23-31: for values that do not parse as a `URL`, only `startsWith('//')` is\n  checked; everything else is treated as an allowed relative path. Backslash variants\n  are not caught, and no test covers them\n  (`api/src/utils/is-redirect-allowed-on-login.test.ts` covers only `//example.com`\n  forms).\n- Lines 46-48: the allowlist/PUBLIC_URL comparison uses `protocol//hostname` only, so a\n  differing port (e.g. `https://cms.example.com:8443`) passes when\n  `PUBLIC_URL=https://cms.example.com`.\n\nCallers relying on this function: `saml.ts:135`, `oauth2.ts:172`, `openid.ts:206,248`.\n\n### PoC\nTrigger any SSO start route that echoes `redirect` into a server-side `Location`, with `?redirect=/\\evil.example`. The validator returns `true` (treated as relative), and the resulting `Location: /\\evil.example` is interpreted by the browser as `//evil.example`, i.e. a cross-origin redirect.\n\n### Impact\nOpen redirect (CWE-601) wherever this validator is the sole guard, in particular the SAML/OIDC/OAuth start routes. Enables trusted-domain phishing.\n\n**Suggested fix:** normalize or reject backslashes before the check; include the port in the PUBLIC_URL/allowlist comparison; add regression tests for backslash and protocol-relative variants.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-08T16:13:11Z",
+    "Severity": "MODERATE",
+    "Summary": "d9: `isRedirectAllowedOnLogin` bypass caused when backslash-prefixed targets are treated as relative; port is ignored in the PUBLIC_URL check",
+    "UpdatedAt": "2026-12-08T16:13:14Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 4.3,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "12.5.11"
+      },
+      "VulnerableVersionRange": "\u003c= 12.5.10"
+    }
+  ]
+}

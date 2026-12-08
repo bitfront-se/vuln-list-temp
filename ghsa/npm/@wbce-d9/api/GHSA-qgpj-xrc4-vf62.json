@@ -1,0 +1,58 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-08T23:03:45Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@wbce-d9/api"
+  },
+  "Advisory": {
+    "DatabaseId": 552487,
+    "Id": "GSA_kwCzR0hTQS1xZ3BqLXhyYzQtdmY2Ms4ACG4n",
+    "GhsaId": "GHSA-qgpj-xrc4-vf62",
+    "References": [
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-qgpj-xrc4-vf62"
+      },
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/pull/441"
+      },
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/commit/4e869043bb2c092d5aa0d6e893407f79fe5663d0"
+      },
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/releases/tag/v12.0.22"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-wxwm-3fxv-mrvx"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-qgpj-xrc4-vf62"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-qgpj-xrc4-vf62"
+      }
+    ],
+    "Description": "\u003e Port of upstream [GHSA-wxwm-3fxv-mrvx](https://github.com/advisories/GHSA-wxwm-3fxv-mrvx) (CVE-2026-35413). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #441, released in `@wbce-d9/api` 12.7.0 and `@wbce-d9/directus9` 12.0.22.\n\n## Summary\n\nWhen `GRAPHQL_INTROSPECTION=false` is configured, Directus correctly blocks standard GraphQL introspection queries (`__schema`, `__type`). However, the `server_specs_graphql` resolver on the `/graphql/system` endpoint returns an equivalent SDL representation of the schema and was not subject to the same restriction. This allowed the introspection control to be bypassed, exposing schema structure (collection names, field names, types, and relationships) to unauthenticated users at the public permission level, and to authenticated users at their permitted permission level.\n\n## Impact\n\nAdministrators who set `GRAPHQL_INTROSPECTION=false` to hide schema structure from clients would only be disabling introspection but did not disable schema output and equivalent schema information remained accessible via the SDL endpoint without authentication.\n\n## Credit\n\nThis vulnerability was discovered and reported by [bugbunny.ai](https://bugbunny.ai).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-08T23:03:43Z",
+    "Severity": "MODERATE",
+    "Summary": "d9 exposes GraphQL schema metadata when introspection is disabled",
+    "UpdatedAt": "2026-12-08T23:03:45Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 5.3,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "12.7.0"
+      },
+      "VulnerableVersionRange": "\u003c 12.7.0"
+    }
+  ]
+}

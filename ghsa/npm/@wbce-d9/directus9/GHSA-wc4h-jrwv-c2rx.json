@@ -1,0 +1,52 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-08T18:06:14Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@wbce-d9/directus9"
+  },
+  "Advisory": {
+    "DatabaseId": 550743,
+    "Id": "GSA_kwCzR0hTQS13YzRoLWpyd3YtYzJyeM4ACGdX",
+    "GhsaId": "GHSA-wc4h-jrwv-c2rx",
+    "References": [
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-wc4h-jrwv-c2rx"
+      },
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/pull/425"
+      },
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/commit/7e0403632d8c11d2d2bcba1b43aec432a6ed185d"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-wc4h-jrwv-c2rx"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-wc4h-jrwv-c2rx"
+      }
+    ],
+    "Description": "\u003e Port of upstream [GHSA-8jpw-gpr4-8cmh](https://github.com/advisories/GHSA-8jpw-gpr4-8cmh) (CVE-2025-64748). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #425, released in `@wbce-d9/api` 12.6.1, `@wbce-d9/directus9` 12.0.21.\n\n## Summary\n\nA vulnerability allows authenticated users to search concealed/sensitive fields when they have read permissions. While actual values remain masked (`****`), successful matches can be detected through returned records, enabling enumeration attacks on sensitive data.\n\n## Details\n\nThe system permits search operations on concealed fields in the `directus_users` collection, including `token`, `tfa_secret`, `password`. Matching records are returned with masked values, but their presence confirms the searched value exists.\n\nThe \"Recommended Defaults\" for \"App Access\" grant users full read permissions to their role/user records, inadvertently enabling them to search for any user's tokens, TFA secrets, and password hashes. Attackers can leverage known password hashes from breach databases to identify accounts with compromised passwords.\n\n# Impact\n\nThis vulnerability enables:\n- **Token enumeration** - Verification of valid authentication tokens\n- **Password hash matching** - Identification of accounts using known compromised passwords\n- **Information disclosure** - Confirmation of sensitive value existence without viewing actual data\n- **Increased attack surface** - Default permissions automatically expose all deployments using recommended settings\n\nThe risk is particularly high for password fields, where attackers can cross-reference publicly available hash databases to identify vulnerable accounts.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-08T18:06:11Z",
+    "Severity": "MODERATE",
+    "Summary": "d9: Directus' conceal fields are searchable if read permissions enabled",
+    "UpdatedAt": "2026-12-08T18:06:14Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "12.0.21"
+      },
+      "VulnerableVersionRange": "\u003c= 12.0.20"
+    }
+  ]
+}

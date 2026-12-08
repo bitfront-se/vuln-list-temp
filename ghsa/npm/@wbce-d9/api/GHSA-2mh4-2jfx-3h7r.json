@@ -1,0 +1,49 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-08T16:03:04Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@wbce-d9/api"
+  },
+  "Advisory": {
+    "DatabaseId": 550732,
+    "Id": "GSA_kwCzR0hTQS0ybWg0LTJqZngtM2g3cs4ACGdM",
+    "GhsaId": "GHSA-2mh4-2jfx-3h7r",
+    "References": [
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-2mh4-2jfx-3h7r"
+      },
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/commit/0f20df670"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-2mh4-2jfx-3h7r"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-2mh4-2jfx-3h7r"
+      }
+    ],
+    "Description": "### Summary\nThe response cache key is derived only from version, user, path and query. Share-token requests leave `user` as `null`, so anonymous requests, share-session requests and all public-role requests collapse onto the same cache key. With caching enabled, a response generated for one context can be served to another, disclosing data across trust boundaries.\n\n### Details\n- `api/src/utils/get-cache-key.ts:12`: the hashed object is `{ version, user, path, query }`.\n  There is no `role` and no share scope in the key.\n- `api/src/middleware/authenticate.ts` (JWT/share path): for share tokens, `user` is not\n  set (remains `null`), because `req.accountability.user` is only populated when\n  `payload.id` exists. Different roles and share scopes therefore hash to the same key\n  when the user id is null.\n- `api/src/middleware/cache.ts:22-51`: serves cached responses keyed by the above.\n\n### PoC\nWith `CACHE_ENABLED=true`:\n1. Have a request run under one context (e.g. a share session or a specific public-role\n   configuration) populate the cache for a given path+query.\n2. Issue the same path+query anonymously or under a different role whose accountability\n   also yields `user = null`.\n3. The cached response from the first context is returned, even though permissions\n   differ.\n\n### Impact\nSensitive information disclosure across trust boundaries via the cache (CWE-524, CWE-639). Conditional on `CACHE_ENABLED`.\n\n**Suggested fix:** include the role id and the share scope (and any accountability that affects permission filtering) in the cache key.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-08T16:03:02Z",
+    "Severity": "MODERATE",
+    "Summary": "d9: Response cache key omits role and share scope; anonymous, share and public-role requests can share cached responses",
+    "UpdatedAt": "2026-12-08T16:03:04Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 5.9,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "12.5.9"
+      },
+      "VulnerableVersionRange": "\u003c 12.5.9"
+    }
+  ]
+}

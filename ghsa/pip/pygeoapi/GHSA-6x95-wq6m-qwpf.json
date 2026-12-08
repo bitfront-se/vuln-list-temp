@@ -1,0 +1,65 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-08T18:35:03Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "pygeoapi"
+  },
+  "Advisory": {
+    "DatabaseId": 551263,
+    "Id": "GSA_kwCzR0hTQS02eDk1LXdxNm0tcXdwZs4ACGlf",
+    "GhsaId": "GHSA-6x95-wq6m-qwpf",
+    "References": [
+      {
+        "Url": "https://github.com/geopython/pygeoapi/security/advisories/GHSA-6x95-wq6m-qwpf"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-77576"
+      },
+      {
+        "Url": "https://github.com/geopython/pygeoapi/pull/2391"
+      },
+      {
+        "Url": "https://github.com/geopython/pygeoapi/commit/4d465396efd5b9acb04396868d74f01d92335f3a"
+      },
+      {
+        "Url": "https://github.com/geopython/pygeoapi/commit/b96765c9d49945bf3c265fe37dcae5dd343e2be7"
+      },
+      {
+        "Url": "https://github.com/geopython/pygeoapi/releases/tag/0.23.5"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-6x95-wq6m-qwpf"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-6x95-wq6m-qwpf"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-77576"
+      }
+    ],
+    "Description": "### Impact\npygeoapi.provider.ogr.OGRProvider constructs `OGRLayer.SetAttributeFilter()` expressions by directly interpolating unescaped user input from OGC API - Features query parameters and item identifiers.  For SQLite/GeoPackage and relational database data sources, this allows SQL injection into the underlying database engine.\n\n### Patches\nThe issue has been patched in master branch and made available as part of the 0.23.5 release.\n\nThe commit/fix can be found in b96765c9d49945bf3c265fe37dcae5dd343e2be7\n\n### Workarounds\nUsers can safeguard existing applications by disabling collection based resources in their pygeoapi config which use the OGR feature provider defined with SQLite/GeoPackage and relational database data sources, until 0.23.5 can be installed and deployed.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-08T18:34:59Z",
+    "Severity": "HIGH",
+    "Summary": "pygeoapi: SQL Injection in OGRProvider via unescaped attribute filter values and item identifiers",
+    "UpdatedAt": "2026-12-08T18:35:03Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 8.2,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:L"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.23.5"
+      },
+      "VulnerableVersionRange": "\u003e= 0.23.0, \u003c 0.23.5"
+    }
+  ]
+}
