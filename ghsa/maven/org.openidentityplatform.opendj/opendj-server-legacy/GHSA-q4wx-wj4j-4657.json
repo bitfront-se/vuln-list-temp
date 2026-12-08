@@ -1,0 +1,59 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-07T22:41:53Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.openidentityplatform.opendj:opendj-server-legacy"
+  },
+  "Advisory": {
+    "DatabaseId": 550082,
+    "Id": "GSA_kwCzR0hTQS1xNHd4LXdqNGotNDY1N84ACGTC",
+    "GhsaId": "GHSA-q4wx-wj4j-4657",
+    "References": [
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenDJ/security/advisories/GHSA-q4wx-wj4j-4657"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-62375"
+      },
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenDJ/commit/5fa8ed760437453c7694ce9e8bd76d21e2f5d683"
+      },
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenDJ/releases/tag/5.1.2"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-q4wx-wj4j-4657"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-q4wx-wj4j-4657"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-62375"
+      }
+    ],
+    "Description": "## Summary\n\nA VLV by-offset request carries attacker-controlled `beforeCount`, `afterCount` and `offset` integers. `VLVRequestControl.decode` reads them with no range validation, and the by-offset evaluation computes `count = 1 + beforeCount + afterCount` and allocates `new long[count]` without clamping it to the actual list size. A single crafted search request drives either a multi-gigabyte allocation (`OutOfMemoryError`) or, by overflowing the `int` sum to a negative value, a `NegativeArraySizeException` — faulting the backend search handler.\n\n## Impact\n\nA single VLV search request causes server-side memory exhaustion / request-handler disruption — a denial of service of the directory server. No confidentiality or integrity impact.\n\n## Reachability\n\nThe unclamped allocation exists in both the VLV-index path (`VLVIndex.readRange`) and the **default in-memory sort path** (`EntryContainer.sortByOffset`), the latter used when **no VLV index is configured**. The DoS is therefore reachable in a **default configuration** by any client permitted to run a sorted VLV search (commonly low-privilege or anonymous) — no admin-configured VLV index required.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-07T22:41:50Z",
+    "Severity": "HIGH",
+    "Summary": "OpenDJ Unbounded VLV offset array allocation → memory-exhaustion DoS",
+    "UpdatedAt": "2026-12-07T22:41:53Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "5.1.2"
+      },
+      "VulnerableVersionRange": "\u003c= 5.1.1"
+    }
+  ]
+}
