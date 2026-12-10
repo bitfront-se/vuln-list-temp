@@ -1,0 +1,65 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-10T00:06:51Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "hermes-agent"
+  },
+  "Advisory": {
+    "DatabaseId": 553171,
+    "Id": "GSA_kwCzR0hTQS04aHdjLTl2dzQtcDZxOc4ACHDT",
+    "GhsaId": "GHSA-8hwc-9vw4-p6q9",
+    "References": [
+      {
+        "Url": "https://github.com/NousResearch/hermes-agent/security/advisories/GHSA-8hwc-9vw4-p6q9"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144411"
+      },
+      {
+        "Url": "https://github.com/NousResearch/hermes-agent/pull/101499"
+      },
+      {
+        "Url": "https://github.com/NousResearch/hermes-agent/pull/91677"
+      },
+      {
+        "Url": "https://github.com/NousResearch/hermes-agent/commit/1cb3ab617363ffab9e55239a7d2ab0d6f9c10473"
+      },
+      {
+        "Url": "https://github.com/NousResearch/hermes-agent/releases/tag/v2026.9.7"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-8hwc-9vw4-p6q9"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-8hwc-9vw4-p6q9"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-144411"
+      }
+    ],
+    "Description": "### Summary\n\nOn a messaging gateway, any chat user allowed to talk to the agent could run shell commands as the Hermes process by adding a goal quality gate. `/goal gate add \u003ccommand\u003e` stored the sender's command, and the goal loop later ran it with `shell=True` in the gateway process itself, outside the configured terminal backend. No admin entry and no approval was needed.\n\n### Details\n\n- `/goal gate add \u003ccommand\u003e` was accepted from any authorized sender on a messaging platform. With no `allow_admin_from` configured (the default), every allowed user had full slash-command access.\n- The command was saved on the goal as a quality gate.\n- At the next goal turn, `run_gate` in `hermes_cli/goals.py` executed it with `subprocess.run(command, shell=True, ...)` as a child of the gateway process. The terminal backend (`TERMINAL_ENV`: docker, ssh, modal, singularity) was not consulted.\n- The gate stayed on the goal and ran again on later goal turns until it was removed.\n\n### Impact\n\nA user on the gateway allowlist who is not a configured admin could execute arbitrary commands with the uid, environment and filesystem of the Hermes gateway process. Where the operator had set a sandboxed terminal backend to confine the agent's shell, this path ran on the gateway host instead, so that confinement did not apply.\n\nThe attacker must already be an allowed sender on a configured messaging platform. The local CLI, TUI and Desktop are not affected: their user is the operator.\n\n### Affected versions\n\n`0.20.1` through `0.21.0` (releases `v2026.8.13` through `v2026.8.31`).\n\n### Fix\n\nFixed in `0.21.1` (release `v2026.9.7`) by https://github.com/NousResearch/hermes-agent/pull/101499. On messaging platforms `/goal gate add` now requires a sender listed in `allow_admin_from` (DMs) or `group_allow_admin_from` (groups) and is refused otherwise, including when no admin list is configured. Listing, removing and clearing gates are unchanged.\n\n### Credits\n\nReported by @j1v-sec. Found independently by @unsupportedpastels, whose fix (https://github.com/NousResearch/hermes-agent/pull/91677) was carried into the merged change by @teknium1.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-10T00:06:48Z",
+    "Severity": "HIGH",
+    "Summary": "Hermes Agent Messaging gateway: any allowed chat user could run host shell commands through /goal gate add",
+    "UpdatedAt": "2026-12-10T00:06:51Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.2,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.21.1"
+      },
+      "VulnerableVersionRange": "\u003e= 0.20.1, \u003c 0.21.1"
+    }
+  ]
+}

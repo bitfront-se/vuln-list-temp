@@ -1,0 +1,86 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-09T19:11:19Z",
+  "Package": {
+    "Ecosystem": "NUGET",
+    "Name": "Microsoft.Identity.Web.OWIN"
+  },
+  "Advisory": {
+    "DatabaseId": 552657,
+    "Id": "GSA_kwCzR0hTQS02OTltLXYyamgtMjQ1cM4ACG7R",
+    "GhsaId": "GHSA-699m-v2jh-245p",
+    "References": [
+      {
+        "Url": "https://github.com/AzureAD/microsoft-identity-web/security/advisories/GHSA-699m-v2jh-245p"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80092"
+      },
+      {
+        "Url": "https://github.com/AzureAD/microsoft-identity-web/commit/4de7d2613d0dad76c5b275bcb9c889928cf108da"
+      },
+      {
+        "Url": "https://github.com/AzureAD/microsoft-identity-web/commit/7ab125cea402de6019e541d22f8edde0f1835eeb"
+      },
+      {
+        "Url": "https://github.com/AzureAD/microsoft-identity-web/commit/7e765308c4f2120d013d3fdc1fe771ccc4d4ed8e"
+      },
+      {
+        "Url": "https://github.com/AzureAD/microsoft-identity-web/commit/c8617b126eb7f94192157ed98d4995dc634fee49"
+      },
+      {
+        "Url": "https://github.com/AzureAD/microsoft-identity-web/releases/tag/3.16.0"
+      },
+      {
+        "Url": "https://github.com/AzureAD/microsoft-identity-web/releases/tag/4.16.1"
+      },
+      {
+        "Url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-80092"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-699m-v2jh-245p"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-699m-v2jh-245p"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-80092"
+      }
+    ],
+    "Description": "### Impact\n\nThis update improves user-context isolation for ASP.NET Core and OWIN web applications that use `Microsoft.Identity.Web` for interactive sign-in and delegated calls to downstream APIs.\n\nApplications using the affected sign-in and downstream API flow should upgrade. The potential impact depends on the application's functionality, the downstream APIs it calls, and the delegated permissions available to signed-in users.\n\nAPI-only applications, applications using application-only credentials, and services that do not use this interactive web-application flow are not affected.\n\n### Patches\n\nThe issue is fixed in `Microsoft.Identity.Web` 3.16.0 and 4.16.1. Applications should upgrade to the fixed version for their supported major version, then rebuild and redeploy.\n\nThe update strengthens how signed-in user context is associated with delegated downstream API access. No application configuration or public API changes are required, and no change to normal sign-in or downstream API behavior is expected.\n\n### Workarounds\n\nThere is no supported workaround for affected applications other than upgrading to a fixed version, rebuilding, and redeploying.\n\n### References\n\n- [Microsoft.Identity.Web on NuGet.org](https://www.nuget.org/packages/Microsoft.Identity.Web)\n- [Microsoft.Identity.Web repository](https://github.com/AzureAD/microsoft-identity-web)",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-09T19:11:13Z",
+    "Severity": "MODERATE",
+    "Summary": "Microsoft.Identity.Web mishandles identity context handling for web applications",
+    "UpdatedAt": "2026-12-09T19:11:19Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 5.3,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.16.1"
+      },
+      "VulnerableVersionRange": "\u003e= 4.16.0, \u003c 4.16.1"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 4.0.0, \u003c= 4.15.0"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "3.16.0"
+      },
+      "VulnerableVersionRange": "\u003c 3.16.0"
+    }
+  ]
+}

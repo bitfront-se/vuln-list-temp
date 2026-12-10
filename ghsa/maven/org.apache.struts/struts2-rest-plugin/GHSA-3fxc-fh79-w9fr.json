@@ -1,0 +1,77 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-09T22:45:00Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.apache.struts:struts2-rest-plugin"
+  },
+  "Advisory": {
+    "DatabaseId": 506415,
+    "Id": "GSA_kwCzR0hTQS0zZnhjLWZoNzktdzlmcs4AB7ov",
+    "GhsaId": "GHSA-3fxc-fh79-w9fr",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104713"
+      },
+      {
+        "Url": "https://cwiki.apache.org/confluence/display/WW/S2-077"
+      },
+      {
+        "Url": "http://www.openwall.com/lists/oss-security/2026/10/05/12"
+      },
+      {
+        "Url": "https://github.com/apache/struts/commit/45b31ab6f"
+      },
+      {
+        "Url": "https://github.com/apache/struts/commit/c9183d67b"
+      },
+      {
+        "Url": "https://github.com/apache/struts/releases/tag/STRUTS_6_12_0"
+      },
+      {
+        "Url": "https://github.com/apache/struts/releases/tag/STRUTS_7_4_0"
+      },
+      {
+        "Url": "https://issues.apache.org/jira/browse/WW-5723"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-3fxc-fh79-w9fr"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-3fxc-fh79-w9fr"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-104713"
+      }
+    ],
+    "Description": "Allocation of resources without limits or throttling vulnerability in the Apache Struts REST plugin. A request body is read into memory without any bound on how much will be accepted, so a single request can cause the server to allocate memory in proportion to its size, exhausting the Java heap and denying service to other users. No additional setting has to be enabled. Applications that do not use the REST plugin are not affected.\n\nThis issue affects Apache Struts: from 2.1.8 through 2.3.37, from 2.5.0 through 2.5.33, from 6.0.0 through 6.11.0, from 7.0.0 through 7.3.0.\n\nUsers are recommended to upgrade to version 6.12.0 or 7.4.0, which fixes the issue.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-10-05T21:31:34Z",
+    "Severity": "MODERATE",
+    "Summary": "Apache Struts: Denial of service via unbounded request body read in REST plugin",
+    "UpdatedAt": "2026-12-09T22:45:00Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "6.12.0"
+      },
+      "VulnerableVersionRange": "\u003e= 2.1.8, \u003c 6.12.0"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "7.4.0"
+      },
+      "VulnerableVersionRange": "\u003e= 7.0.0, \u003c 7.4.0"
+    }
+  ]
+}

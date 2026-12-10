@@ -1,0 +1,77 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-09T23:05:42Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.apache.struts:struts2-core"
+  },
+  "Advisory": {
+    "DatabaseId": 542994,
+    "Id": "GSA_kwCzR0hTQS00ODJoLTl2Mm0tdzIzZs4ACEkS",
+    "GhsaId": "GHSA-482h-9v2m-w23f",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133636"
+      },
+      {
+        "Url": "https://cwiki.apache.org/confluence/display/WW/S2-080"
+      },
+      {
+        "Url": "http://www.openwall.com/lists/oss-security/2026/11/30/5"
+      },
+      {
+        "Url": "https://github.com/apache/struts/commit/020bf7211"
+      },
+      {
+        "Url": "https://github.com/apache/struts/commit/1d92b07b0"
+      },
+      {
+        "Url": "https://github.com/apache/struts/releases/tag/STRUTS_6_13_0"
+      },
+      {
+        "Url": "https://github.com/apache/struts/releases/tag/STRUTS_7_5_0"
+      },
+      {
+        "Url": "https://issues.apache.org/jira/browse/WW-5753"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-482h-9v2m-w23f"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-482h-9v2m-w23f"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-133636"
+      }
+    ],
+    "Description": "Origin validation error vulnerability in Apache Struts. The Fetch Metadata Interceptor, which is part of the default interceptor stack, did not enforce its documented resource isolation policy: some cross-site requests that the policy rejects were accepted and reached the action. An application relying on the interceptor as a defence against cross-site request forgery and cross-origin information leaks did not receive that protection. Applications that protect their state-changing actions independently of Fetch Metadata, and that do not serve sensitive data in responses that another site could load, are not affected in practice. Releases before 6.0.0 do not include the interceptor and are not affected.\n\nThis issue affects Apache Struts: from 6.0.0 through 6.12.0, from 7.0.0 through 7.4.0.\n\nUsers are recommended to upgrade to version 6.13.0 or 7.5.0, which fixes the issue.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-11-30T12:30:28Z",
+    "Severity": "MODERATE",
+    "Summary": "Apache Struts: Fetch Metadata Interceptor allows bypass of resource isolation policy",
+    "UpdatedAt": "2026-12-09T23:05:42Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "6.13.0"
+      },
+      "VulnerableVersionRange": "\u003e= 6.0.0, \u003c 6.13.0"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "7.5.0"
+      },
+      "VulnerableVersionRange": "\u003e= 7.0.0, \u003c 7.5.0"
+    }
+  ]
+}

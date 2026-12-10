@@ -1,0 +1,101 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-09T22:52:47Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.geoserver.extension:gs-printing"
+  },
+  "Advisory": {
+    "DatabaseId": 553152,
+    "Id": "GSA_kwCzR0hTQS05dmZjLXA3eDYteHh3aM4ACHDA",
+    "GhsaId": "GHSA-9vfc-p7x6-xxwh",
+    "References": [
+      {
+        "Url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-9vfc-p7x6-xxwh"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120709"
+      },
+      {
+        "Url": "https://github.com/mapfish/mapfish-print-v2/pull/120"
+      },
+      {
+        "Url": "https://github.com/mapfish/mapfish-print-v2/pull/121"
+      },
+      {
+        "Url": "https://github.com/mapfish/mapfish-print-v2/pull/122"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/commit/61a96a7e1529141c6cad7d733628299aec4ea2fb"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/commit/a29ecf60de11c727e0dc3018e3da370c62cc0098"
+      },
+      {
+        "Url": "https://github.com/mapfish/mapfish-print-v2/commit/6e2036b61fbf35b68c6b873371fc3c1708f329a2"
+      },
+      {
+        "Url": "https://github.com/mapfish/mapfish-print-v2/commit/7da9592b80eab63892faa4a1ccd2aa8cf49b4ffa"
+      },
+      {
+        "Url": "https://github.com/mapfish/mapfish-print-v2/commit/a9f8326e38279c5e206743f3b8c475edbd1c6797"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/releases/tag/2.27.7"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/releases/tag/2.28.6"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/releases/tag/3.0.2"
+      },
+      {
+        "Url": "https://osgeo-org.atlassian.net/jira/browse/GEOS-12274"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-9vfc-p7x6-xxwh"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-9vfc-p7x6-xxwh"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-120709"
+      }
+    ],
+    "Description": "The GeoServer printing extension (mapfish-print) allowed an unauthenticated print request to supply legend icon URLs that were fetched without checking the `hosts:` allowlist in the print `config.yaml`. This allowed server-side requests to arbitrary hosts and reading local image files with `file://` URLs.\n\nOnly print layouts containing a `!legends` block are affected. The default layouts shipped with GeoServer do not include `!legends`.\n\n### Impact\n\n* Server-side request forgery to any URL reachable from the GeoServer host, bypassing the `hosts:` allowlist.\n* Local image files (PNG, JPEG, GIF, TIFF, BMP) can be embedded in the generated PDF using `file://` URLs. Other files are not returned, but differing errors reveal whether a file exists.\n* Requires the printing extension to be installed and a print layout with `!legends`.\n\n### Details\n\nMap layer URLs are validated by `Config.validateUri()` against the `hosts:` allowlist before fetching. The legend renderer (`LegendsBlock`) passed the `icon` values from the print spec `legends` array directly to `PDFUtils.loadImageFromUrl()` without this check. That method accepts plain file paths, `file://`, `data:` and any `http(s)://` URL. Icons containing `image%2Fsvg%2Bxml` were rendered through Batik, which could also fetch resources referenced by the SVG.\n\n### Mitigation\n\nRemove the `!legends` block from the print layouts in `printing/config.yaml`, or remove the printing extension if it is not used.\n\n### Resolution\n\nmapfish-print-v2 now loads legend icon URLs, including SVG icons, through a single method that applies the `hosts:` allowlist.\n\n* GeoServer 2.27.7, 2.28.6, 3.0.2\n* mapfish-print-v2 2.3.7, 2.4.2, 2.5.1",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-09T22:52:41Z",
+    "Severity": "MODERATE",
+    "Summary": "MapFish Print: Unauthenticated SSRF and File Read via mapfish-print Legends Icon URL",
+    "UpdatedAt": "2026-12-09T22:52:47Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 4,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.27.7"
+      },
+      "VulnerableVersionRange": "\u003c= 2.27.6"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.28.6"
+      },
+      "VulnerableVersionRange": "\u003e= 2.28.0, \u003c= 2.28.5"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "3.0.2"
+      },
+      "VulnerableVersionRange": "\u003e= 3.0.0, \u003c= 3.0.1"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-09T22:25:46Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@circleci/mcp-server-circleci"
+  },
+  "Advisory": {
+    "DatabaseId": 553140,
+    "Id": "GSA_kwCzR0hTQS04eGpnLWpwZmgtNTI1N84ACHC0",
+    "GhsaId": "GHSA-8xjg-jpfh-5257",
+    "References": [
+      {
+        "Url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-8xjg-jpfh-5257"
+      },
+      {
+        "Url": "https://github.com/CircleCI-Public/mcp-server-circleci/commit/394581e2443c6d74a313027e0c0448d743b7273d"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-8xjg-jpfh-5257"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-8xjg-jpfh-5257"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-95854"
+      }
+    ],
+    "Description": "### Summary\nThe MCP tools run_pipeline, rerun_workflow, and run_rollback_pipeline were not annotated with destructiveHint, meaning MCP clients and hosts had no machine-readable signal that invoking these tools could trigger irreversible or high-impact actions (e.g., re-running or rolling back a CI pipeline). Without this annotation, a client could invoke these tools without the confirmation or elevated-risk handling that host applications typically apply to destructive operations.\n\n### Impact\nAn MCP client or host that relies on tool annotations to gate user confirmation for destructive actions could allow these three tools to run without an appropriate warning, potentially triggering unintended pipeline reruns or rollbacks.\n\n### Patches\nAnnotations were added to run_pipeline, rerun_workflow, and run_rollback_pipeline marking them as destructive. See commit [394581e](https://github.com/CircleCI-Public/mcp-server-circleci/commit/394581e2443c6d74a313027e0c0448d743b7273d). Deployed in npm version [0.18.0](https://www.npmjs.com/package/@circleci/mcp-server-circleci/v/0.18.0)\n\n### Workarounds\nNone; upgrade to the patched version.\n\n### Credits\nreported by Volodymyr Shkarban, with co-author Oleksandr Leontiev.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-09T22:25:44Z",
+    "Severity": "MODERATE",
+    "Summary": "CircleCI MCP Server: Missing destructiveHint annotations on destructive MCP tools",
+    "UpdatedAt": "2026-12-09T22:25:46Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 4.4,
+      "VectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:L"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.18.0"
+      },
+      "VulnerableVersionRange": "\u003c 0.18.0"
+    }
+  ]
+}

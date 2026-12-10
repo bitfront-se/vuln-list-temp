@@ -1,0 +1,65 @@
+{
+  "Severity": "CRITICAL",
+  "UpdatedAt": "2026-12-09T23:12:00Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.apache.struts:struts2-core"
+  },
+  "Advisory": {
+    "DatabaseId": 543009,
+    "Id": "GSA_kwCzR0hTQS1jNHd3LTh3angtN2Y0d84ACEkh",
+    "GhsaId": "GHSA-c4ww-8wjx-7f4w",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133644"
+      },
+      {
+        "Url": "https://cwiki.apache.org/confluence/display/WW/S2-088"
+      },
+      {
+        "Url": "http://www.openwall.com/lists/oss-security/2026/11/30/13"
+      },
+      {
+        "Url": "https://github.com/apache/struts/commit/38e364022"
+      },
+      {
+        "Url": "https://github.com/apache/struts/releases/tag/STRUTS_7_5_0"
+      },
+      {
+        "Url": "https://issues.apache.org/jira/browse/WW-5844"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-c4ww-8wjx-7f4w"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-c4ww-8wjx-7f4w"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-133644"
+      }
+    ],
+    "Description": "Incorrect authorization vulnerability in Apache Struts. An action can restrict which HTTP methods it accepts with the HTTP method annotations such as @HttpPost. When the annotation is placed on the action's default method and the action mapping does not name that method explicitly, the restriction is not enforced and the action can be invoked with any HTTP method. Applications that do not use these annotations are not affected. Actions that carry the annotation on the action class enforce the restriction as documented.\n\nThis issue affects Apache Struts: from 6.2.0 through 6.13.0, from 7.0.0 through 7.4.0.\n\nUsers are recommended to upgrade to version 7.5.0, which fixes the issue. The 6.x maintenance line does not carry the fix; on 6.x, declare the restriction on the action class instead of on the method.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-11-30T12:30:30Z",
+    "Severity": "CRITICAL",
+    "Summary": "Apache Struts: HTTP method restriction on action's default method not enforced",
+    "UpdatedAt": "2026-12-09T23:12:00Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 9.8,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "7.5.0"
+      },
+      "VulnerableVersionRange": "\u003e= 6.2.0, \u003c 7.5.0"
+    }
+  ]
+}

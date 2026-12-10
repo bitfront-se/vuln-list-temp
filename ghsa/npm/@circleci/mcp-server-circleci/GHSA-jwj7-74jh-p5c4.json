@@ -1,0 +1,56 @@
+{
+  "Severity": "CRITICAL",
+  "UpdatedAt": "2026-12-09T22:41:17Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@circleci/mcp-server-circleci"
+  },
+  "Advisory": {
+    "DatabaseId": 553141,
+    "Id": "GSA_kwCzR0hTQS1qd2o3LTc0amgtcDVjNM4ACHC1",
+    "GhsaId": "GHSA-jwj7-74jh-p5c4",
+    "References": [
+      {
+        "Url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-jwj7-74jh-p5c4"
+      },
+      {
+        "Url": "https://github.com/CircleCI-Public/mcp-server-circleci/pull/171"
+      },
+      {
+        "Url": "https://github.com/CircleCI-Public/mcp-server-circleci/commit/e10e4a8b823b044281c1dee599d9634f7f41ed2d"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-jwj7-74jh-p5c4"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-jwj7-74jh-p5c4"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-95855"
+      }
+    ],
+    "Description": "### Summary\nThe local MCP server did not validate the Host/Origin headers on incoming requests. A malicious webpage could use a DNS rebinding attack to bypass the browser-to-localhost boundary and reach a user's local MCP server endpoint, invoking MCP tools using the server-held Personal Access Token (PAT) without the user's knowledge or consent.\n\n### Impact\nAn attacker could invoke any MCP tool exposed by the local server, including pipeline execution, workflow reruns, and rollbacks, under the identity and permissions of the victim's CircleCI PAT, without direct network access to the victim's machine beyond getting them to visit a webpage.\n\n### Patches\nFixed in [PR #171](https://github.com/CircleCI-Public/mcp-server-circleci/pull/171) (merged June 29, commit e10e4a8), which added Host/Origin header validation, new environment variables (MCP_ALLOWED_HOSTS, MCP_ALLOWED_ORIGINS, MCP_BIND_HOST), and loopback restrictions.\n\n### Workarounds\nSet REQUIRE_REQUEST_TOKEN=true and restrict MCP_ALLOWED_HOSTS/MCP_ALLOWED_ORIGINS if unable to upgrade immediately.\n\n### References\nReported by Avishai Gonen, Pluto Security.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-09T22:41:15Z",
+    "Severity": "CRITICAL",
+    "Summary": "CircleCI MCP Server: DNS rebinding allows invocation of MCP tools using the server-held PAT",
+    "UpdatedAt": "2026-12-09T22:41:17Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.17.0"
+      },
+      "VulnerableVersionRange": "\u003c 0.17.0"
+    }
+  ]
+}

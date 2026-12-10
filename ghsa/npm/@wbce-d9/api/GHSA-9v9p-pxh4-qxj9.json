@@ -1,0 +1,53 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-09T22:20:03Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@wbce-d9/api"
+  },
+  "Advisory": {
+    "DatabaseId": 553132,
+    "Id": "GSA_kwCzR0hTQS05djlwLXB4aDQtcXhqOc4ACHCs",
+    "GhsaId": "GHSA-9v9p-pxh4-qxj9",
+    "References": [
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-9v9p-pxh4-qxj9"
+      },
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/commit/7792afba141f9bd9249b132b16a40eba2d00a7b1"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-9v9p-pxh4-qxj9"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-9v9p-pxh4-qxj9"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-145479"
+      }
+    ],
+    "Description": "### Summary\nOn file create, the `id` field is only auto-generated when empty, so a client-supplied `id` flows directly into the storage key. Delete and replace operate on the key **prefix**, not the exact key. By choosing a short or prefixing `id`, a caller with create permission can create a record whose deletion also removes unrelated objects sharing that prefix.\n\n### Details\n- `api/src/services/payload.ts:69-72`: the `uuid` special only generates a value on\n  create when none is supplied, so a client-provided `id` is kept.\n- `api/src/services/files.ts:79`: the storage key is `primaryKey + extension`.\n- `api/src/services/files.ts:69-71` (replace) and `:338-339` (delete): both iterate\n  `disk.list(\u003cid\u003e)` and delete every match, i.e. a prefix match.\n- `packages/storage-driver-local/src/index.ts:102,108-110`: the local driver's prefix\n  comparison is case-insensitive and recursive.\n\n### PoC\nAs a user with create permission on `directus_files`:\n1. Create a file supplying a crafted short `id` that is a prefix of existing storage\n   keys.\n2. Delete that file. The prefix-based delete (`disk.list(id)`) removes all objects whose\n   key starts with the crafted prefix, including unrelated files.\n\n### Impact\nExternal control of file path / integrity and availability impact on stored files (CWE-73, CWE-22). A create-capable user can cause deletion of other users' stored objects.\n\n**Suggested fix:** always generate `id` server-side on create (ignore client `id`) or strictly validate it as a full UUID; make delete/replace target the exact storage key rather than a prefix.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-09T22:20:00Z",
+    "Severity": "MODERATE",
+    "Summary": "d9: Client-controlled `id` on file create becomes the storage-key prefix; prefix-based delete/replace can affect other objects",
+    "UpdatedAt": "2026-12-09T22:20:03Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.8,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "12.7.0"
+      },
+      "VulnerableVersionRange": "\u003c= 12.6.1"
+    }
+  ]
+}

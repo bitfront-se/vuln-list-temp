@@ -1,0 +1,89 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-09T23:01:52Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.geoserver.community:gs-ogcapi-styles"
+  },
+  "Advisory": {
+    "DatabaseId": 553160,
+    "Id": "GSA_kwCzR0hTQS02NW1yLTVmcnctOTN4Zs4ACHDI",
+    "GhsaId": "GHSA-65mr-5frw-93xf",
+    "References": [
+      {
+        "Url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-65mr-5frw-93xf"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129294"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/commit/02fff3f5ed3a70beac9f5a00bb907c1a6f0e2ae7"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/commit/680c0bdfb6b1718f1e095a2b72cfb8fba66fd499"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/commit/a2501e44210b6a8939a1bd101288bb3859a63f77"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/commit/cdd4289ee07692806fce13362eb01dbdf061c08a"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/releases/tag/2.27.7"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/releases/tag/2.28.6"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/releases/tag/3.0.2"
+      },
+      {
+        "Url": "https://osgeo-org.atlassian.net/jira/browse/GEOS-12236"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-65mr-5frw-93xf"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-65mr-5frw-93xf"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-129294"
+      }
+    ],
+    "Description": "The OGC API Styles community module provides create, update and delete operations for styles. These operations were\navailable without any authorization, so an unauthenticated user could add a new style, overwrite any global style,\nor remove any global style, including styles used by published layers. The equivalent REST API operations\n(`/rest/styles`) are restricted to administrators.\n\n### Impact\n\nWhen the OGC API Styles module is installed, an anonymous attacker can create, replace or delete styles, changing or\nbreaking the rendering of published layers.\n\nA planted style name could also be used to reach the stored XSS in the style editor, [GHSA-3xvw-cfcr-v3h7](https://github.com/geoserver/geoserver/security/advisories/GHSA-3xvw-cfcr-v3h7), without\nan account.\n\n### Details\n\nRequests to `/ogc/styles/v1` fall under the default security filter chain, which allows anonymous access, and the\ndefault `services.properties` has no `styles` rules. The `addStyle`, `updateStyle`, `deleteStyle`,\n`updateStyleMetadata` and `patchStyleMetadata` handlers wrote to the catalog without any further access check.\n\n### Mitigation\n\nRestrict OGC API Styles write operations to administrators by adding service security rules, in\n**Security \u003e Services** or `security/services.properties` in the data directory:\n\n```\nstyles.addStyle=ROLE_ADMINISTRATOR\nstyles.updateStyle=ROLE_ADMINISTRATOR\nstyles.deleteStyle=ROLE_ADMINISTRATOR\nstyles.updateStyleMetadata=ROLE_ADMINISTRATOR\nstyles.patchStyleMetadata=ROLE_ADMINISTRATOR\n```\n\nAlternatively remove the OGC API Styles community module.\n\n### Resolution\n\nPatched for:\n* GeoServer 3.0.2\n* GeoServer 2.28.6\n* GeoServer 2.27.7\n\nOGC API Styles management (create, update, delete) is now disabled by default. To use it, enable the\n\"Manage styles\" conformance class (GeoServer 3.0.2: **Services \u003e Styles** page; GeoServer 2.28.6 and 2.27.7:\nset `OGCAPI_STYLES_MANAGE=true`), and add the service security rules shown under Mitigation so only\nadministrators can manage styles.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-09T23:01:48Z",
+    "Severity": "HIGH",
+    "Summary": "GeoServer: Two Chained Flaws → Unauthenticated Style Planting + Stored XSS Against Admin (GeoServer OGC API Styles + Web Admin)",
+    "UpdatedAt": "2026-12-09T23:01:52Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.27.7"
+      },
+      "VulnerableVersionRange": "\u003c= 2.27.6"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.28.6"
+      },
+      "VulnerableVersionRange": "\u003e= 2.28.0, \u003c= 2.28.5"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "3.0.2"
+      },
+      "VulnerableVersionRange": "\u003e= 3.0.0, \u003c= 3.0.1"
+    }
+  ]
+}

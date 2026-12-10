@@ -1,0 +1,89 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-09T22:55:59Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.geoserver.security:gs-sec-jdbc"
+  },
+  "Advisory": {
+    "DatabaseId": 553156,
+    "Id": "GSA_kwCzR0hTQS05d2YyLWZjZ3Etdnhocc4ACHDE",
+    "GhsaId": "GHSA-9wf2-fcgq-vxhq",
+    "References": [
+      {
+        "Url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-9wf2-fcgq-vxhq"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129242"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/commit/1501072adf8f45809da7a52118c56e51d09ff0af"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/commit/5b701203b16424a756602264c7063f445ecea1b9"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/commit/64d16ce80cfb9d0170301dc9ec6b5471c1564d07"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/commit/a2ec17b738dfc2a51dc36f23eb5910ce5423a43c"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/releases/tag/2.27.7"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/releases/tag/2.28.6"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/releases/tag/3.0.2"
+      },
+      {
+        "Url": "https://osgeo-org.atlassian.net/jira/browse/GEOS-12239"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-9wf2-fcgq-vxhq"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-9wf2-fcgq-vxhq"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-129242"
+      }
+    ],
+    "Description": "The JDBC user group and role services read user and role property values with `ResultSet.getObject()`. An\nadministrator could configure a service backed by an uploaded HSQLDB database whose property values are serialized\nJava objects. These were deserialized when users or roles were loaded, executing code.\n\nThis was reported as step 5 of an unauthenticated remote command execution chain, see\n[GHSA-hgm3-wq4h-8vvq](https://github.com/geoserver/geoserver/security/advisories/GHSA-hgm3-wq4h-8vvq).\n\n### Impact\n\nAn administrator, or anyone who takes over an administrator session, can execute code with the operating system\nprivileges of the GeoServer process.\n\n### Details\n\n`JDBCUserGroupService` and `JDBCRoleService` read the property value column with `getObject()`. For an HSQLDB\n`OTHER` column the driver deserializes the value with an unrestricted `ObjectInputStream`. The JDBC security module\nand HSQLDB driver are part of the standard distribution, and the REST API allows an administrator to upload a\ndatabase file to the data directory and create a JDBC user group service that uses it.\n\n### Mitigation\n\nLimit administrator access to trusted users, and restrict access to the REST API `/rest/resource` and\n`/rest/security` endpoints to trusted networks.\n\n### Resolution\n\nPatched for:\n* GeoServer 3.0.2\n* GeoServer 2.28.6\n* GeoServer 2.27.7\n\nUser and role property values are now read as text. No manual steps required.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-09T22:55:55Z",
+    "Severity": "HIGH",
+    "Summary": "GeoServer: Deserialization in JDBC user and role services allows administrator code execution",
+    "UpdatedAt": "2026-12-09T22:55:59Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.27.7"
+      },
+      "VulnerableVersionRange": "\u003c= 2.27.6"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.28.6"
+      },
+      "VulnerableVersionRange": "\u003e= 2.28.0, \u003c= 2.28.5"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "3.0.2"
+      },
+      "VulnerableVersionRange": "\u003e= 3.0.0, \u003c= 3.0.1"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-09T22:50:06Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.geoserver.extension:gs-wps-core"
+  },
+  "Advisory": {
+    "DatabaseId": 553149,
+    "Id": "GSA_kwCzR0hTQS01djN4LWY1NmYtMnhtOM4ACHC9",
+    "GhsaId": "GHSA-5v3x-f56f-2xm8",
+    "References": [
+      {
+        "Url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-5v3x-f56f-2xm8"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120706"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/pull/10004"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/commit/4cac11f1ffd9e7784dbba95abc5d5bea4405ad6a"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/commit/5c22dcde605d3bbe3b241295c116e3ee4407833b"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/commit/5db03eca7703897c8de7542b55b6f7246e2dad8c"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/commit/5ea69345f4ea094a7450aab69117eb28636ad653"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/releases/tag/2.27.7"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/releases/tag/2.28.6"
+      },
+      {
+        "Url": "https://github.com/geoserver/geoserver/releases/tag/3.0.2"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-5v3x-f56f-2xm8"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-5v3x-f56f-2xm8"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-120706"
+      }
+    ],
+    "Description": "### Description\n\nThe WPS GeoTIFF input decoder wrote inline raster input to a temporary file, and offered it to every registered\nraster format to find a reader. When the GDAL extension and native GDAL are installed, this includes GDAL formats,\nwhich identify files by content.\n\nA GDAL virtual raster (VRT) document supplied inline, but declared as `image/tiff`, was therefore opened by native GDAL\nduring format detection. GDAL processes VRT source references while opening the document, including `/vsicurl/` URLs\nand local files.\n\nInline input contains no URL, so GeoServer URL checks are not applied.\n\n### Impact\n\nAn unauthenticated attacker could send a WPS Execute request that causes GeoServer to make HTTP requests to other\nservers (SSRF), and read local files accessible to the GeoServer process.\n\nThis applies to installations where:\n- The WPS extension is installed, and WPS allows anonymous access (the default).\n- The GDAL extension is installed, with native GDAL available.\n\nGeoServer installations without native GDAL are not affected.\n\n### Mitigation\n\nUse one of:\n* Remove the GDAL extension, or the native GDAL library.\n* Restrict WPS to trusted roles with service security.\n* Disable the GDAL VRT driver with the environment variable `GDAL_SKIP=VRT`.\n\nGDAL 3.12 and newer restrict raw raster band sources to files next to the VRT by default\n(`GDAL_VRT_RAWRASTERBAND_ALLOWED_SOURCE`), which limits the local file read, but not requests to other servers.\n\n### Resolution\n\nPatched for:\n* GeoServer 3.0.2\n* GeoServer 2.28.6\n* GeoServer 2.27.7\n\nWPS GeoTIFF inputs are now read with the GeoTIFF format only, input that is not a GeoTIFF is rejected.\n\n### Related\n\n* [#10004](https://github.com/geoserver/geoserver/pull/10004)\n* [GHSA-xqwh-vc83-cp7g](https://github.com/GeoWebCache/geowebcache/security/advisories/GHSA-xqwh-vc83-cp7g)\n* [GDAL security considerations, VRT driver](https://gdal.org/en/stable/user/security.html#gdal-vrt-driver)",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-09T22:50:01Z",
+    "Severity": "HIGH",
+    "Summary": "GeoServer: Unauthenticated SSRF and Arbitrary File Read via WPS Inline VRT to Native GDAL",
+    "UpdatedAt": "2026-12-09T22:50:06Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.27.7"
+      },
+      "VulnerableVersionRange": "\u003c= 2.27.6"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.28.6"
+      },
+      "VulnerableVersionRange": "\u003e= 2.28.0, \u003c= 2.28.5"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "3.0.2"
+      },
+      "VulnerableVersionRange": "\u003e= 3.0.0, \u003c= 3.0.1"
+    }
+  ]
+}
