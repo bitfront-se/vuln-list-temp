@@ -1,0 +1,65 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-11T00:31:39Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "holocron-sync"
+  },
+  "Advisory": {
+    "DatabaseId": 554290,
+    "Id": "GSA_kwCzR0hTQS04Mnd3LW14MjMtZm1xNs4ACHUy",
+    "GhsaId": "GHSA-82ww-mx23-fmq6",
+    "References": [
+      {
+        "Url": "https://github.com/Someniak/holocron/security/advisories/GHSA-82ww-mx23-fmq6"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81512"
+      },
+      {
+        "Url": "https://github.com/Someniak/holocron/pull/34"
+      },
+      {
+        "Url": "https://github.com/Someniak/holocron/commit/0c6e83567d1bbb1a785878c93b9a39aa06738405"
+      },
+      {
+        "Url": "https://github.com/Someniak/holocron/commit/86075e20cfafee3478caa4dcb581bf7afdd21887"
+      },
+      {
+        "Url": "https://github.com/Someniak/holocron/releases/tag/v1.4.1"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-82ww-mx23-fmq6"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-82ww-mx23-fmq6"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-81512"
+      }
+    ],
+    "Description": "## Impact\n\nThe webhook listener passes the push event's repository.clone_url unsanitized into git clone (sync_one_repo → _ensure_local_mirror in src/holocron/mirror.py). Because the value is not restricted to an http(s) URL, a clone_url using git's ext:: transport — e.g. ext::sh -c \"id\" — causes git to execute an arbitrary command on the host. In affected versions the Docker image also runs as root, so this is code execution as root inside the container. (A leading - in the value additionally allows git argument injection.)\n\n## Patches\n\nFixed in 1.4.1: clone_url must use an http(s) scheme, enforced at the single sync chokepoint (is_safe_clone_url in sync_one_repo), rejecting ext::, file://, ssh://, and option-like values. The container also now runs as a non-root user.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-11T00:31:35Z",
+    "Severity": "MODERATE",
+    "Summary": "Holocron: Remote code execution via git ext:: transport in a crafted webhook clone URL (holocron-sync --webhook)",
+    "UpdatedAt": "2026-12-11T00:31:39Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.7,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:L"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.4.1"
+      },
+      "VulnerableVersionRange": "\u003c 1.4.1"
+    }
+  ]
+}

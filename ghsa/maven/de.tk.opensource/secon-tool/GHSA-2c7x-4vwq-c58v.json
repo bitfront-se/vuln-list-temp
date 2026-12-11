@@ -1,0 +1,65 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-11T00:22:30Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "de.tk.opensource:secon-tool"
+  },
+  "Advisory": {
+    "DatabaseId": 554278,
+    "Id": "GSA_kwCzR0hTQS0yYzd4LTR2d3EtYzU4ds4ACHUm",
+    "GhsaId": "GHSA-2c7x-4vwq-c58v",
+    "References": [
+      {
+        "Url": "https://github.com/DieTechniker/secon-tool/security/advisories/GHSA-2c7x-4vwq-c58v"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-62358"
+      },
+      {
+        "Url": "https://github.com/DieTechniker/secon-tool/pull/60"
+      },
+      {
+        "Url": "https://github.com/DieTechniker/secon-tool/commit/d969689080ec3fe087b903e02792dddb1522b034"
+      },
+      {
+        "Url": "https://github.com/DieTechniker/secon-tool/releases/tag/1.2.2"
+      },
+      {
+        "Url": "https://www.machinespirits.com/advisory/d8f902"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-2c7x-4vwq-c58v"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-2c7x-4vwq-c58v"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-62358"
+      }
+    ],
+    "Description": "### Impact\nA signature‑verification bypass accepts unsigned CMS messages as genuine.\n\nWho is impacted?\n– Any client that uses secon‑tool ≤ v1.2.1 to process inbound messages signed and encrypted using the GKV SECON security interface (Anlage 16)\n– Deployments that gate submission at the transport layer (enrolled-sender certificate) are less exposed; the library-level defect remains, but the unauthenticated-outsider path is closed at the transport gate.\n\nConsequence\n– An attacker who knows the recipient’s public encryption certificate can inject arbitrary, unauthenticated payloads. The recipient treats the payload as if it were signed by a trusted sender.\n\n### Patches\nFixed versions: \u003e= 1.2.2\n\nWhat the fix does\n– _DefaultSubscriber_ now validates that the _SignerInfo_ collection is non‑empty and throws an exception when it is not. This restores the mandatory “at least one signer” requirement stipulated by Anlage 16 §3.1.\n\n### Workarounds\n1. **Transport-level sender authentication** – where the submission channel (e.g. an enrollment-gated GKV transport) gates delivery behind a sender certificate, an unauthenticated outsider cannot reach the verification path.\n\n2. **Pre‑validation** – Reject any inbound CMS `SignedData` whose `signerInfos` set is empty **before** invoking `secon‑tool`.\n\n\n### Related\n[GKV - Anlage 16 -SECON Security Schnittstelle](https://www.gkv-datenaustausch.de/media/dokumente/standards_und_normen/technische_spezifikationen/Anlage_16_-_Security_Schnittstelle.pdf)\n\nMachine Spirits Advisory MS-SECON-d8f902 https://machinespirits.com/advisory/d8f902/",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-11T00:22:27Z",
+    "Severity": "HIGH",
+    "Summary": "secon-tool: Signature Verification Bypass via Unsigned CMS Message",
+    "UpdatedAt": "2026-12-11T00:22:30Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.2.2"
+      },
+      "VulnerableVersionRange": "\u003c 1.2.2"
+    }
+  ]
+}

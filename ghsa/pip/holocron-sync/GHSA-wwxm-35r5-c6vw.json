@@ -1,0 +1,62 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-11T00:31:00Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "holocron-sync"
+  },
+  "Advisory": {
+    "DatabaseId": 554287,
+    "Id": "GSA_kwCzR0hTQS13d3htLTM1cjUtYzZ2d84ACHUv",
+    "GhsaId": "GHSA-wwxm-35r5-c6vw",
+    "References": [
+      {
+        "Url": "https://github.com/Someniak/holocron/security/advisories/GHSA-wwxm-35r5-c6vw"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81513"
+      },
+      {
+        "Url": "https://github.com/Someniak/holocron/pull/34"
+      },
+      {
+        "Url": "https://github.com/Someniak/holocron/commit/0c6e83567d1bbb1a785878c93b9a39aa06738405"
+      },
+      {
+        "Url": "https://github.com/Someniak/holocron/releases/tag/v1.4.1"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-wwxm-35r5-c6vw"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-wwxm-35r5-c6vw"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-81513"
+      }
+    ],
+    "Description": "## Impact\nrepository.name is used as a filesystem path component (os.path.join(storage, f\"{name}.git\") in src/holocron/mirror.py) with no validation. A crafted name containing ../ or an absolute path escapes the configured storage directory, causing git to write a mirror (and optional sidecar checkout of attacker-controlled repository content) to an attacker-chosen location. Writing controlled files to a sensitive path (e.g. a cron directory, a startup script, a served web root) can be escalated to code execution.\n\n## Patches\nFixed in 1.4.1: repository.name is confined to a strict slug (is_safe_repo_name — no path separators, no ./.. traversal) at the sync chokepoint, covering both the webhook and polling paths.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-11T00:30:57Z",
+    "Severity": "MODERATE",
+    "Summary": "Holocron: Path traversal / arbitrary file write via a crafted webhook repository name (holocron-sync --webhook)",
+    "UpdatedAt": "2026-12-11T00:31:00Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 4.9,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.4.1"
+      },
+      "VulnerableVersionRange": "\u003c 1.4.1"
+    }
+  ]
+}
