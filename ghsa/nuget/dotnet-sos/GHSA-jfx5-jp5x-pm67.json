@@ -1,0 +1,68 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-12T00:10:28Z",
+  "Package": {
+    "Ecosystem": "NUGET",
+    "Name": "dotnet-sos"
+  },
+  "Advisory": {
+    "DatabaseId": 554852,
+    "Id": "GSA_kwCzR0hTQS1qZng1LWpwNXgtcG02N84ACHdk",
+    "GhsaId": "GHSA-jfx5-jp5x-pm67",
+    "References": [
+      {
+        "Url": "https://github.com/dotnet/diagnostics/security/advisories/GHSA-jfx5-jp5x-pm67"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118738"
+      },
+      {
+        "Url": "https://github.com/dotnet/announcements/issues/549"
+      },
+      {
+        "Url": "https://github.com/dotnet/diagnostics/issues/6304"
+      },
+      {
+        "Url": "https://github.com/dotnet/diagnostics/releases/tag/v10.0.745401"
+      },
+      {
+        "Url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-118738"
+      },
+      {
+        "Url": "https://www.cve.org/CVERecord?id=CVE-2026-118738"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-jfx5-jp5x-pm67"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-jfx5-jp5x-pm67"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-118738"
+      }
+    ],
+    "Description": "## Executive summary\n\nMicrosoft is releasing this security advisory to provide information about a vulnerability in the .NET diagnostics tools. This advisory also provides guidance on what developers can do to update their applications to remove this vulnerability.\n\nAn affected diagnostic tool on Windows can make an outbound connection to an attacker-controlled server, which may disclose an NTLMv2 hash.\n\n## Announcement\n\nAnnouncement for this issue can be found at https://github.com/dotnet/announcements/issues/549\n\n## CVSS Details\n\n- **Version:** 3.1\n- **Severity:** Medium\n- **Score:** 4.7 (base score)\n- **Vector:** `CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N`\n- **Weakness:** CWE-73 (External Control of File Name or Path)\n\n## Affected Platforms\n\n- **Platforms:** Windows\n- **Architectures:** x86, x64, Arm64; Arm32 in older releases\n\n## \u003ca name=\"affected-packages\"\u003e\u003c/a\u003eAffected Packages\n\nThe vulnerability affects Microsoft .NET projects that use an affected package version listed below.\n\nPackage name | Affected version | Patched version\n------------ | ---------------- | ---------------\n[dotnet-dump](https://www.nuget.org/packages/dotnet-dump) | \u003e= 1.0.3-preview5.19228.1, \u003c 10.0.745401 | 10.0.745401\n[dotnet-sos](https://www.nuget.org/packages/dotnet-sos) | \u003e= 1.0.3-preview5.19228.1, \u003c 10.0.745401 | 10.0.745401\n[dotnet-debug](https://www.nuget.org/packages/dotnet-debug) | \u003e= 0.0.710501, \u003c 0.0.745403 | 0.0.745403\n[dotnet-debugger-extensions](https://www.nuget.org/packages/dotnet-debugger-extensions) | \u003e= 8.0.550103, \u003c 10.0.745403 | 10.0.745403\n\n## Advisory FAQ\n\n### \u003ca name=\"how-affected\"\u003e\u003c/a\u003eHow do I know if I am affected?\n\nIf using a package listed in [affected packages](#affected-packages), you're exposed to the vulnerability.\n\n### \u003ca name=\"how-fix\"\u003e\u003c/a\u003eHow do I fix the issue?\n\n1. To fix the issue please update each affected tool to the patched version listed in [affected packages](#affected-packages):\n\n```console\ndotnet tool update --global dotnet-dump --version 10.0.745401\ndotnet tool update --global dotnet-sos --version 10.0.745401\ndotnet tool update --global dotnet-debug --version 0.0.745403\ndotnet tool update --global dotnet-debugger-extensions --version 10.0.745403\n```\n\n2. If you installed the SOS extension using `dotnet-sos` or `dotnet-debugger-extensions`, run `dotnet-sos install` or `dotnet-debugger-extensions install` after updating the tool.\n3. If you use a separately downloaded `dotnet-dump` or `dotnet-sos` executable, replace it with the executable from the [diagnostics release](https://github.com/dotnet/diagnostics/releases/tag/v10.0.745401).\n4. If you use an older Windows Arm32 build, move to a supported Windows architecture before updating the tools. Windows Arm32 is [no longer supported](https://github.com/dotnet/diagnostics/releases/tag/v9.0.607501).\n5. If you use a separately downloaded `dotnet-debug` executable, replace it with the patched `dotnet-debug` tool from NuGet.\n\n## Other Information\n\n### Reporting Security Issues\n\nIf you have found a potential security issue in a supported version of .NET, please report it to the Microsoft Security Response Center (MSRC) via the [MSRC Researcher Portal](https://msrc.microsoft.com/report/vulnerability/new). Further information can be found in the MSRC [Report an Issue FAQ](https://www.microsoft.com/msrc/faqs-report-an-issue).\n\nSecurity reports made through MSRC may qualify for the Microsoft .NET Bounty. Details of the Microsoft .NET Bounty Program including terms and conditions are at https://aka.ms/corebounty.\n\n### Support\n\nYou can ask questions about this issue on GitHub in the .NET GitHub organization. The main repos are located at https://github.com/dotnet/diagnostics. The Announcements repo (https://github.com/dotnet/Announcements) will contain this bulletin as an issue and will include a link to a discussion issue. You can ask questions in the linked discussion issue.\n\n### Disclaimer\n\nThe information provided in this advisory is provided \"as is\" without warranty of any kind. Microsoft disclaims all warranties, either express or implied, including the warranties of merchantability and fitness for a particular purpose. In no event shall Microsoft Corporation or its suppliers be liable for any damages whatsoever including direct, indirect, incidental, consequential, loss of business profits or special damages, even if Microsoft Corporation or its suppliers have been advised of the possibility of such damages. Some states do not allow the exclusion or limitation of liability for consequential or incidental damages so the foregoing limitation may not apply.\n\n### External Links\n\n[CVE-2026-118738](https://www.cve.org/CVERecord?id=CVE-2026-118738)\n\n### Acknowledgements\n\n- Muhammad Abdul Rehman\n\n### Revisions\n\nV1.0 (December 8, 2026): Advisory published.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-12T00:10:24Z",
+    "Severity": "MODERATE",
+    "Summary": "Microsoft Security Advisory CVE-2026-118738 | .NET Spoofing Vulnerability",
+    "UpdatedAt": "2026-12-12T00:10:28Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 4.7,
+      "VectorString": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "10.0.745401"
+      },
+      "VulnerableVersionRange": "\u003e= 1.0.3-preview5.19228.1, \u003c 10.0.745401"
+    }
+  ]
+}

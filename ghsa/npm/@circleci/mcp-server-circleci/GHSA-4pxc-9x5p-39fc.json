@@ -1,0 +1,59 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-11T22:23:05Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@circleci/mcp-server-circleci"
+  },
+  "Advisory": {
+    "DatabaseId": 554833,
+    "Id": "GSA_kwCzR0hTQS00cHhjLTl4NXAtMzlmY84ACHdR",
+    "GhsaId": "GHSA-4pxc-9x5p-39fc",
+    "References": [
+      {
+        "Url": "https://github.com/CircleCI-Public/mcp-server-circleci/security/advisories/GHSA-4pxc-9x5p-39fc"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95857"
+      },
+      {
+        "Url": "https://github.com/CircleCI-Public/mcp-server-circleci/pull/183"
+      },
+      {
+        "Url": "https://github.com/CircleCI-Public/mcp-server-circleci/commit/9455eb34c98dd9691e3fb510eddf63abffc4516d"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-4pxc-9x5p-39fc"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-4pxc-9x5p-39fc"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-95857"
+      }
+    ],
+    "Description": "### Impact\nThe get_build_failure_logs and download_usage_api_data tools accept an outputDir parameter that is passed directly to fs.mkdirSync() and fs.writeFileSync() without path validation, allowing arbitrary directory creation and file writes anywhere the MCP server process has filesystem access. The find_underused_resource_classes tool has the same gap on the read side via csvFilePath.\n\nAdditionally, jobId, startDate, and endDate parameters are interpolated directly into output filenames without sanitization, allowing a caller to escape the output directory via filename components.\n\nAny user running mcp-server-circleci is affected. Since MCP servers typically run with the invoking user's privileges, an attacker who controls tool input (for example, via prompt injection to the LLM client, or directly on the HTTP transport) can write files to any path writable by that user — potentially overwriting configuration files, injecting scripts, or writing to other sensitive locations.\n\n### Patches\nThe fix landed in [PR #183](https://github.com/CircleCI-Public/mcp-server-circleci/pull/183), which validates caller-supplied filesystem paths. Users should upgrade to 0.19.1 or later.\n\n### Workarounds\nThere is no workaround other than upgrading. Users who cannot upgrade immediately should avoid using the get_build_failure_logs and download_usage_api_data tools, or restrict the MCP server process's filesystem permissions.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-11T22:23:03Z",
+    "Severity": "HIGH",
+    "Summary": "CircleCI MCP Server: Path Traversal / Arbitrary File Write",
+    "UpdatedAt": "2026-12-11T22:23:05Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 8.8,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.19.1"
+      },
+      "VulnerableVersionRange": "\u003c 0.19.1"
+    }
+  ]
+}

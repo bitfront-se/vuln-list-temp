@@ -1,0 +1,56 @@
+{
+  "Severity": "LOW",
+  "UpdatedAt": "2026-12-11T22:17:13Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "async-upnp-client"
+  },
+  "Advisory": {
+    "DatabaseId": 554829,
+    "Id": "GSA_kwCzR0hTQS05NHY0LTJmdmYtZmY4cM4ACHdN",
+    "GhsaId": "GHSA-94v4-2fvf-ff8p",
+    "References": [
+      {
+        "Url": "https://github.com/StevenLooman/async_upnp_client/security/advisories/GHSA-94v4-2fvf-ff8p"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-75515"
+      },
+      {
+        "Url": "https://github.com/StevenLooman/async_upnp_client/commit/4b005375b67b71363842c575bf82e936b3ea1f7d"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-94v4-2fvf-ff8p"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-94v4-2fvf-ff8p"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-75515"
+      }
+    ],
+    "Description": "### Impact\n\nA malicious UPnP device on the local\nnetwork — or an attacker able to inject SSDP responses — can cause an\napplication using `async-upnp-client` to issue HTTP requests to arbitrary\ninternal or external hosts, including cloud-metadata endpoints\n(`169.254.169.254`), loopback services, and other internal systems.\n\nTwo weaknesses contribute:\n\n1. **Unvalidated service URLs (primary).** After fetching a device description\n   from a validated `LOCATION`, the library took the `controlURL`, `SCPDURL`,\n   and `eventSubURL` values from the description XML and resolved them with\n   `urljoin()`. Since `urljoin()` returns an absolute URL unchanged, a rogue\n   device could supply absolute URLs to any host, bypassing the `LOCATION`\n   validation entirely; the library would then fetch the SCPD and send SOAP\n   control/eventing requests to those URLs.\n2. **Weak discovery-location validation.** `is_valid_location()` rejected\n   loopback/link-local `LOCATION`s with naive substring matching, which was\n   bypassable via numeric/obfuscated forms (decimal, octal, hex, IPv4-mapped\n   IPv6, percent-encoded), credentials in the authority, and `0.0.0.0`.\n\n**Who is impacted:** applications performing automatic UPnP/SSDP discovery with\n`async-upnp-client \u003c= 0.47.0` on a network reachable by an attacker (e.g. a\nshared LAN). The library is widely used, including by Home Assistant.\n\nThis is a **blind** SSRF: the attacker triggers the requests but does not receive\nthe responses from internal targets, and exploitation depends on the victim\ndiscovering an attacker-supplied device on the local segment\n\n### Patches\n\nYes. Upgrade to **async-upnp-client 0.47.1** or later.\n\n- Service `controlURL` / `SCPDURL` / `eventSubURL` are now validated before use:\n  a value that resolves to a different host than the device description URL, or\n  that is malformed, is refused. Per UDA 1.1/2.0 these elements must be relative\n  to the description URL, so conformant devices are unaffected. In strict mode a\n  `UpnpError` is raised; in non-strict mode (used by Home Assistant) the offending\n  service is skipped with a warning.\n- `is_valid_location()` now uses proper URL/IP parsing instead of substring\n  matching — rejecting loopback, unspecified, and IPv4 link-local\n  (cloud-metadata) addresses, normalizing obfuscated IPv4 encodings (decimal,\n  octal, hex, short, percent-encoded) and IPv4-mapped IPv6, and rejecting\n  malformed locations rather than raising.\n\nNote: the discovery-location check remains best-effort defence-in-depth, not a\nsecurity boundary. A DNS hostname that resolves to an internal address (including\nvia DNS rebinding or LAN name-resolution poisoning) is still permitted, because\nthe UPnP specification allows hostnames in URLs and they cannot be distinguished\nfrom legitimate device names at parse time. Robust protection against\nhostname-based SSRF requires validating the resolved peer address at connect\ntime, in the HTTP layer or consuming application.\n\n### Workarounds\n\nNo complete workaround exists for affected versions other than upgrading.\nOperators can reduce exposure by:\n\n- running UPnP/SSDP discovery only on trusted networks;\n- blocking egress from the host to `169.254.169.254/32`, loopback, and sensitive\n  internal endpoints via host/network firewall rules.\n\n### Related\n\n- CWE-918: Server-Side Request Forgery (SSRF) — https://cwe.mitre.org/data/definitions/918.html\n- UPnP Device Architecture 2.0 (§2.3, §3, §4 — service URLs must be relative to the description URL) — https://openconnectivity.org/upnp-specs/UPnP-arch-DeviceArchitecture-v2.0-20200417.pdf\n- Fix: https://github.com/StevenLooman/async_upnp_client-ghsa-94v4-2fvf-ff8p/pull/1\n- Release: https://pypi.org/project/async-upnp-client/0.47.1/",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-11T22:17:09Z",
+    "Severity": "LOW",
+    "Summary": "async-upnp-client: SSRF via unvalidated service URLs and weak discovery-location validation",
+    "UpdatedAt": "2026-12-11T22:17:13Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 3.1,
+      "VectorString": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.47.1"
+      },
+      "VulnerableVersionRange": "\u003c= 0.47.0"
+    }
+  ]
+}

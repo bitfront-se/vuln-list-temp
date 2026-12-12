@@ -1,0 +1,52 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-12T00:00:16Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@wbce-d9/directus9"
+  },
+  "Advisory": {
+    "DatabaseId": 554851,
+    "Id": "GSA_kwCzR0hTQS1tZjU5LTN3NTItdnZmds4ACHdj",
+    "GhsaId": "GHSA-mf59-3w52-vvfv",
+    "References": [
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-mf59-3w52-vvfv"
+      },
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/pull/540"
+      },
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/commit/b410b6fbe8348d9134a10dd93e74306e541e0026"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-mf59-3w52-vvfv"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-mf59-3w52-vvfv"
+      }
+    ],
+    "Description": "\u003e Fixed in d9 by #540, released in `@wbce-d9/api` 12.9.2, `@wbce-d9/directus9` 12.0.30.\n\n### Summary\n\nThe Mail Service's renderTemplate resolves a user-influenced template name with path.resolve/path.join and never checks the result stays inside the templates directory, so a ../ value or an absolute path renders a .liquid file outside the templates root into the email body. The template value is controlled by any user who can configure a Flow \"Send Email\" operation. Broken containment confirmed dynamically on an isolated local d9 v12.0.27 (127.0.0.1 only). Honest scope: full host-file disclosure is not possible, as only files ending in `.liquid` can be rendered from outside the templates root, so this is primarily a defense-in-depth gap. Corresponds to upstream Directus advisory GHSA-5h38-6755-g83w.\n\n### Details\n\n`api/src/services/mail/index.ts`, `renderTemplate`:\n\n```ts\nprivate async renderTemplate(template: string, variables: Record\u003cstring, any\u003e) {\n    const customTemplatePath = path.resolve(env['EXTENSIONS_PATH'], 'templates', template + '.liquid');\n    const systemTemplatePath = path.join(__dirname, 'templates', template + '.liquid');\n\n    const templatePath = (await fse.pathExists(customTemplatePath)) ? customTemplatePath : systemTemplatePath;\n\n    if ((await fse.pathExists(templatePath)) === false) {\n        throw new InvalidPayloadException(`Template \"${template}\" doesn't exist.`);\n    }\n\n    const templateString = await fse.readFile(templatePath, 'utf8');\n    const html = await liquidEngine.parseAndRender(templateString, variables);\n    return html;\n}\n```\nPermalink: https://github.com/LaWebcapsule/d9/blob/0d795da2d1c61d901fdeed7d6c47c78e5efcf997/api/src/services/mail/index.ts#L83-L96\n\n`path.resolve(env['EXTENSIONS_PATH'], 'templates', template + '.liquid')` collapses `../` segments, so a relative `template` such as `../../uploads/evil` resolves outside the templates root. No check rejects a resolved path that escaped the intended directory. The `template` value reaches this function from the Flow mail operation option (`api/src/operations/mail/index.ts`, `name: template || 'base'`).\n\n\n### Proof of concept\n\nBecause the routine appends `.liquid`, the traversal lands on a file named `\u003cpath\u003e.liquid`. To demonstrate the broken containment, a benign marker template was placed outside the mail templates root, at `/directus/uploads/codescout_marker.liquid` (a storage root), with the content:\n```\nCODESCOUT_MAILPOC project=\u003c\u003c{{projectName}}\u003e\u003e url=\u003c\u003c{{projectUrl}}\u003e\u003e\n```\nA Flow with a \"Send Email\" operation was then configured (as admin) with:\n```json\n{\"type\":\"template\",\"subject\":\"codescout-poc\",\"to\":[\"victim@example.com\"],\n \"template\":\"../../uploads/codescout_marker\",\"data\":{}}\n```\n`customTemplatePath` resolves `('/directus/extensions','templates','../../uploads/codescout_marker.liquid')` → `/directus/uploads/codescout_marker.liquid`, a file **outside** the mail templates directory. Triggering the flow sent an email whose rendered body was:\n```\nCODESCOUT_MAILPOC project=\u003c\u003cd9\u003e\u003e url=\u003c\u003c\u003e\u003e\n```\nThis proves (a) the `../` traversal escaped the templates root, and (b) the out-of-root file was read and Liquid-rendered (`{{projectName}}` resolved to the instance's project name \"d9\"). Captured from a local SMTP sink; no mail left the isolated environment.\n\n## Exploitability (honest scope)\n- The containment flaw itself is confirmed: the mail service will read and render any `.liquid` file reachable by traversal from the templates root.\n- Arbitrary host files cannot be disclosed: `.liquid` is always appended to the template name, and Liquid `include`/`render`/`layout` directives inside a placed template, whatever the extension they name, are kept inside the template roots by the Liquid engine. The only exception is a `.liquid` symbolic link to another file, which d9 itself cannot create (it requires separate access to the server). Abuse requires placing a `.liquid` file with attacker content at a known path. In this PoC the marker file was placed directly on disk to demonstrate the render. On local storage, a file uploaded through `/files` with a `.liquid` name is stored as `\u003cid\u003e.liquid` in the storage root, so any user allowed to upload files can place one.\n- d9 has already published a fix for client-controlled `filename_disk` / storage-key prefixes (GHSA-9v9p-pxh4-qxj9), but it does not prevent the upload above. The missing path containment should nonetheless be fixed, as it removes the dependency on any placement primitive.\n- If the \"Send Email\" operation takes its template name from the trigger data (for example `{{$trigger.query.t}}` in a webhook flow), the caller of that flow chooses the name, unauthenticated included.\n\n### Impact\n\nWith a usable file-placement primitive this is a Local File Inclusion: an application-level user (Flow editor) reads `.liquid` files outside the application boundary (for example co-tenant templates in shared hosting). Without one, it is a confirmed path-containment weakness (defense-in-depth) that renders templates from outside the intended directory.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-12T00:00:13Z",
+    "Severity": "MODERATE",
+    "Summary": "d9: Mail Service template name is not confined to the templates directory (path traversal / out-of-root template render)",
+    "UpdatedAt": "2026-12-12T00:00:16Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 4.3,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "12.0.30"
+      },
+      "VulnerableVersionRange": "\u003c= 12.0.29"
+    }
+  ]
+}

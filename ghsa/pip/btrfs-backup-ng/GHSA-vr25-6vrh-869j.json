@@ -1,0 +1,62 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-11T22:15:15Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "btrfs-backup-ng"
+  },
+  "Advisory": {
+    "DatabaseId": 554827,
+    "Id": "GSA_kwCzR0hTQS12cjI1LTZ2cmgtODY5as4ACHdL",
+    "GhsaId": "GHSA-vr25-6vrh-869j",
+    "References": [
+      {
+        "Url": "https://github.com/berrym/btrfs-backup-ng/security/advisories/GHSA-vr25-6vrh-869j"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86057"
+      },
+      {
+        "Url": "https://github.com/berrym/btrfs-backup-ng/commit/470fa48592b9469fd65d95abad9d1df8ce6a3192"
+      },
+      {
+        "Url": "https://github.com/berrym/btrfs-backup-ng/commit/cf5b0f9cecfd08b85fb982db42c1e7bae3ecbca5"
+      },
+      {
+        "Url": "https://github.com/berrym/btrfs-backup-ng/releases/tag/v0.8.4"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-vr25-6vrh-869j"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-vr25-6vrh-869j"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-86057"
+      }
+    ],
+    "Description": "### Summary\nA raw target (`raw://` / `raw+ssh://`) configured with `encrypt = \"gpg\"` or `encrypt = \"openssl_enc\"` was written **unencrypted**. The configuration loader dropped the `encrypt` / `gpg_recipient` / `gpg_keyring` / `openssl_cipher` settings, so the raw endpoint received no encryption method and produced plaintext stream files — with no error or warning.\n\n### Impact\nAnyone who configured GPG or OpenSSL encryption for a raw target has backups stored in cleartext, potentially on offsite or untrusted destinations. A documented feature silently failed to a security downgrade.\n\n### Patches\nUpgrade to **0.8.4**. The loader now carries the encryption settings and threads them to the endpoint; the whole path **fails closed** — if encryption is requested but cannot be applied, the backup aborts with an error instead of writing plaintext. Encryption is validated at config load (gpg requires a recipient; encryption is rejected on non-raw targets). Verified end-to-end against real gpg and openssl (local and `raw+ssh`).\n\n### Workarounds\nNone prior to 0.8.4; do not rely on raw-target encryption before then.\n\n### Remediation for existing backups\nThe fix protects **future** backups only; it cannot retroactively encrypt or un-expose data already written in cleartext (it may already have been replicated, cloud-synced, or written to media that cannot be reliably wiped). Treat existing raw \"encrypted\" backups as cleartext and, where practical, recreate them from source with 0.8.4. A utility to encrypt existing raw backups in place is planned for a follow-up release.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-11T22:15:09Z",
+    "Severity": "MODERATE",
+    "Summary": "btrfs-backup-ng: Raw-target encryption silently ignored — backups written in plaintext",
+    "UpdatedAt": "2026-12-11T22:15:15Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.8.4"
+      },
+      "VulnerableVersionRange": "\u003c 0.8.4"
+    }
+  ]
+}

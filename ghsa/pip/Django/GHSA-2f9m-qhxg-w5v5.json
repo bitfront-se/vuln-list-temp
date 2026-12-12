@@ -1,0 +1,92 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-11T22:22:26Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "Django"
+  },
+  "Advisory": {
+    "DatabaseId": 398471,
+    "Id": "GSA_kwCzR0hTQS0yZjltLXFoeGctdzV2Nc4ABhSH",
+    "GhsaId": "GHSA-2f9m-qhxg-w5v5",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-15337"
+      },
+      {
+        "Url": "https://github.com/django/django/commit/224dbc832586ad5cfb0237c2ff30d14baeaddc6f"
+      },
+      {
+        "Url": "https://github.com/django/django/commit/27137e655e442e81095f1f8f77ff3870d9fdf169"
+      },
+      {
+        "Url": "https://github.com/django/django/commit/5b3523d29be25948e1dd90b3863a002f00fc865f"
+      },
+      {
+        "Url": "https://github.com/django/django/commit/c72a5dbb64d0777f3f471f1be94e8b2ca91e0959"
+      },
+      {
+        "Url": "https://docs.djangoproject.com/en/dev/releases/security"
+      },
+      {
+        "Url": "https://groups.google.com/g/django-announce"
+      },
+      {
+        "Url": "https://www.djangoproject.com/weblog/2026/aug/04/security-releases"
+      },
+      {
+        "Url": "https://docs.djangoproject.com/en/5.2/releases/5.2.17/#cve-2026-15337-potential-denial-of-service-vulnerability-in-check-for-language"
+      },
+      {
+        "Url": "https://docs.djangoproject.com/en/6.0/releases/6.0.8/#cve-2026-15337-potential-denial-of-service-vulnerability-in-check-for-language"
+      },
+      {
+        "Url": "https://docs.djangoproject.com/en/6.1/releases/6.1"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-2f9m-qhxg-w5v5"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-2f9m-qhxg-w5v5"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-15337"
+      }
+    ],
+    "Description": "An issue was discovered in Django 5.2 before 5.2.17, 6.0 before 6.0.8 and 6.1a1 through 6.1rc1 before stable 6.1\n`django.utils.translation.check_for_language()` is subject to a potential denial-of-service attack when given many distinct, very long language codes, which are retained as keys in an in-memory cache and consume process memory. Such codes reach the function through the `django.views.i18n.set_language()` view, which is not routed by default. The consumed memory is bounded, since request data is limited by the `DATA_UPLOAD_MAX_MEMORY_SIZE` setting (default 2.5 MB) and the cache holds a fixed maximum number of entries.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank Jaeyoung Jang for reporting this issue.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-08-04T18:31:27Z",
+    "Severity": "MODERATE",
+    "Summary": "Django: Potential denial of service in check_for_language()",
+    "UpdatedAt": "2026-12-11T22:22:26Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 5.3,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "6.1"
+      },
+      "VulnerableVersionRange": "\u003e= 6.1a1, \u003c= 6.1rc1"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "6.0.8"
+      },
+      "VulnerableVersionRange": "\u003e= 6.0, \u003c 6.0.8"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "5.2.17"
+      },
+      "VulnerableVersionRange": "\u003e= 5.2, \u003c 5.2.17"
+    }
+  ]
+}

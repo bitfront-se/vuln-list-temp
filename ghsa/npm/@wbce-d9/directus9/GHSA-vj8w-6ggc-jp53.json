@@ -1,0 +1,52 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-11T23:35:17Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@wbce-d9/directus9"
+  },
+  "Advisory": {
+    "DatabaseId": 554847,
+    "Id": "GSA_kwCzR0hTQS12ajh3LTZnZ2MtanA1M84ACHdf",
+    "GhsaId": "GHSA-vj8w-6ggc-jp53",
+    "References": [
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/security/advisories/GHSA-vj8w-6ggc-jp53"
+      },
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/pull/529"
+      },
+      {
+        "Url": "https://github.com/LaWebcapsule/d9/commit/009767d2fe77aafb8ae8c0b1136f20387ca291db"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-vj8w-6ggc-jp53"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-vj8w-6ggc-jp53"
+      }
+    ],
+    "Description": "\u003e Port of upstream [GHSA-xw72-c69j-h2rj](https://github.com/directus/directus/security/advisories/GHSA-xw72-c69j-h2rj). d9 inherits the vulnerable code from Directus 9. Fixed in d9 by #529, released in `@wbce-d9/api` 12.9.1, `@wbce-d9/directus9` 12.0.29.\n\n## Summary\n\nDirectus exposed the utility endpoints `POST /utils/hash/generate` and `POST /utils/hash/verify` to unauthenticated callers. The verify endpoint validated a caller-supplied Argon2 hash directly. Because Argon2 reads its cost parameters (memory, iterations, parallelism) from the encoded hash string, an unauthenticated attacker could supply a hash with very high cost parameters and force the server to perform an expensive verification for each request.\n\n### Impact\n\nAn unauthenticated attacker can trigger high-cost password-verification work with a small number of requests. Because each verification can be configured to allocate a large amount of memory and CPU, a low volume of concurrent requests can exhaust server resources. This shares the same compute path used by legitimate authentication, so login and other authentication flows are degraded or made unavailable.\n\nIn testing, 8 concurrent requests increased administrator login latency from roughly 0.5 seconds to 6.6-7.1 seconds (about 13-14x slower than baseline). Higher-cost parameters and greater concurrency can drive the host toward memory exhaustion and process failure.\n\n### Affected component\n\nThe `/utils/hash/generate` and `/utils/hash/verify` HTTP endpoints (and their GraphQL and SDK equivalents), which were reachable without authentication and did not enforce a limit on the Argon2 cost parameters accepted from the request.\n\n## Credits\n\nReported by @lalalala5678",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-11T23:35:14Z",
+    "Severity": "HIGH",
+    "Summary": "d9: Directus is vulnerable to denial of service through unauthenticated Argon2 hash utility endpoints",
+    "UpdatedAt": "2026-12-11T23:35:17Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "12.0.29"
+      },
+      "VulnerableVersionRange": "\u003c= 12.0.28"
+    }
+  ]
+}
