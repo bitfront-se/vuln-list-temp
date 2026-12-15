@@ -1,0 +1,55 @@
+{
+  "Severity": "CRITICAL",
+  "UpdatedAt": "2026-12-14T16:20:57Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@convex-dev/auth"
+  },
+  "Advisory": {
+    "DatabaseId": 555608,
+    "Id": "GSA_kwCzR0hTQS04Mjk0LXFyZ3EtcjJwd84ACHpY",
+    "GhsaId": "GHSA-8294-qrgq-r2pw",
+    "References": [
+      {
+        "Url": "https://github.com/convex/convex-auth/security/advisories/GHSA-8294-qrgq-r2pw"
+      },
+      {
+        "Url": "https://github.com/convex/convex-auth/commit/03d0d726b0176276b5ac77a67db979a959a3e095"
+      },
+      {
+        "Url": "https://github.com/convex/convex-auth/commit/2e0457bda73380a97dd950596d1961a1fb5bd121"
+      },
+      {
+        "Url": "https://github.com/convex/convex-auth/releases/tag/v0.0.99"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-8294-qrgq-r2pw"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-8294-qrgq-r2pw"
+      }
+    ],
+    "Description": "### Summary\n\n**Convex  strongly recommends Convex Auth v1 users to update to `@convex-dev/auth@0.0.99` or later.**\n\n`@convex-dev/auth` up to 0.0.98 does not apply its failed sign-in rate limit to every path that checks a password. An unauthenticated attacker who knows the email of an account can guess its password without a limit, even when the account is locked after failed sign-ins. A correct guess signs the attacker in as that user.\n\nThis affects every application that uses a password-based provider. Accounts with weak or reused passwords are at most risk.\n\n### Impact\nAccount takeover of users of the application, through password guessing. The attacker can read and change everything that the user can.\n\nThis happens when:\n- The application uses `@convex-dev/auth` \u003c 0.0.99.\n- AND it uses a password-based provider: the built-in `Password` provider, or a custom provider (built on `ConvexCredentials`) that checks passwords.\n- AND the attacker knows the email (or account ID) of the target account.\n\nNot affected:\n- Convex Auth v2 (`@convex-dev/auth` 2.0.0 and later)\n- Applications that only use OAuth, OIDC, `Anonymous`, or email/phone OTP sign-in.\n\nThe vulnerable code runs inside the application's own Convex deployment, so Convex cloud, self-hosted and local deployments are affected in the same way.\n\n### Remediation and mitigation\nUpgrade to `@convex-dev/auth@0.0.99` or later and redeploy. This update has no breaking changes.\n\nConvex is not aware of any exploitation of this issue in the wild. Exploiting it requires a large number of calls to the `auth:signIn` action. If your deployment's function call volume shows no unusual spike of `auth:signIn` calls, it is unlikely that it was exploited.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-14T16:20:54Z",
+    "Severity": "CRITICAL",
+    "Summary": "Convex Auth v1: Password brute force bypassing the sign-in rate limit",
+    "UpdatedAt": "2026-12-14T16:20:57Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.0.99"
+      },
+      "VulnerableVersionRange": "\u003c 0.0.99"
+    }
+  ]
+}

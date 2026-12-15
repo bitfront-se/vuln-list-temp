@@ -1,0 +1,65 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-14T18:05:23Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "parse-nested-form-data"
+  },
+  "Advisory": {
+    "DatabaseId": 555641,
+    "Id": "GSA_kwCzR0hTQS0yN2c0LThnZnAtbW0yas4ACHp5",
+    "GhsaId": "GHSA-27g4-8gfp-mm2j",
+    "References": [
+      {
+        "Url": "https://github.com/milamer/parse-nested-form-data/security/advisories/GHSA-27g4-8gfp-mm2j"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150447"
+      },
+      {
+        "Url": "https://github.com/milamer/parse-nested-form-data/commit/cd88e9e2f8ff087b6aff85904a581363fcc08834"
+      },
+      {
+        "Url": "https://github.com/milamer/parse-nested-form-data/blob/v1.0.1/src/index.ts#L527-L531"
+      },
+      {
+        "Url": "https://github.com/milamer/parse-nested-form-data/releases/tag/v1.1.0"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/parse-nested-form-data-from-1.0.0-before-1.1.0-inefficient-algorithmic-complexity-via-parseformdata"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-27g4-8gfp-mm2j"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-27g4-8gfp-mm2j"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-150447"
+      }
+    ],
+    "Description": "### Impact\n\nA single form field with a large array index in its name, such as `a[100000000]`, blocks the JavaScript event loop while `parseFormData` runs. The time grows with the index: about 1.4 s for `a[10000000]`, about 14 s for `a[100000000]`, and minutes for `a[4294967294]`. The field name is about 15 bytes, and several such fields add up.\n\nAny server that parses untrusted `FormData` with this library (for example a Remix or React Router action) can be made unresponsive by one unauthenticated request. All builds (CJS, ESM, UMD) are affected.\n\nAlso fixed in the same release: 200 000 ordered entries threw a `RangeError`, and indices above `4294967294` were silently dropped.\n\n### Patches\n\nFixed in **1.1.0**. Arrays are now compacted in time proportional to the number of entries, not to the largest index. An index above `4294967294` (the largest JavaScript array index) throws the new `InvalidPathError`.\n\n```sh\nnpm install parse-nested-form-data@^1.1.0\n```\n\n### Workarounds\n\nIf you can't upgrade, reject field names with long digit runs inside brackets before calling `parseFormData`, for example names that match `/\\[\\d{7,}\\]/`.\n\n### Details\n\n`parseFormData` stored each value at the given array index and then compacted every ordered array with `orderedArray.splice(0, orderedArray.length, ...orderedArray.flat(0))`. Both `flat(0)` and `splice` visit every slot up to the array's `length`, so one value at a huge index made a sparse array whose compaction took seconds to minutes. Spreading many values into `splice` also overflowed the call stack.\n\n### Credits\n\nReported by Zachariah Mithani (@zachariah-mithani, AploSec).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-14T18:05:20Z",
+    "Severity": "HIGH",
+    "Summary": "parse-nested-form-data vulnerable to denial of service via large array indices",
+    "UpdatedAt": "2026-12-14T18:05:23Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.1.0"
+      },
+      "VulnerableVersionRange": "\u003e= 1.0.0, \u003c 1.1.0"
+    }
+  ]
+}

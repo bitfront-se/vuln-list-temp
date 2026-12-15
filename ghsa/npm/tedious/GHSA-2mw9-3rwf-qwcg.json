@@ -1,0 +1,68 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-14T22:07:27Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "tedious"
+  },
+  "Advisory": {
+    "DatabaseId": 555855,
+    "Id": "GSA_kwCzR0hTQS0ybXc5LTNyd2YtcXdjZ84ACHtP",
+    "GhsaId": "GHSA-2mw9-3rwf-qwcg",
+    "References": [
+      {
+        "Url": "https://github.com/tediousjs/tedious/security/advisories/GHSA-2mw9-3rwf-qwcg"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150442"
+      },
+      {
+        "Url": "https://github.com/tediousjs/tedious/pull/1852"
+      },
+      {
+        "Url": "https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5"
+      },
+      {
+        "Url": "https://github.com/tediousjs/tedious/blob/v20.4.0/src/outgoing-message-stream.ts#L29-L43"
+      },
+      {
+        "Url": "https://github.com/tediousjs/tedious/releases/tag/v20.4.1"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/tedious-from-0.0.5-before-20.4.1-infinite-loop-via-envchange-packet-size"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-2mw9-3rwf-qwcg"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-2mw9-3rwf-qwcg"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-150442"
+      }
+    ],
+    "Description": "### Summary\n\nThe client accepts a server-sent ENVCHANGE PACKET_SIZE value without validating it. `OutgoingMessageStream._write()` computes the payload length as `packetSize - 8`. With a packet size of 8 the length is 0, so `slice(0, 0)` and `consume(0)` never shrink the buffer and the `while` loop never ends; it runs synchronously, blocking the Node.js event loop while pushing packets and growing the heap. Negative values make the length negative, which also keeps the loop condition true.\n\n### Details\n\n- `src/token/env-change-token-parser.ts:85-86`: the server-sent PACKET_SIZE value is `parseInt`ed with no bounds check\n- `src/token/handler.ts:399` (`Login7TokenHandler`, during login) and `:461` (`RequestTokenHandler`): pass it to `messageIo.packetSize()`\n- `src/message-io.ts:58`: assigns it to `outgoingMessageStream.packetSize` unchecked\n- `src/outgoing-message-stream.ts:30-41`: `_write()` splits outgoing data into packets of `packetSize - HEADER_LENGTH` bytes\n\n### Proof of concept\n\n1. Run a fake TDS server over loopback that sends an ENVCHANGE PACKET_SIZE token with a value of 8 or less during login.\n2. Connect to it with the unmodified tedious 20.3.8 npm package and send a request.\n3. The client spins forever in OutgoingMessageStream or exhausts the heap, and the Node.js process stops serving.\n\n### Impact\n\nA malicious SQL Server, or an attacker who can impersonate one, can hang or crash any Node.js process that connects to it with tedious. The token is accepted during login, before authentication completes. Because the loop blocks the event loop, the whole process and every other connection and request it serves are affected, not only the malicious connection. Impersonation by a network attacker requires encryption to be off or certificate validation to be disabled (`trustServerCertificate`).\n\n\n### Patches\n\nFixed in **tedious 20.4.1**. tedious now rejects packet sizes outside the 512–32767 range allowed by the TDS protocol. An invalid value fails the login or the current request, closes the connection, and is never used.\n\n- Fix: https://github.com/tediousjs/tedious/pull/1852 (commit https://github.com/tediousjs/tedious/commit/4bbdac8934156cc974d7685609b499ef0e5676a5)\n- Release: https://github.com/tediousjs/tedious/releases/tag/v20.4.1\n\n### Workarounds\n\nUpgrade to 20.4.1. If you can't upgrade right away, connect only to trusted servers with `encrypt: true` (or `strict`) and certificate validation on (`trustServerCertificate: false`), so a network attacker can't impersonate the server.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-14T22:07:23Z",
+    "Severity": "HIGH",
+    "Summary": "tedious: Infinite Loop in OutgoingMessageStream via ENVCHANGE PACKET_SIZE",
+    "UpdatedAt": "2026-12-14T22:07:27Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "20.4.1"
+      },
+      "VulnerableVersionRange": "\u003c= 20.4.0"
+    }
+  ]
+}

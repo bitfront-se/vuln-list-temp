@@ -1,0 +1,55 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-14T16:11:22Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@convex-dev/auth"
+  },
+  "Advisory": {
+    "DatabaseId": 555600,
+    "Id": "GSA_kwCzR0hTQS01NzloLTRjZnAtZmg1M84ACHpQ",
+    "GhsaId": "GHSA-579h-4cfp-fh53",
+    "References": [
+      {
+        "Url": "https://github.com/get-convex/convex-auth/security/advisories/GHSA-579h-4cfp-fh53"
+      },
+      {
+        "Url": "https://github.com/convex/convex-auth/pull/665"
+      },
+      {
+        "Url": "https://github.com/convex/convex-auth/commit/d2c2b827064405be7fadd7cba4245cdc1cfca4f2"
+      },
+      {
+        "Url": "https://github.com/convex/convex-auth/releases/tag/v0.0.96"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-579h-4cfp-fh53"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-579h-4cfp-fh53"
+      }
+    ],
+    "Description": "### Impact\nAn unauthenticated caller could delete or modify a document in any table by ID. Convex IDs can't be guessed, but are often available within apps that query data.\n\n### Patches\nUpgrading to v0.0.96 closes the attack vector with no further changes required.\n\n### Workarounds\nIf unable to upgrade, replace the `store` export in `convex/auth.ts` with a wrapper that checks IDs before calling the library. This requires `convex` 1.17 or later.\n\n```ts\n// convex/auth.ts\nimport { convexAuth } from \"@convex-dev/auth/server\";\nimport { v } from \"convex/values\";\nimport { internal } from \"./_generated/api\";\nimport { internalMutation } from \"./_generated/server\";\n\nexport const { auth, signIn, signOut, store: authStore, isAuthenticated } =\n  convexAuth({\n    // your existing config\n  });\n\nexport const store = internalMutation({\n  args: { args: v.any() },\n  handler: async (ctx, { args }): Promise\u003cany\u003e =\u003e {\n    if (args.type === \"refreshSession\") {\n      const [refreshTokenId, sessionId] = args.refreshToken.split(\"|\");\n      if (\n        ctx.db.normalizeId(\"authRefreshTokens\", refreshTokenId) === null ||\n        ctx.db.normalizeId(\"authSessions\", sessionId) === null\n      ) {\n        return null;\n      }\n    }\n    if (\n      args.type === \"verifierSignature\" \u0026\u0026\n      ctx.db.normalizeId(\"authVerifiers\", args.verifier) === null\n    ) {\n      throw new Error(\"Invalid verifier\");\n    }\n    return await ctx.runMutation(internal.auth.authStore, { args });\n  },\n});\n```\n\nAfter upgrading to v0.0.96, delete the wrapper and export the library's `store` under the name `store`.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-14T16:11:20Z",
+    "Severity": "HIGH",
+    "Summary": "convex-dev/auth: Unauthorized cross-table document modification via caller-controlled IDs",
+    "UpdatedAt": "2026-12-14T16:11:22Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.0.96"
+      },
+      "VulnerableVersionRange": "\u003c 0.0.96"
+    }
+  ]
+}
