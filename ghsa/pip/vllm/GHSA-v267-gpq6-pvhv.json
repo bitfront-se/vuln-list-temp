@@ -1,0 +1,59 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-16T18:30:51Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "vllm"
+  },
+  "Advisory": {
+    "DatabaseId": 557708,
+    "Id": "GSA_kwCzR0hTQS12MjY3LWdwcTYtcHZods4ACIKM",
+    "GhsaId": "GHSA-v267-gpq6-pvhv",
+    "References": [
+      {
+        "Url": "https://github.com/vllm-project/vllm/security/advisories/GHSA-v267-gpq6-pvhv"
+      },
+      {
+        "Url": "https://github.com/vllm-project/vllm/pull/47010"
+      },
+      {
+        "Url": "https://github.com/vllm-project/vllm/commit/364ee36af1ed72a7ae3700b14db8099bc1b94e6c"
+      },
+      {
+        "Url": "https://github.com/vllm-project/vllm/releases/tag/v0.25.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-v267-gpq6-pvhv"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-v267-gpq6-pvhv"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-59719"
+      }
+    ],
+    "Description": "## Summary\n\nThe vLLM multimodal image loader can exhaust server memory when it decodes an image with excessive dimensions. Deployments that accept user-supplied images are affected.\n\n## Details\n\nThe loader opened images with Pillow and proceeded to normalization and pixel decoding without enforcing a vLLM pixel limit. Decoding can allocate substantially more memory than the encoded file occupies.\n\n## Impact\n\nExhausting host memory can terminate the API worker and interrupt service for other requests.\n\n## Affected versions\n\nThis affects `vllm` versions `\u003c 0.25.0`. The first fixed release is `0.25.0`.\n\n## Remediation\n\nThe image loader now checks the declared width and height against `VLLM_MAX_IMAGE_PIXELS` before normalization and pixel decoding. Keep a finite pixel limit enabled on deployments that accept untrusted images.\n\nA fix for this was introduced in https://github.com/vllm-project/vllm/pull/47010.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-16T18:30:48Z",
+    "Severity": "HIGH",
+    "Summary": "vllm: Oversized images can exhaust server memory and disrupt service",
+    "UpdatedAt": "2026-12-16T18:30:51Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.25.0"
+      },
+      "VulnerableVersionRange": "\u003c 0.25.0"
+    }
+  ]
+}

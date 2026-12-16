@@ -1,0 +1,65 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-16T18:24:17Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.http4s:http4s-ember-core_2.12"
+  },
+  "Advisory": {
+    "DatabaseId": 557706,
+    "Id": "GSA_kwCzR0hTQS1qcnh4LXcybTgtNWhmNc4ACIKK",
+    "GhsaId": "GHSA-jrxx-w2m8-5hf5",
+    "References": [
+      {
+        "Url": "https://github.com/http4s/http4s/security/advisories/GHSA-jrxx-w2m8-5hf5"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-69209"
+      },
+      {
+        "Url": "https://github.com/http4s/http4s/commit/d578c3c9da6193627d40fa785e612cda7fcd77b3"
+      },
+      {
+        "Url": "https://github.com/http4s/http4s/releases/tag/v0.23.35"
+      },
+      {
+        "Url": "https://github.com/http4s/http4s/releases/tag/v1.0.0-M47"
+      },
+      {
+        "Url": "https://www.rfc-editor.org/info/rfc6455/#section-5.4"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-jrxx-w2m8-5hf5"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-jrxx-w2m8-5hf5"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-69209"
+      }
+    ],
+    "Description": "Two related WebSocket buffering defects allow a client that completes the handshake to exhaust server memory:\n\n- Defragmentation accumulates fragments into an unbounded accumulator.\n- The frame transcoder accepts any declared length up to `Int.MaxValue`\n\n## Impact\n\nUnauthenticated (post-handshake) remote denial of service via memory exhaustion on\nany server exposing a WebSocket endpoint.\n\nThe issues are in the core shared websocket model shared by\nhttp4s-blaze-server and http4s-ember-server.\n\n## Preconditions\n\n- Server exposes a WebSocket endpoint.\n- A remote client completes the WebSocket handshake.\n\n## Workarounds\n\nNone\n\n## Patches\n\nA default of 64 MiB is applied to the transcoder (for a single frame) and defragmenter (for a stream).\n\nBoth limits are configurable in ember-server via the new `withMaxWebSocketMessageSize` on `EmberServerBuilder`.\n\n## Related\n\n- [RFC6455 §5.4](https://www.rfc-editor.org/info/rfc6455/#section-5.4): Fragmentation",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-16T18:24:14Z",
+    "Severity": "HIGH",
+    "Summary": "http4s: Unbounded WebSocket message buffering enables denial of service",
+    "UpdatedAt": "2026-12-16T18:24:17Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.23.35"
+      },
+      "VulnerableVersionRange": "\u003c 0.23.35"
+    }
+  ]
+}
