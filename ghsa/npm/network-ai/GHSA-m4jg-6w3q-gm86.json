@@ -1,0 +1,52 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-15T16:29:01Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "network-ai"
+  },
+  "Advisory": {
+    "DatabaseId": 556620,
+    "Id": "GSA_kwCzR0hTQS1tNGpnLTZ3M3EtZ204Ns4ACH5M",
+    "GhsaId": "GHSA-m4jg-6w3q-gm86",
+    "References": [
+      {
+        "Url": "https://github.com/Jovancoding/Network-AI/security/advisories/GHSA-m4jg-6w3q-gm86"
+      },
+      {
+        "Url": "https://github.com/Jovancoding/Network-AI/commit/56791e2125423768b5948b4efe1f62b646820e11"
+      },
+      {
+        "Url": "https://github.com/Jovancoding/Network-AI/releases/tag/v5.13.4"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-m4jg-6w3q-gm86"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-m4jg-6w3q-gm86"
+      }
+    ],
+    "Description": "## Summary\n\nThe new `secret` / `checkAuth()` in v5.12.2 is sound, but it is wired into only the two POST mutating routes\n(`/approve`, `/deny`). The advisory's Recommended fix #1 (\"verify it … on the list/stats/SSE routes\") and #2 (\"Remove the hardcoded `Access-Control-Allow-Origin: *`\") were not implemented, so an operator who follows the new guidance and constructs `new ApprovalInbox({ secret })` still exposes, with no authentication:\n\n- `GET /approvals/?status=all` and `GET /approvals/:id` — full `ApprovalEntry.request`\n  content (action, target shell-command string, file paths, justification, riskLevel);\n- `GET /approvals/stats`; `GET /approvals/sse` — a live stream of all of the above;\n- all of these carry the still-hardcoded `Access-Control-Allow-Origin: *`, so any\n  website the operator visits can read them cross-origin.\n\nThis is the same disclosure the original report flagged (\"Read pending requests →\ndisclosure of queued action details: command strings, file paths, justifications\").\n\n## Reproduction (published 5.13.3, mitigation applied)\n\n```bash\nnpm i network-ai@5.13.3\nnode poc.mjs   # constructs ApprovalInbox({ secret }), one benign high-risk request\n```\n\nObserved:\n- `POST /approvals/:id/approve` with no Bearer → **401** (correctly gated).\n- `GET /approvals/?status=all` with no Bearer → **200**, leaks the request `target`\n  and `justification`.\n- `GET` response `Access-Control-Allow-Origin: *`.\n- `GET /approvals/\u003cbogus\u003e` → 404 (negative control).\n\nNo destructive action was executed; a benign sentinel marker was used as the gated\ncommand.\n\n## Recommended fix\n\n1. Apply `checkAuth()` (read-scoped if desired) to `GET /`, `/stats`, `/sse`, `/:id`,\n   or gate the whole pipeline before `routeRequest()`.\n2. Remove the hardcoded `Access-Control-Allow-Origin: *` (handler + `addSSEClient`);\n   default to same-origin or an explicit allowlist.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-15T16:28:57Z",
+    "Severity": "MODERATE",
+    "Summary": "Network AI: ApprovalInbox read endpoints expose queued action details despite configured authentication",
+    "UpdatedAt": "2026-12-15T16:31:41Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "5.13.4"
+      },
+      "VulnerableVersionRange": "\u003e= 5.12.2, \u003c 5.13.4"
+    }
+  ]
+}
