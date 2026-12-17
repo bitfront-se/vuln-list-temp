@@ -1,0 +1,89 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-17T20:45:04Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "Django"
+  },
+  "Advisory": {
+    "DatabaseId": 507055,
+    "Id": "GSA_kwCzR0hTQS03NmcyLXg4M3gtNzNyN84AB7yv",
+    "GhsaId": "GHSA-76g2-x83x-73r7",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84429"
+      },
+      {
+        "Url": "https://github.com/django/django/commit/3d8f121695c21234aff3071de0d38b6bd38c3f52"
+      },
+      {
+        "Url": "https://github.com/django/django/commit/6ecd66e09a383be004a78a3a738ea9727ff07b0e"
+      },
+      {
+        "Url": "https://github.com/django/django/commit/7ff7fcc0508864a4bc39693128ace38b1e95a890"
+      },
+      {
+        "Url": "https://github.com/django/django/commit/de56deeabd4c48dfb5193f0001469d80102fb367"
+      },
+      {
+        "Url": "https://docs.djangoproject.com/en/dev/releases/security"
+      },
+      {
+        "Url": "https://www.djangoproject.com/weblog/2026/oct/06/security-releases"
+      },
+      {
+        "Url": "https://docs.djangoproject.com/en/dev/releases/5.2.18"
+      },
+      {
+        "Url": "https://docs.djangoproject.com/en/dev/releases/6.0.9"
+      },
+      {
+        "Url": "https://docs.djangoproject.com/en/dev/releases/6.1.2"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-76g2-x83x-73r7"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-76g2-x83x-73r7"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-84429"
+      }
+    ],
+    "Description": "An issue was discovered in Django 6.1 before 6.1.2, 6.0 before 6.0.9, and 5.2 before 5.2.18.\n`django.utils.http.parse_header_parameters()` was subject to a potential denial-of-service attack due to quadratic time complexity when parsing a value with many separators inside a quoted parameter. An unauthenticated request could reach this parsing through headers such as `Accept` or `Content-Type`, for instance via the content negotiation performed by `HttpRequest.accepts()`. The per-call length limit does not bound the combined size of repeated headers.\nEarlier, unsupported Django series (such as 5.1.x, 5.0.x, and 4.2.x) were not evaluated and may also be affected.\nDjango would like to thank Jisung Chae for reporting this issue.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-10-06T15:32:00Z",
+    "Severity": "MODERATE",
+    "Summary": "Django is vulnerable to denial of service via quadratic-time parsing in parse_header_parameters()",
+    "UpdatedAt": "2026-12-17T20:45:04Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 5.3,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "6.1.2"
+      },
+      "VulnerableVersionRange": "\u003e= 6.1a1, \u003c 6.1.2"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "6.0.9"
+      },
+      "VulnerableVersionRange": "\u003e= 6.0a1, \u003c 6.0.9"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "5.2.18"
+      },
+      "VulnerableVersionRange": "\u003c 5.2.18"
+    }
+  ]
+}
