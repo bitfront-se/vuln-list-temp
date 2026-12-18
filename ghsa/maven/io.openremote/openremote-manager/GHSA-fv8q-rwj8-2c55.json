@@ -1,0 +1,52 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-18T17:52:47Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "io.openremote:openremote-manager"
+  },
+  "Advisory": {
+    "DatabaseId": 559659,
+    "Id": "GSA_kwCzR0hTQS1mdjhxLXJ3ajgtMmM1Nc4ACIor",
+    "GhsaId": "GHSA-fv8q-rwj8-2c55",
+    "References": [
+      {
+        "Url": "https://github.com/openremote/openremote/security/advisories/GHSA-fv8q-rwj8-2c55"
+      },
+      {
+        "Url": "https://github.com/openremote/core/commit/3b5e268f778f7854dd9087c0b4510b75eed18615"
+      },
+      {
+        "Url": "https://github.com/openremote/core/releases/tag/1.26.2"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-fv8q-rwj8-2c55"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-fv8q-rwj8-2c55"
+      }
+    ],
+    "Description": "## Summary\n\nThe `SyslogResource` REST endpoint at `GET /api/{realm}/syslog/event` uses the weaker `READ_RULES_ROLE` (read:rules) for access control instead of the `READ_LOGS_ROLE` used by the equivalent WebSocket subscription. More critically, the underlying `SyslogService.getEvents()` method (line 203) builds a JPA query with only time, level, and category filters — no realm filtering. Since the `SyslogEvent` entity has no realm column, ALL tenants' operational log entries are returned to any user with the common `read:rules` role.\n\n## Root Cause\n\n1. **Role mismatch:** REST endpoint uses `READ_RULES_ROLE` (SyslogResource.java:41) while WebSocket uses stricter `READ_LOGS_ROLE` (SyslogService.java:91-92)\n2. **No realm isolation:** `SyslogEvent` entity has no realm column; `getEvents()` query has no realm WHERE clause\n3. **Design gap:** Syslog events are system-wide by design, but the REST API exposes them without tenant isolation\n\n## Impact\n\nMulti-tenant information disclosure of operational logs including:\n- Asset IDs and processing errors (ASSET category)\n- Agent connection details with hostnames/ports (AGENT category)\n- Rule names and compilation errors revealing business logic (RULES category)\n- Protocol errors with connection details (PROTOCOL category)\n- Gateway service messages (GATEWAY category)\n\nThis information enables reconnaissance against other tenants in multi-tenant OpenRemote deployments.\n\n## PoC\n\n\u003cdetails\u003e\n\u003csummary\u003eExploit request\u003c/summary\u003e\n\n```http\nGET /api/myRealm/syslog/event?level=INFO\u0026per_page=1000\u0026category=RULES HTTP/1.1\nAuthorization: Bearer \u003ctoken\u003e\n```\n\nResponse contains syslog events from ALL realms, not just `myRealm`.\n\u003c/details\u003e\n\n## Suggested Fix\n\n1. Add a realm column to `SyslogEvent` and populate it when events are created\n2. Filter events by the requesting user's realm in `getEvents()`\n3. Alternatively, restrict the REST endpoint to `READ_LOGS_ROLE` to match the WebSocket path\n\nReported by **zx (Jace)**",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-18T17:52:45Z",
+    "Severity": "MODERATE",
+    "Summary": "OpenRemote: Cross-Realm Syslog Information Disclosure",
+    "UpdatedAt": "2026-12-18T17:52:47Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 4.3,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.26.2"
+      },
+      "VulnerableVersionRange": "\u003c= 1.26.1"
+    }
+  ]
+}
