@@ -1,0 +1,164 @@
+{
+  "Severity": "LOW",
+  "UpdatedAt": "2026-12-18T23:17:33Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "com.vaadin:flow-server"
+  },
+  "Advisory": {
+    "DatabaseId": 559817,
+    "Id": "GSA_kwCzR0hTQS1ndzdnLW02ajctNDhtd84ACIrJ",
+    "GhsaId": "GHSA-gw7g-m6j7-48mw",
+    "References": [
+      {
+        "Url": "https://github.com/vaadin/flow/security/advisories/GHSA-gw7g-m6j7-48mw"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-110737"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/issues/26214"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/pull/26215"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/810b190b71049321edebc71c97323335cf780964"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/81a012d1f19d0f35658897a22b2fd87594ef6ca6"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/8f28e761c58f0085007a92e99c2ef0885957353e"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/9ecefecc5bc9344d024ebf4a4c7839d65e6ba331"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/aca558fdc79247afe8320f5284f26826b6412255"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/b5391e5d79803251d2cf7616de60fbca0ad0cc46"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/c76778a9ad3236e57b343857bcd4d06191034547"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/ccc6746ad02821add864d94d7f0bd5db9fde9198"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/dbe82af8f35ccf774c49f083241bdb940997f746"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/fe23e030f758985bf7437dea6c63e0cf714e6151"
+      },
+      {
+        "Url": "https://vaadin.com/security/cve-2026-110737"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-gw7g-m6j7-48mw"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-gw7g-m6j7-48mw"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-110737"
+      }
+    ],
+    "Description": "The push endpoint of a Vaadin application that uses server push reflects the request Origin into the Access-Control-Allow-Origin response header and allows credentials, because Flow configures Atmosphere with DROP_ACCESS_CONTROL_ALLOW_ORIGIN_HEADER set to false and its CorsInterceptor then echoes whatever Origin the request carries. A page on any origin can therefore make a cross origin request to that endpoint with the user's cookies and read the response, although reading anything useful also requires the push identifier of that session. Applications that do not use @Push are not affected, and neither is the WebSocket transport. The behaviour was introduced in January 2015 and is present in every Flow release and in Vaadin Framework from 7.1.0, which is when push was added.\n\n**Workaround**\n\nSet the servlet init parameter org.atmosphere.cpr.dropAccessControlAllowOriginHeader to true on the Vaadin servlet, which stops the header being emitted without upgrading. In a Spring Boot application the Vaadin servlet has to be registered explicitly for the parameter to be applied.\n\n**CVSS v4.0**\n\n`CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N` 2.3 Low\n\n**References**\n\n- https://vaadin.com/security/cve-2026-110737\n- https://github.com/vaadin/flow/issues/26214\n- https://github.com/vaadin/flow/pull/26215",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-18T23:17:25Z",
+    "Severity": "LOW",
+    "Summary": "Vaadin Flow push endpoint permits cross-origin reads",
+    "UpdatedAt": "2026-12-18T23:17:33Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "25.3.4"
+      },
+      "VulnerableVersionRange": "\u003e= 25.3.0, \u003c 25.3.4"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "25.2.13"
+      },
+      "VulnerableVersionRange": "\u003e= 25.2.0, \u003c 25.2.13"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "25.1.19"
+      },
+      "VulnerableVersionRange": "\u003e= 25.1.0, \u003c 25.1.19"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 25.0.0, \u003c= 25.0.15"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "24.10.15"
+      },
+      "VulnerableVersionRange": "\u003e= 24.10.0, \u003c 24.10.15"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "24.9.29"
+      },
+      "VulnerableVersionRange": "\u003e= 24.9.0, \u003c 24.9.29"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 24.8.0, \u003c= 24.8.16"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "24.7.16"
+      },
+      "VulnerableVersionRange": "\u003e= 24.7.0, \u003c 24.7.16"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 24.6.0, \u003c= 24.6.14"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 24.5.0, \u003c= 24.5.17"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "24.4.19"
+      },
+      "VulnerableVersionRange": "\u003e= 24.4.0, \u003c 24.4.19"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "23.6.16"
+      },
+      "VulnerableVersionRange": "\u003e= 23.6.0, \u003c 23.6.16"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.13.8"
+      },
+      "VulnerableVersionRange": "\u003e= 2.13.0, \u003c 2.13.8"
+    }
+  ]
+}
