@@ -1,0 +1,52 @@
+{
+  "Severity": "CRITICAL",
+  "UpdatedAt": "2026-12-22T18:35:51Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "vm2"
+  },
+  "Advisory": {
+    "DatabaseId": 499896,
+    "Id": "GSA_kwCzR0hTQS0ybXFxLTVqNzYtZjNjNs4AB6C4",
+    "GhsaId": "GHSA-2mqq-5j76-f3c6",
+    "References": [
+      {
+        "Url": "https://github.com/patriksimek/vm2/security/advisories/GHSA-j89j-5m6r-cr2q"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93603"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/vm2-before-3.12.1-sandbox-escape-rce-via-non-strict-host-function"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-2mqq-5j76-f3c6"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-2mqq-5j76-f3c6"
+      }
+    ],
+    "Description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-j89j-5m6r-cr2q. This link is maintained to preserve external references.\n\n## Original Description\nvm2 through 3.12.0 (fixed in 3.12.1) does not correctly handle a nullish `this` receiver in the apply trap of its bridge (lib/bridge.js): when sandboxed code calls a host-provided non-strict (sloppy-mode) function without a receiver — e.g. `fn()`, a detached method, `fn.call()`, `fn.apply(undefined)`, `Reflect.apply(fn, undefined, [])`, or `fn.bind()()` — the undefined receiver is passed straight through to the host call, and V8 substitutes the host realm's global object for `this`. vm2 then wraps and returns that object to the sandbox, giving sandboxed script a live proxy of the host global. This allows a complete sandbox escape: untrusted script can reach `process` and execute arbitrary code/commands on the host (for example via `process.getBuiltinModule('child_process').execSync`). Exploitation requires that the embedding application expose at least one non-strict host function to the sandbox; strict-mode and ES module host functions are not affected.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-09-18T15:32:18Z",
+    "Severity": "CRITICAL",
+    "Summary": "Duplicate Advisory: vm2 sandbox escape through a nullish receiver on exposed non-strict host functions",
+    "UpdatedAt": "2026-12-22T18:35:51Z",
+    "WithdrawnAt": "2026-12-22T18:35:46Z",
+    "CVSS": {
+      "Score": 10,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003c 3.12.1"
+    }
+  ]
+}
