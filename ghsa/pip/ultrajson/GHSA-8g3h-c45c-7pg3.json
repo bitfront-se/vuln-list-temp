@@ -1,0 +1,65 @@
+{
+  "Severity": "LOW",
+  "UpdatedAt": "2026-12-21T22:56:58Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "ultrajson"
+  },
+  "Advisory": {
+    "DatabaseId": 561059,
+    "Id": "GSA_kwCzR0hTQS04ZzNoLWM0NWMtN3BnM84ACI-j",
+    "GhsaId": "GHSA-8g3h-c45c-7pg3",
+    "References": [
+      {
+        "Url": "https://github.com/ultrajson/ultrajson/security/advisories/GHSA-8g3h-c45c-7pg3"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145573"
+      },
+      {
+        "Url": "https://github.com/ultrajson/ultrajson/commit/12492c2deb0e60ac66da40dc15f06ba967ed3e0a"
+      },
+      {
+        "Url": "https://github.com/ultrajson/ultrajson/blob/5.13.0/src/ujson/python/objToJSON.c#L543-L590"
+      },
+      {
+        "Url": "https://github.com/ultrajson/ultrajson/releases/tag/6.0.0"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/ultrajson-4.2.0-before-6.0.0-memory-leak-via-ujson-dumps-default-handler"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-8g3h-c45c-7pg3"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-8g3h-c45c-7pg3"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-145573"
+      }
+    ],
+    "Description": "### Summary\n\nultrajson leaks one reference on every failed `ujson.dumps()`/`ujson.dump()`/`ujson.encode()` call if it uses a `default=` handler and that handler recursively returns an unserializable object until ultrajson's recursion limit kicks in.\n\n### Details\n\nultrajson's serialisation functions take an optional `default()` function to convert non-serialisable types into serialisable ones. This function may return a non-serialisable type which will be fed back into `default()` until either a serialisable object is returned or a maximum depth of 3 is reached, at which point a TypeError is raised. When this TypeError is raised, the latest output of the `default()` function is not deleted due to a missing cleanup step.\n\n### Exploitability\n\nTo be exploitable, a default handler must be used and the attacker must have some way to make that default function keep returning non-serialisable objects.\n\n### Remediation\n\n12492c2deb0e60ac66da40dc15f06ba967ed3e0a (v6.0.0) adds the missing dec-ref.\n\n### Workarounds\n\nIf upgrading is not an option, the vulnerability can be avoided by ensuring that the `default()` function can only return serialisable types.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-21T22:56:07Z",
+    "Severity": "LOW",
+    "Summary": "ultrajson leaks objects returned by a recursive `default` handler",
+    "UpdatedAt": "2026-12-21T22:56:58Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 3.7,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "6.0.0"
+      },
+      "VulnerableVersionRange": "\u003e= 4.2.0, \u003c 6.0.0"
+    }
+  ]
+}

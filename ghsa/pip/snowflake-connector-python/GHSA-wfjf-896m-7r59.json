@@ -1,0 +1,77 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-21T19:15:52Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "snowflake-connector-python"
+  },
+  "Advisory": {
+    "DatabaseId": 527857,
+    "Id": "GSA_kwCzR0hTQS13ZmpmLTg5Nm0tN3I1Oc4ACA3x",
+    "GhsaId": "GHSA-wfjf-896m-7r59",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-123859"
+      },
+      {
+        "Url": "https://docs.snowflake.com/en/release-notes/clients-drivers/python-connector-2026#version-481-oct-26-2026"
+      },
+      {
+        "Url": "https://docs.snowflake.com/en/release-notes/clients-drivers/python-connector-2026#version-520-nov-4-2026"
+      },
+      {
+        "Url": "https://github.com/snowflakedb/drivers/commit/b1367c9b30ebf81c322dc543ba21e76b6423d6bf"
+      },
+      {
+        "Url": "https://github.com/snowflakedb/snowflake-connector-python/commit/364f3b7ace4ef0258168702c762312dec1f738d2"
+      },
+      {
+        "Url": "https://github.com/snowflakedb/drivers/releases/tag/snowflake-connector-python/5.2.0"
+      },
+      {
+        "Url": "https://github.com/snowflakedb/snowflake-connector-python/releases/tag/v4.8.1"
+      },
+      {
+        "Url": "https://www.snowflake.com/en/why-snowflake/snowflake-security-hub/security-bulletins/CVE-2026-123859"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-wfjf-896m-7r59"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-wfjf-896m-7r59"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-123859"
+      }
+    ],
+    "Description": "When identifier escaping is disabled through a non-default configuration, the write_pandas() data-loading functionality in the Snowflake Connector for Python and the Snowflake Connector for Python (Universal Core) did not escape DataFrame column names before including them in generated SQL, which could allow SQL injection. In both products, a crafted column name could have been used to chain additional SQL statements onto the generated statement, potentially allowing an attacker to read, modify, or delete other data accessible to the application's Snowflake role. Exploitation required an application to pass attacker-controlled column names into this functionality. The fix is available in Snowflake Connector for Python version 4.8.1 and Snowflake Connector for Python (Universal Core) version 5.2.0. Users must upgrade manually.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-11-06T18:35:24Z",
+    "Severity": "HIGH",
+    "Summary": " Snowflake Connector for Python write_pandas SQL injection when identifier quoting is disabled",
+    "UpdatedAt": "2026-12-21T19:15:52Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 8.1,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "5.2.0"
+      },
+      "VulnerableVersionRange": "\u003e= 5.0.0b1, \u003c 5.2.0"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.8.1"
+      },
+      "VulnerableVersionRange": "\u003e= 2.3.4, \u003c 4.8.1"
+    }
+  ]
+}

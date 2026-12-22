@@ -1,0 +1,74 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-21T23:22:14Z",
+  "Package": {
+    "Ecosystem": "NUGET",
+    "Name": "YamlDotNet"
+  },
+  "Advisory": {
+    "DatabaseId": 545865,
+    "Id": "GSA_kwCzR0hTQS1yNXczLWMzZ2YtdzUzaM4ACFRJ",
+    "GhsaId": "GHSA-r5w3-c3gf-w53h",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142212"
+      },
+      {
+        "Url": "https://github.com/YamlDotNet/YamlDotNet/blob/v18.1.0/YamlDotNet/RepresentationModel/YamlMappingNode.cs#L76-L82"
+      },
+      {
+        "Url": "https://github.com/YamlDotNet/YamlDotNet/blob/v18.1.0/YamlDotNet/RepresentationModel/YamlNode.cs#L65-L101"
+      },
+      {
+        "Url": "https://github.com/YamlDotNet/YamlDotNet/blob/v18.1.0/YamlDotNet/RepresentationModel/YamlSequenceNode.cs#L203-L212"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/yamldotnet-through-18.1.0-uncontrolled-recursion-via-self-aliasing-mapping-key"
+      },
+      {
+        "Url": "https://github.com/YamlDotNet/YamlDotNet/issues/1170"
+      },
+      {
+        "Url": "https://github.com/YamlDotNet/YamlDotNet/pull/1182"
+      },
+      {
+        "Url": "https://github.com/YamlDotNet/YamlDotNet/commit/58538f2f142f92921f7c4844b7a9bf9d82527d3b"
+      },
+      {
+        "Url": "https://github.com/YamlDotNet/YamlDotNet/releases/tag/v18.1.2"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-r5w3-c3gf-w53h"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-r5w3-c3gf-w53h"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-142212"
+      }
+    ],
+    "Description": "YamlDotNet before 18.1.2 contains an uncontrolled recursion vulnerability in YamlSequenceNode and YamlMappingNode GetHashCode that allows unauthenticated remote attackers to crash applications using YamlStream.Load. Attackers can supply a tiny YAML document with a self-aliasing anchored sequence used as a mapping key, triggering an uncatchable StackOverflowException that terminates the hosting process.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-02T18:31:45Z",
+    "Severity": "HIGH",
+    "Summary": "YamlDotNet: recursive node hashing can cause stack exhaustion",
+    "UpdatedAt": "2026-12-21T23:22:14Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "18.1.2"
+      },
+      "VulnerableVersionRange": "\u003c 18.1.2"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "Severity": "CRITICAL",
+  "UpdatedAt": "2026-12-21T19:32:04Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "mysql2"
+  },
+  "Advisory": {
+    "DatabaseId": 544339,
+    "Id": "GSA_kwCzR0hTQS1meDlqLTU2NjQtcHF4NM4ACE5T",
+    "GhsaId": "GHSA-fx9j-5664-pqx4",
+    "References": [
+      {
+        "Url": "https://github.com/sidorares/node-mysql2/security/advisories/GHSA-f763-mv98-7rv9"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139877"
+      },
+      {
+        "Url": "https://github.com/sidorares/node-mysql2/commit/ef0dfa494a4fd30d82fa8ce5af3d2e46049d85ea"
+      },
+      {
+        "Url": "https://github.com/sidorares/node-mysql2/blob/v3.24.6/lib/base/connection.js#L648-L675"
+      },
+      {
+        "Url": "https://github.com/sidorares/node-mysql2/releases/tag/v3.25.0"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/mysql2-before-3.25.0-sql-injection-via-placeholder-escaping-under-no-backslash-escapes"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-fx9j-5664-pqx4"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-fx9j-5664-pqx4"
+      }
+    ],
+    "Description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-f763-mv98-7rv9. This link is maintained to preserve external references.\n\n## Original Description\nmysql2 before 3.25.0 contains an sql injection vulnerability in Connection.format() and Connection.escape() because quotes are always backslash-escaped regardless of session SQL mode. When NO_BACKSLASH_ESCAPES is enabled, attackers can pass crafted values through ? placeholders in connection.query() to close string literals and append SQL, disclosing or modifying data.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-11-30T18:32:20Z",
+    "Severity": "CRITICAL",
+    "Summary": "Duplicate Advisory: SQL injection in mysql2 under the server's NO_BACKSLASH_ESCAPES SQL mode",
+    "UpdatedAt": "2026-12-21T19:32:05Z",
+    "WithdrawnAt": "2026-12-21T19:32:01Z",
+    "CVSS": {
+      "Score": 7.4,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003c= 3.24.6"
+    }
+  ]
+}

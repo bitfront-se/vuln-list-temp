@@ -1,0 +1,65 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-21T23:21:58Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "gradio"
+  },
+  "Advisory": {
+    "DatabaseId": 539399,
+    "Id": "GSA_kwCzR0hTQS00Y3g2LXFmd3ItOXZmcc4ACDsH",
+    "GhsaId": "GHSA-4cx6-qfwr-9vfq",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134825"
+      },
+      {
+        "Url": "https://github.com/gradio-app/gradio/pull/14050"
+      },
+      {
+        "Url": "https://github.com/gradio-app/gradio/commit/fda8037b83f316454e96201dfad96e50944f8547"
+      },
+      {
+        "Url": "https://github.com/gradio-app/gradio/blob/gradio%406.31.0/gradio/history.py#L521-L559"
+      },
+      {
+        "Url": "https://github.com/gradio-app/gradio/releases/tag/gradio%406.32.0"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/gradio-6.27.0-before-6.32.0-authentication-bypass-via-forged-host-header"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-4cx6-qfwr-9vfq"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-4cx6-qfwr-9vfq"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-134825"
+      }
+    ],
+    "Description": "Gradio 6.27.0 before 6.32.0 contains an authentication bypass vulnerability in gradio/history.py that allows remote unauthenticated attackers to use the operator's locally saved Hugging Face token by sending a forged Host: localhost header. When ssr_mode is enabled, requests proxied through the local Node SSR server pass the loopback check, letting attackers call run history endpoints to list buckets, read records and assets, and write buckets under the operator's account.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-11-23T00:30:27Z",
+    "Severity": "HIGH",
+    "Summary": "Gradio run-history endpoints can use the operator's Hugging Face token through a forged Host header",
+    "UpdatedAt": "2026-12-21T23:21:58Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "6.32.0"
+      },
+      "VulnerableVersionRange": "\u003e= 6.27.0, \u003c 6.32.0"
+    }
+  ]
+}

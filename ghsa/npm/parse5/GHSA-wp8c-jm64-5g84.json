@@ -1,0 +1,68 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-21T19:30:52Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "parse5"
+  },
+  "Advisory": {
+    "DatabaseId": 537657,
+    "Id": "GSA_kwCzR0hTQS13cDhjLWptNjQtNWc4NM4ACDQ5",
+    "GhsaId": "GHSA-wp8c-jm64-5g84",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133245"
+      },
+      {
+        "Url": "https://github.com/inikulin/parse5/pull/1921"
+      },
+      {
+        "Url": "https://github.com/inikulin/parse5/commit/9b57bf87db292b54337554d2fd21b2a54f0f1a36"
+      },
+      {
+        "Url": "https://github.com/inikulin/parse5"
+      },
+      {
+        "Url": "https://github.com/inikulin/parse5/blob/v8.1.0/packages/parse5/lib/tokenizer/preprocessor.ts#L80-L93"
+      },
+      {
+        "Url": "https://github.com/inikulin/parse5/releases/tag/v8.1.1"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/parse5-7.0.0-before-8.1.1-denial-of-service-via-preprocessor-processsurrogate"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-wp8c-jm64-5g84"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-wp8c-jm64-5g84"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-133245"
+      }
+    ],
+    "Description": "parse5 7.0.0 before 8.1.1 contains an uncaught exception vulnerability in Preprocessor#_processSurrogate that allows remote attackers to crash applications by supplying two consecutive low surrogates. Attackers can submit input such as U+DC00 U+DC00, which decodes to out-of-range code point 0x110000 and throws a RangeError from parse, parseFragment, or streaming parsers, crashing Node.js processes.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-11-19T18:31:57Z",
+    "Severity": "HIGH",
+    "Summary": "parse5: denial of service through incorrect low-surrogate pairing",
+    "UpdatedAt": "2026-12-21T19:30:52Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "8.1.1"
+      },
+      "VulnerableVersionRange": "\u003e= 7.0.0, \u003c 8.1.1"
+    }
+  ]
+}
