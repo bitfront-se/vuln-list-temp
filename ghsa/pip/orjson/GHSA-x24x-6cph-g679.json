@@ -1,0 +1,68 @@
+{
+  "Severity": "CRITICAL",
+  "UpdatedAt": "2026-12-22T00:23:44Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "orjson"
+  },
+  "Advisory": {
+    "DatabaseId": 550914,
+    "Id": "GSA_kwCzR0hTQS14MjR4LTZjcGgtZzY3Oc4ACGgC",
+    "GhsaId": "GHSA-x24x-6cph-g679",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120506"
+      },
+      {
+        "Url": "https://kb.cert.org/vuls/id/691395"
+      },
+      {
+        "Url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson"
+      },
+      {
+        "Url": "https://github.com/ijl/orjson/blob/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/serialize/writer/byteswriter.rs#L300-L303"
+      },
+      {
+        "Url": "https://github.com/pypa/advisory-database/tree/main/vulns/orjson/PYSEC-2026-4406.yaml"
+      },
+      {
+        "Url": "https://osv.dev/vulnerability/CVE-2026-120506"
+      },
+      {
+        "Url": "https://www.cve.org/CVERecord?id=CVE-2026-120506"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-x24x-6cph-g679"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-x24x-6cph-g679"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-120506"
+      }
+    ],
+    "Description": "Out-of-bounds write in the compact serializer of orjson. In affected releases through 3.11.9 the flaw is in Formatter::end_array; in versions 3.12.0 and 3.13.0 it is in CompactFormatter::array_close. Affected versions include orjson 3.10.6 through 3.13.0 on all platforms, together with certain 3.8.x wheels published on PyPI: 3.8.4 through 3.8.9 on macOS and glibc-based Linux (manylinux), 3.8.4 through 3.8.6 on musl-based Linux (musllinux), and 3.8.4 and 3.8.6 on Windows. In versions 3.10.6 through 3.13.0 the buffer-capacity checks performed before writing each closing ] are implemented as debug_assert! calls, which are compiled out in release builds and provide no protection; the affected 3.8.x wheels omit the capacity check entirely. When nested JSON arrays are serialized, they can consume the pre-reserved buffer space, causing closing brackets to be written beyond the allocated buffer boundary and producing a heap buffer overflow.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-08T18:33:23Z",
+    "Severity": "CRITICAL",
+    "Summary": "orjson: compact serializer can write past the output buffer when closing nested arrays",
+    "UpdatedAt": "2026-12-22T00:23:44Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 9.8,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 3.10.6, \u003c= 3.13.0"
+    }
+  ]
+}

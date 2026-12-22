@@ -1,0 +1,68 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-22T00:20:59Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "transformers"
+  },
+  "Advisory": {
+    "DatabaseId": 548897,
+    "Id": "GSA_kwCzR0hTQS1wOWNqLXZxYzQtNnFmNs4ACGAh",
+    "GhsaId": "GHSA-p9cj-vqc4-6qf6",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145808"
+      },
+      {
+        "Url": "https://github.com/huggingface/transformers/pull/50927"
+      },
+      {
+        "Url": "https://github.com/huggingface/transformers/commit/f6b7cbef762d0b5997a2dcab0a6ea33f28f68753"
+      },
+      {
+        "Url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/cli/serving/server.py#L126-L137"
+      },
+      {
+        "Url": "https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/cli/serving/transcription.py#L113-L115"
+      },
+      {
+        "Url": "https://github.com/huggingface/transformers/releases/tag/v5.25.0"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/hugging-face-transformers-before-5.25.0-model-pin-bypass-via-load-model"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-p9cj-vqc4-6qf6"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-p9cj-vqc4-6qf6"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-145808"
+      }
+    ],
+    "Description": "Hugging Face Transformers before 5.25.0 fails to enforce the force_model pin in the serve command's /load_model and /v1/audio/transcriptions handlers, allowing unauthenticated clients to load arbitrary models. Attackers can load arbitrary local directories or Hub repositories that are never unloaded, exhausting host or GPU memory and, with trust_remote_code enabled, executing chosen repository code.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-06T21:30:27Z",
+    "Severity": "HIGH",
+    "Summary": "Transformers: serve model-pin bypass allows arbitrary model loading and conditional code execution",
+    "UpdatedAt": "2026-12-22T00:20:59Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "5.25.0"
+      },
+      "VulnerableVersionRange": "\u003c 5.25.0"
+    }
+  ]
+}

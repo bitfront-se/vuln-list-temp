@@ -1,0 +1,53 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-22T00:48:18Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "decompress"
+  },
+  "Advisory": {
+    "DatabaseId": 370495,
+    "Id": "GSA_kwCzR0hTQS1tNWZnLXFqcTUtNTZmds4ABac_",
+    "GhsaId": "GHSA-m5fg-qjq5-56fv",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-39246"
+      },
+      {
+        "Url": "https://github.com/kevva/decompress/issues/114"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-m5fg-qjq5-56fv"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-m5fg-qjq5-56fv"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-39246"
+      }
+    ],
+    "Description": "decompress through 4.2.1 allows arbitrary symlink creation during archive extraction. When processing symlink entries (type === 'symlink'), the x.linkname field from the archive is passed directly to fs.symlink() without validation (index.js line 121). The preventWritingThroughSymlink check on line 98 only applies to file entries, not symlink creation. An attacker can craft an archive with symlink entries pointing to sensitive files outside the extraction directory (e.g., /etc/passwd), enabling information disclosure when the application reads the extracted contents.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-07-10T00:31:25Z",
+    "Severity": "HIGH",
+    "Summary": "decompress permits arbitrary symlink creation during archive extraction",
+    "UpdatedAt": "2026-12-22T00:48:18Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003c= 4.2.1"
+    }
+  ]
+}

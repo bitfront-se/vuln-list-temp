@@ -1,0 +1,74 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-22T00:23:09Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "orjson"
+  },
+  "Advisory": {
+    "DatabaseId": 553795,
+    "Id": "GSA_kwCzR0hTQS14eDQ5LTZtcGgtajl4bc4ACHND",
+    "GhsaId": "GHSA-xx49-6mph-j9xm",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111189"
+      },
+      {
+        "Url": "https://docs.python.org/3.12/library/stdtypes.html#memoryview.release"
+      },
+      {
+        "Url": "https://github.com/ijl/orjson/blob/1d9ee1c3f98c2391561595aba1a4f66e5c453e91/src/deserialize/deserializer.rs#L34-L47"
+      },
+      {
+        "Url": "https://github.com/ijl/orjson/blob/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/ffi/pymemoryview.rs#L73-L94"
+      },
+      {
+        "Url": "https://github.com/python/cpython/blob/e56f86fb6cc7cf14c255d88465e9d51f6e977b4c/Objects/memoryobject.c#L1574-L1582"
+      },
+      {
+        "Url": "http://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson"
+      },
+      {
+        "Url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson"
+      },
+      {
+        "Url": "https://github.com/pypa/advisory-database/tree/main/vulns/orjson/PYSEC-2026-4405.yaml"
+      },
+      {
+        "Url": "https://osv.dev/vulnerability/CVE-2026-111189"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-xx49-6mph-j9xm"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-xx49-6mph-j9xm"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-111189"
+      }
+    ],
+    "Description": "Affects orjson 3.5.0 through 3.13.0. orjson.loads() reads the buffer address and length from a C-contiguous memoryview without checking whether the view has been released. If an application erroneously passes a released view after its backing storage has been freed, the decoder reads through a dangling pointer. This can crash the process or, if the allocator has reused the storage for another request, disclose that request’s data to the caller.\n\nUnfixed in upstream orjson as of 3.13.0. We are not aware of evidence of exploitation in the wild.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-10T15:32:42Z",
+    "Severity": "MODERATE",
+    "Summary": "orjson: Use-after-free in orjson.loads() when decoding a released memoryview",
+    "UpdatedAt": "2026-12-22T00:23:09Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.8,
+      "VectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 3.5.0, \u003c= 3.13.0"
+    }
+  ]
+}

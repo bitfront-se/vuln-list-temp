@@ -1,0 +1,299 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-22T00:59:03Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "com.vaadin:vaadin"
+  },
+  "Advisory": {
+    "DatabaseId": 561136,
+    "Id": "GSA_kwCzR0hTQS1nMnAyLTc1cGMtMnBtNs4ACI_w",
+    "GhsaId": "GHSA-g2p2-75pc-2pm6",
+    "References": [
+      {
+        "Url": "https://github.com/vaadin/flow/security/advisories/GHSA-g2p2-75pc-2pm6"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/dfe119eebc78f820491f407f3d3fd5d8ca202e84"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/c0fe94c1bcdd1c61a6e3d686f9e5bd3c08f89682"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/b748bfc9016aacba7f96b63c63e005f0df521c2e"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/b5fae03cbe6f917b73d3ea87b46597034d687bae"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/a43d015098e9cbbacadcecb9d38fe9e8635d0784"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/8a780a82591225ad543f5c4a9fc4866a00f44eb2"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/82de56ac49ab701c49ca978d1ed983ad7da21d5a"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/78fa6728977b9d68f9903d6171c77b5692f9cbcb"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/65d0817779bd2ffcadb53578d7d7370146b13856"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/621b5fab7c239a46877f7b5fdd858f5a8b29def3"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/41e57098040f9b972f137879c95a1d8d9f8acac7"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/3b9cd0f8017413455695072fa334daa9d7c72280"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/29fc4784bdc337e5b946cfa6b89d24271de98fda"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/222401acfa3665c6766b9994d5429717d658f407"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/0aa5be48b3424fa4c18f81b88f122208ad468deb"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/commit/05aa708f0b02737041b48b5e232e8a13fc498a83"
+      },
+      {
+        "Url": "https://vaadin.com/security/cve-2026-149638"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/cve-2026-149638"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/releases/tag/25.5.0-alpha3"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/releases/tag/25.4.0-rc5"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/releases/tag/25.3.11"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/releases/tag/24.9.34"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/releases/tag/24.7.23"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/releases/tag/24.4.24"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/releases/tag/24.10.20"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/releases/tag/23.6.19"
+      },
+      {
+        "Url": "https://github.com/vaadin/flow/releases/tag/2.13.11"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-g2p2-75pc-2pm6"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-g2p2-75pc-2pm6"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-149638"
+      }
+    ],
+    "Description": "### Summary\n\nThe request size, file size and file count limits that a Vaadin Flow application configures for an upload, on an `UploadHandler` or on the legacy `StreamReceiver`, were only enforced for `multipart/form-data` requests. An upload sent as the raw request body was not checked against them.\n\n### Impact\n\nOnly applications that configure upload limits are affected. A user who can reach a view containing an upload can send a body of any size, which exhausts memory or disk, and several concurrent requests are enough to make the server unavailable. If the upload view is reachable without logging in, no authentication is needed. Since Vaadin 25.0 the Upload component sends raw request bodies by default; on earlier versions the attack takes a crafted request.\n\n### Not affected\n\nApplications that configure no upload limits. Vaadin 7 and 8, 11 to 13, 14.0 to 14.9.6, 15 to 21, 22.0 and for Platform only : 23.0 to 23.3.7 while for Flow Server range : 23.0 to 23.3.4.\n\n### Patches\n\nFixed in Vaadin 25.3.10, 24.10.16, 24.9.28, 24.7.22, 24.4.31, 23.6.22 and 14.14.12, which ship `flow-server` 25.3.11, 24.10.20, 24.9.34, 24.7.23, 24.4.24, 23.6.19 and 2.13.11, and in the 25.4.0-rc5 prerelease. The fixes for the 14, 23 and 24 lines need Vaadin extended maintenance. Lines that are out of maintenance received no fix: move to the newest release of the same major if available or for Vaadin 10 and 22 - use next available patched versions in v14.x or v23.x.\n\n### Workarounds\n\nLimit the request body size for the upload URLs at the reverse proxy, for example with client_max_body_size in nginx, or with a servlet filter that rejects or caps large request bodies. Servlet container and Spring multipart limits usually do not apply to raw request bodies: Tomcat maxPostSize and Jetty's form limits cover only form-encoded bodies, and spring.servlet.multipart.* covers only multipart requests. Forcing the Upload component to send multipart requests is not enough on its own, because a crafted request can still send a raw body directly.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T00:58:44Z",
+    "Severity": "HIGH",
+    "Summary": "Vaadin Flow does not enforce configured upload limits on non-multipart requests",
+    "UpdatedAt": "2026-12-22T00:59:03Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "25.4.0-rc5"
+      },
+      "VulnerableVersionRange": "\u003e= 25.4.0-alpha1, \u003c 25.4.0-rc5"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "25.3.10"
+      },
+      "VulnerableVersionRange": "\u003e= 25.3.0, \u003c 25.3.10"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 25.2.0, \u003c= 25.2.14"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 25.1.0, \u003c= 25.1.13"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 25.0.0, \u003c= 25.0.13"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "24.10.16"
+      },
+      "VulnerableVersionRange": "\u003e= 24.10.0, \u003c 24.10.16"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "24.9.28"
+      },
+      "VulnerableVersionRange": "\u003e= 24.9.0, \u003c 24.9.28"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 24.8.0, \u003c= 24.8.17"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "24.7.22"
+      },
+      "VulnerableVersionRange": "\u003e= 24.7.0, \u003c 24.7.22"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 24.6.0, \u003c= 24.6.13"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 24.5.0, \u003c= 24.5.15"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "24.4.31"
+      },
+      "VulnerableVersionRange": "\u003e= 24.4.0, \u003c 24.4.31"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 24.3.0, \u003c= 24.3.21"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 24.2.0, \u003c= 24.2.13"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 24.1.0, \u003c= 24.1.18"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 24.0.0, \u003c= 24.0.15"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "23.6.22"
+      },
+      "VulnerableVersionRange": "\u003e= 23.6.0, \u003c 23.6.22"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 23.5.0, \u003c= 23.5.18"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 23.4.0, \u003c= 23.4.2"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 23.3.8, \u003c= 23.3.35"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 22.2.0, \u003c= 22.2.2"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 22.1.0, \u003c= 22.1.6"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "14.14.12"
+      },
+      "VulnerableVersionRange": "\u003e= 14.14.0, \u003c 14.14.12"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 14.13.0, \u003c= 14.13.2"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 14.12.0, \u003c= 14.12.8"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 14.11.0, \u003c= 14.11.14"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 14.10.0, \u003c= 14.10.12"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 14.9.7, \u003c= 14.9.8"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 10.0.22, \u003c= 10.0.26"
+    }
+  ]
+}

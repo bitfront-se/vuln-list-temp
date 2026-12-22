@@ -1,0 +1,68 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-22T00:23:25Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "orjson"
+  },
+  "Advisory": {
+    "DatabaseId": 553792,
+    "Id": "GSA_kwCzR0hTQS1neHdjLTlwZnIteDg0cM4ACHNA",
+    "GhsaId": "GHSA-gxwc-9pfr-x84p",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111186"
+      },
+      {
+        "Url": "https://github.com/ijl/orjson/blob/6737895a1a4e3e26df0569a40147893a786f9a58/src/serialize/writer/container.rs#L150-L170"
+      },
+      {
+        "Url": "https://github.com/ijl/orjson/blob/bd00937c5c46ab20eb5d7fe1cfc034b906c4578f/src/serialize/writer/num.rs#L76-L86"
+      },
+      {
+        "Url": "http://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson"
+      },
+      {
+        "Url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson"
+      },
+      {
+        "Url": "https://github.com/pypa/advisory-database/tree/main/vulns/orjson/PYSEC-2026-4404.yaml"
+      },
+      {
+        "Url": "https://osv.dev/vulnerability/CVE-2026-111186"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-gxwc-9pfr-x84p"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-gxwc-9pfr-x84p"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-111186"
+      }
+    ],
+    "Description": "Affects orjson 3.12.0 and 3.13.0. The default compact serializer reserves output space for a Python list or tuple before writing its elements. Encoded strings can consume the space reserved for subsequent numbers, which the serializer writes without rechecking the remaining capacity in release builds. An attacker who can cause a service to serialize a crafted list of strings followed by numbers with orjson.dumps() can trigger a heap buffer overflow. The overflow can crash the process or disclose data from an earlier request in the returned JSON. With a suitable heap layout, subsequent use of a corrupted object can also allow the attacker to execute arbitrary code.\n\nUnfixed in upstream orjson as of 3.13.0. We are not aware of evidence of exploitation in the wild.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-10T15:32:42Z",
+    "Severity": "HIGH",
+    "Summary": "orjson: Heap buffer overflow in orjson.dumps() when serializing strings followed by numbers",
+    "UpdatedAt": "2026-12-22T00:23:25Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 8.4,
+      "VectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 3.12.0, \u003c= 3.13.0"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-22T00:48:02Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "decompress"
+  },
+  "Advisory": {
+    "DatabaseId": 370492,
+    "Id": "GSA_kwCzR0hTQS1xY2o0LWNqOHAtZmhmNM4ABac8",
+    "GhsaId": "GHSA-qcj4-cj8p-fhf4",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2020-12265"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-39245"
+      },
+      {
+        "Url": "https://github.com/kevva/decompress/issues/115"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-qcj4-cj8p-fhf4"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-qcj4-cj8p-fhf4"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-39245"
+      }
+    ],
+    "Description": "decompress through 4.2.1 contains an improper path containment check that enables directory traversal and arbitrary file write. The safeMakeDir function (index.js line 29) and the extraction path validation (index.js line 106) use String.indexOf() to verify the resolved path is within the output directory: realDestinationDir.indexOf(realOutputPath) !== 0. This check is flawed because it does not enforce a path separator boundary. For example, \"/tmp/app_config\".indexOf(\"/tmp/app\") returns 0, incorrectly passing the check even though /tmp/app_config is outside /tmp/app. Combined with the unvalidated symlink creation in the same package, an attacker can write arbitrary files to directories adjacent to the extraction target. This is a bypass of the fix for CVE-2020-12265. The correct check requires appending a path separator: realParentPath.indexOf(realOutputPath + path.sep) !== 0.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-07-10T00:31:25Z",
+    "Severity": "MODERATE",
+    "Summary": "decompress: path-prefix containment bypass allows arbitrary file write outside the extraction directory",
+    "UpdatedAt": "2026-12-22T00:48:02Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.2,
+      "VectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003c= 4.2.1"
+    }
+  ]
+}

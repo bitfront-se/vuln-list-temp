@@ -1,0 +1,65 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-22T00:24:15Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "mlflow"
+  },
+  "Advisory": {
+    "DatabaseId": 554821,
+    "Id": "GSA_kwCzR0hTQS0yOGZoLTN3cDQtcng2ds4ACHdF",
+    "GhsaId": "GHSA-28fh-3wp4-rx6v",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150441"
+      },
+      {
+        "Url": "https://github.com/mlflow/mlflow/pull/27031"
+      },
+      {
+        "Url": "https://github.com/mlflow/mlflow/commit/ab5bfe944ebfdd10a3910a8150dcd5263e4f6aa6"
+      },
+      {
+        "Url": "https://github.com/mlflow/mlflow/blob/v3.17.2/mlflow/server/handlers.py#L2787-L2802"
+      },
+      {
+        "Url": "https://github.com/mlflow/mlflow/releases/tag/v3.18.0"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/mlflow-from-3.7.0-before-3.18.0-authorization-bypass-via-mlflow-artifactlocation-trace-tag"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-28fh-3wp4-rx6v"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-28fh-3wp4-rx6v"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-150441"
+      }
+    ],
+    "Description": "MLflow from 3.7.0 before 3.18.0 contains an authorization bypass vulnerability that allows authenticated users to read trace data from unauthorized experiments by overwriting the mlflow.artifactLocation trace tag. Attackers can use set-trace-tag endpoints to point their own trace's tag at another trace's artifact location, causing get-trace-artifact to return that trace's data and attachments.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-11T21:32:53Z",
+    "Severity": "HIGH",
+    "Summary": "MLflow has authorization bypass through writable mlflow.artifactLocation trace tag",
+    "UpdatedAt": "2026-12-22T00:24:15Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "3.18.0"
+      },
+      "VulnerableVersionRange": "\u003e= 3.7.0, \u003c 3.18.0"
+    }
+  ]
+}
