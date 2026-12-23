@@ -1,0 +1,86 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-23T19:20:58Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.apache.wicket:wicket-core"
+  },
+  "Advisory": {
+    "DatabaseId": 418541,
+    "Id": "GSA_kwCzR0hTQS02OTN4LW1mZ2ctNDhtcc4ABmLt",
+    "GhsaId": "GHSA-693x-mfgg-48mq",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76986"
+      },
+      {
+        "Url": "https://lists.apache.org/thread/4qltg6wckqz8wbs1f4jzqlc0yccpgvll"
+      },
+      {
+        "Url": "http://www.openwall.com/lists/oss-security/2026/08/31/6"
+      },
+      {
+        "Url": "https://github.com/apache/wicket/commit/28b50bbd21cd210603093638aadcb5b939264522"
+      },
+      {
+        "Url": "https://github.com/apache/wicket/commit/71c6a94b4c0ae8eb51ecbb6c457b030dc63c2ca1"
+      },
+      {
+        "Url": "https://github.com/apache/wicket/commit/ddb0325f20e0c243161727296f241765ac0bbfdf"
+      },
+      {
+        "Url": "https://github.com/apache/wicket/releases/tag/rel/wicket-10.11.0"
+      },
+      {
+        "Url": "https://github.com/apache/wicket/releases/tag/rel/wicket-8.19.0"
+      },
+      {
+        "Url": "https://github.com/apache/wicket/releases/tag/rel/wicket-9.24.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-693x-mfgg-48mq"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-693x-mfgg-48mq"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-76986"
+      }
+    ],
+    "Description": "org.apache.wicket.markup.html.form.AbstractSingleSelectChoice, the base class of DropDownChoice, writes the body of the default option — the entry shown when no choice is selected — into the markup as it is, while every other option body in the same select is escaped according to the escape-model-strings setting. The body comes from getNullValidDisplayValue() or getNullKeyDisplayValue(), both of which are protected, so what they return is not necessarily the plain text the default implementation reads from a resource bundle.\n\nAn application is affected where it overrides one of those methods and returns a value holding data an attacker can influence, or where its own nullValid or null bundle entry holds such a value. The bundles shipped with Wicket contain plain text. RadioChoice overrides getDefaultChoice to emit no default option and is not affected.\n\nAs a workaround, escape the value in the override.\n\nThis issue affects Apache Wicket: from 8.0.0 through 8.18.0, from 9.0.0 through 9.23.0, from 10.0.0 through 10.10.0. Older, unsupported releases from 1.5.0 onwards are also affected. Users are recommended to upgrade to version 8.19.0, 9.24.0 or 10.11.0, which fix the issue.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-08-31T15:34:45Z",
+    "Severity": "MODERATE",
+    "Summary": "Apache Wicket AbstractSingleSelectChoice allows XSS through unescaped default-option values",
+    "UpdatedAt": "2026-12-23T19:20:58Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.1,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "10.11.0"
+      },
+      "VulnerableVersionRange": "\u003e= 10.0.0, \u003c 10.11.0"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "9.24.0"
+      },
+      "VulnerableVersionRange": "\u003e= 9.0.0, \u003c 9.24.0"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "8.19.0"
+      },
+      "VulnerableVersionRange": "\u003c 8.19.0"
+    }
+  ]
+}

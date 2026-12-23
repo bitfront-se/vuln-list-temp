@@ -1,0 +1,83 @@
+{
+  "Severity": "CRITICAL",
+  "UpdatedAt": "2026-12-23T16:09:33Z",
+  "Package": {
+    "Ecosystem": "GO",
+    "Name": "code.gitea.io/gitea"
+  },
+  "Advisory": {
+    "DatabaseId": 453361,
+    "Id": "GSA_kwCzR0hTQS1yY3I2LTRqcWgtajg0bc4ABurx",
+    "GhsaId": "GHSA-rcr6-4jqh-j84m",
+    "References": [
+      {
+        "Url": "https://github.com/go-gitea/gitea/security/advisories/GHSA-rcr6-4jqh-j84m"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-60004"
+      },
+      {
+        "Url": "https://github.com/go-gitea/gitea/pull/38637"
+      },
+      {
+        "Url": "https://github.com/go-gitea/gitea/pull/38638"
+      },
+      {
+        "Url": "https://github.com/go-gitea/gitea/commit/470d34b1de87d901bd9135564d5ee18c0d339e82"
+      },
+      {
+        "Url": "https://github.com/go-gitea/gitea/commit/d7bc52beeadff4be5f5690de4d5de42abd10affe"
+      },
+      {
+        "Url": "https://blog.gitea.com/release-of-1.27.1"
+      },
+      {
+        "Url": "https://github.com/0xBlackash/CVE-2026-60004"
+      },
+      {
+        "Url": "https://github.com/go-gitea/gitea/releases/tag/v1.27.1"
+      },
+      {
+        "Url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-60004"
+      },
+      {
+        "Url": "https://www.runzero.com/blog/gitea"
+      },
+      {
+        "Url": "https://pkg.go.dev/vuln/GO-2026-6433"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-rcr6-4jqh-j84m"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-rcr6-4jqh-j84m"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-60004"
+      }
+    ],
+    "Description": "### Summary\n\nGitea's `diffpatch` endpoint can be abused to install and execute a Git hook from repository-controlled content.\n\nAn attacker with ordinary write access to a repository can execute arbitrary shell commands as the Gitea OS user. With default open registration, an unauthenticated visitor can obtain the required write access by registering an account and creating a repository.\n\n### Details\n\n`services/repository/files/patch.go` applies attacker-controlled patches in a shared bare temporary clone:\n\n```go\ncmdApply := gitcmd.NewCommand(\"apply\", \"--index\", \"--recount\", \"--cached\", \"--binary\")\nif git.DefaultFeatures().CheckVersionAtLeast(\"2.32\") {\n    cmdApply.AddArguments(\"-3\")\n}\n````\n\nSubmitting the same patch twice creates an add/add collision. Git's three-way fallback checks the indexed path out even though the operation is performed with `--cached`.\n\nIn a bare clone, the repository root is `$GIT_DIR`. As a result, an executable entry named:\n\n```text\nhooks/post-index-change\n```\n\nbecomes a live Git hook.\n\nGit invokes the hook while writing the index, allowing repository-controlled content to execute arbitrary commands as the Gitea service account.\n\nThe hook's return value is not propagated to the `diffpatch` response.\n\nThe attached PoC stores command output in Git objects and creates a branch containing the result, so no outbound connection is required. The result is fetched through authenticated smart HTTP",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-09-08T17:56:30Z",
+    "Severity": "CRITICAL",
+    "Summary": "Gitea: Remote Code Execution via diffpatch Git Hook Installation",
+    "UpdatedAt": "2026-12-23T16:09:34Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 9.8,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.27.1"
+      },
+      "VulnerableVersionRange": "\u003e= 1.17.0, \u003c 1.27.1"
+    }
+  ]
+}

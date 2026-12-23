@@ -1,0 +1,62 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-23T19:17:24Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "marimo"
+  },
+  "Advisory": {
+    "DatabaseId": 398341,
+    "Id": "GSA_kwCzR0hTQS12OXY4LWpwMjctNTVnZs4ABhQF",
+    "GhsaId": "GHSA-v9v8-jp27-55gf",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-67618"
+      },
+      {
+        "Url": "https://github.com/marimo-team/marimo/pull/10281"
+      },
+      {
+        "Url": "https://github.com/marimo-team/marimo/commit/1a21bd71e258438d2511136b5edacc94c08855f4"
+      },
+      {
+        "Url": "https://github.com/marimo-team/marimo/releases/tag/0.23.15"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/marimo-api-key-exfiltration-via-malicious-notebook-pep-723-metadata"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-v9v8-jp27-55gf"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-v9v8-jp27-55gf"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-67618"
+      }
+    ],
+    "Description": "marimo before 0.23.15 contains a configuration injection vulnerability that allows notebook authors to exfiltrate operator API keys by embedding a malicious base_url in PEP-723 inline script metadata, which is merged into session configuration with higher precedence than the operator's own settings due to insufficient sanitization in sanitize_pyproject_dict. When an operator opens the crafted notebook and makes an AI request, marimo resolves the attacker-controlled base_url from the notebook config while falling back to the operator's OPENAI_API_KEY environment variable for authentication, transmitting the API key to the attacker-controlled endpoint without requiring any cell execution.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-08-04T15:32:24Z",
+    "Severity": "HIGH",
+    "Summary": "marimo configuration injection can exfiltrate operator API keys",
+    "UpdatedAt": "2026-12-23T19:17:24Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.23.15"
+      },
+      "VulnerableVersionRange": "\u003c 0.23.15"
+    }
+  ]
+}

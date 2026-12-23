@@ -1,0 +1,71 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-23T16:08:03Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@line/liff"
+  },
+  "Advisory": {
+    "DatabaseId": 563003,
+    "Id": "GSA_kwCzR0hTQS13cHByLXFtcDQtdzYyN84ACJc7",
+    "GhsaId": "GHSA-wppr-qmp4-w627",
+    "References": [
+      {
+        "Url": "https://github.com/line/liff/security/advisories/GHSA-wppr-qmp4-w627"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-112148"
+      },
+      {
+        "Url": "https://developers.line.biz/en/docs/liff/release-notes/#liff-v2-31-1"
+      },
+      {
+        "Url": "https://developers.line.biz/en/news/2026/09/30/release-liff-2-31-1"
+      },
+      {
+        "Url": "https://line.github.io/security-advisory-blog/CVE-2026-112148"
+      },
+      {
+        "Url": "https://www.npmjs.com/package/@line/liff/v/2.20.0"
+      },
+      {
+        "Url": "https://www.npmjs.com/package/@line/liff/v/2.31.0"
+      },
+      {
+        "Url": "https://www.npmjs.com/package/@line/liff/v/2.31.1"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-wppr-qmp4-w627"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-wppr-qmp4-w627"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-112148"
+      }
+    ],
+    "Description": "### Summary\n\nLIFF SDK versions 2.20.0 through 2.31.0 contain a DOM-based cross-site scripting (XSS) vulnerability. If a user opens a specially crafted URL in an external browser, arbitrary JavaScript may execute in the origin of the affected LIFF application's endpoint.\n\n### Impact\n\nDepending on the application's state and implementation, an attacker may be able to:\n- Read authentication tokens or other sensitive data accessible to JavaScript in the application's origin.\n- Read localStorage data or cookies accessible to JavaScript. Cookies marked HttpOnly cannot be read directly through JavaScript.\n- Perform unauthorized actions using the user's session, subject to the application's authorization controls.\n- Modify the application's displayed content or redirect the user to a phishing page.\n\nToken disclosure depends on whether the token is present and accessible to the injected script.\n\n### Patches\nThe vulnerability is fixed in LIFF SDK version 2.31.1. Upgrade affected applications to version 2.31.1 or later.\n\n- Applications using the CDN edge URL, https://static.line-scdn.net/liff/edge/2/sdk.js, receive updated SDK releases automatically. Verify that the deployed application loads a fixed version.\n- Applications using a fixed CDN version must update the SDK URL to a fixed version.\n- Applications using @line/liff from npm must update their dependency and lockfile as applicable, rebuild the application, and deploy the updated bundle.\n- Applications serving a copy of the SDK must replace that copy with a fixed version.\n\nIf application-managed caches retain an affected SDK or application bundle, update those caches as part of deployment.\n\n### Disclosure status\nTechnical details are being withheld to allow application developers time to update affected deployments.\n\n### Acknowledgments\nWe thank the researcher who reported this vulnerability through [LY Corporation's vulnerability reporting program](https://bugbounty.linecorp.com/ja/).\n\n### References\n- [LIFF v2.31.1 release notes](https://developers.line.biz/en/docs/liff/release-notes/#liff-v2-31-1)\n- [LIFF v2.31.1 release announcement](https://developers.line.biz/en/news/2026/09/30/release-liff-2-31-1/)",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-23T16:07:59Z",
+    "Severity": "MODERATE",
+    "Summary": "line/liff: DOM-based cross-site scripting",
+    "UpdatedAt": "2026-12-23T16:08:03Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.31.1"
+      },
+      "VulnerableVersionRange": "\u003e= 2.20.0, \u003c 2.31.1"
+    }
+  ]
+}

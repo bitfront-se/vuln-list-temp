@@ -1,0 +1,56 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-23T22:00:03Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "wsgidav"
+  },
+  "Advisory": {
+    "DatabaseId": 563235,
+    "Id": "GSA_kwCzR0hTQS13bTY1LTY0cnEtcmg4cs4ACJgj",
+    "GhsaId": "GHSA-wm65-64rq-rh8r",
+    "References": [
+      {
+        "Url": "https://github.com/mar10/wsgidav/security/advisories/GHSA-wm65-64rq-rh8r"
+      },
+      {
+        "Url": "https://github.com/mar10/wsgidav/commit/12380f3134491707ffa3431cfe45105c7c89998b"
+      },
+      {
+        "Url": "https://github.com/mar10/wsgidav/releases/tag/v4.3.5"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-wm65-64rq-rh8r"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-wm65-64rq-rh8r"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-55560"
+      }
+    ],
+    "Description": "WsgiDAV is a generic and extendable WebDAV server based on WSGI. Prior to 4.3.5, FilesystemProvider in wsgidav/fs_dav_provider.py performs a lexical root-containment check with os.path.abspath and, when follow_symlinks is false, checks only whether the leaf path component is a symbolic link. If the shared tree already contains an intermediate directory symlink that points outside the configured root, a WebDAV client can request a non-link descendant so the leaf-only guard and lexical containment check both pass, allowing the client to read, write, or delete files outside the share according to its WebDAV permissions. This issue is fixed in version 4.3.5.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-23T22:00:01Z",
+    "Severity": "HIGH",
+    "Summary": "WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment",
+    "UpdatedAt": "2026-12-23T22:00:03Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.4,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.3.5"
+      },
+      "VulnerableVersionRange": "\u003c 4.3.5"
+    }
+  ]
+}

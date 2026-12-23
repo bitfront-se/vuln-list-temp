@@ -1,0 +1,65 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-23T21:32:54Z",
+  "Package": {
+    "Ecosystem": "GO",
+    "Name": "helm.sh/helm/v3"
+  },
+  "Advisory": {
+    "DatabaseId": 373193,
+    "Id": "GSA_kwCzR0hTQS01Z2p4LTk2d3EtYzhyMs4ABbHJ",
+    "GhsaId": "GHSA-5gjx-96wq-c8r2",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63308"
+      },
+      {
+        "Url": "https://github.com/helm/helm/issues/32279"
+      },
+      {
+        "Url": "https://github.com/helm/helm/pull/32290"
+      },
+      {
+        "Url": "https://github.com/helm/helm/commit/ba6c9a29efa7bf9198dad6a5ec12b4fb30c96017"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/chat2db-insecure-direct-object-reference-via-get-api-connection-datasource"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/helm-files-lines-denial-of-service-via-empty-chart-files"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-5gjx-96wq-c8r2"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-5gjx-96wq-c8r2"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-63308"
+      }
+    ],
+    "Description": "Helm through 4.2.3, fixed in commit ba6c9a2, contains a denial of service vulnerability in the Files.Lines template helper in pkg/engine/files.go that allows attackers to trigger an index out of range panic by including zero-length byte slices in chart files. Attackers can include empty files in Helm charts to cause deterministic render failures across template, install, upgrade, lint, and SDK Engine.Render operations.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-07-17T18:31:27Z",
+    "Severity": "MODERATE",
+    "Summary": "Helm Files.Lines can fail chart rendering when a chart file is empty",
+    "UpdatedAt": "2026-12-23T21:32:54Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 4.3,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "3.21.4"
+      },
+      "VulnerableVersionRange": "\u003e= 3.13.0-rc.1, \u003c 3.21.4"
+    }
+  ]
+}

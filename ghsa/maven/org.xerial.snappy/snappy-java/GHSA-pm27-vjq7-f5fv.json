@@ -1,0 +1,68 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-23T21:47:37Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.xerial.snappy:snappy-java"
+  },
+  "Advisory": {
+    "DatabaseId": 499702,
+    "Id": "GSA_kwCzR0hTQS1wbTI3LXZqcTctZjVmds4AB5_2",
+    "GhsaId": "GHSA-pm27-vjq7-f5fv",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93452"
+      },
+      {
+        "Url": "https://github.com/xerial/snappy-java/issues/732"
+      },
+      {
+        "Url": "https://github.com/xerial/snappy-java/blob/v1.1.10.8/src/main/java/org/xerial/snappy/Snappy.java#L137"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/snappy-java-through-1.1.10.8-buffer-overflow-in-snappy-compress"
+      },
+      {
+        "Url": "https://github.com/xerial/snappy-java/pull/739"
+      },
+      {
+        "Url": "https://github.com/xerial/snappy-java/commit/943c6043a292568575e8347af4507d015e802c75"
+      },
+      {
+        "Url": "https://github.com/xerial/snappy-java/releases/tag/v1.1.10.9"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-pm27-vjq7-f5fv"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-pm27-vjq7-f5fv"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-93452"
+      }
+    ],
+    "Description": "snappy-java through 1.1.10.8 contains a buffer overflow vulnerability in Snappy.compress(ByteBuffer, ByteBuffer) that writes past the end of the destination buffer. Attackers can supply incompressible data that exceeds the destination buffer's remaining capacity, corrupting off-heap memory and causing JVM termination.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-09-18T00:31:11Z",
+    "Severity": "HIGH",
+    "Summary": "snappy-java Snappy.compress can write beyond the destination buffer",
+    "UpdatedAt": "2026-12-23T21:47:37Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.1.10.9"
+      },
+      "VulnerableVersionRange": "\u003c= 1.1.10.8"
+    }
+  ]
+}
