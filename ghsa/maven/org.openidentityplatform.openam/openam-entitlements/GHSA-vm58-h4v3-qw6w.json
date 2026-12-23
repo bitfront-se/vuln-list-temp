@@ -1,0 +1,59 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-22T19:40:26Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.openidentityplatform.openam:openam-entitlements"
+  },
+  "Advisory": {
+    "DatabaseId": 562333,
+    "Id": "GSA_kwCzR0hTQS12bTU4LWg0djMtcXc2d84ACJSd",
+    "GhsaId": "GHSA-vm58-h4v3-qw6w",
+    "References": [
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/security/advisories/GHSA-vm58-h4v3-qw6w"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63487"
+      },
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/commit/6a5bd8ae0346a6656ab644d31cc3ccf49b1aed64"
+      },
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/releases/tag/16.1.2"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-vm58-h4v3-qw6w"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-vm58-h4v3-qw6w"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-63487"
+      }
+    ],
+    "Description": "## Summary\n\nThe entitlement REST API (`/ws/1/entitlement/privilege`) builds LDAP search filters by directly concatenating the user-supplied `filter` query-parameter value, without RFC 4515 escaping (`SearchFilter.getFilter`). Any authenticated user can inject LDAP filter metacharacters (`*`, `(`, `)`, `\\`) into the entitlement/policy search filter.\n\n## Impact\n\n- LDAP filter injection allowing enumeration of entitlement privilege names and metadata.\n- Directory data extraction via blind LDAP injection techniques.\n- Potential authorization impact on policy searches/evaluation.\n- Exploitable by **any authenticated user** (not only administrators).\n\n## Affected / Fix\n\n- Affects OpenAM releases up to and including **16.1.1**.\n- A fix is prepared: the search value is placed into the LDAP filter via safe, RFC 4515-escaped construction (`Filter.equality(...)`).\n\n## Mitigation (before upgrading)\n\n- Restrict access to the entitlement REST endpoint (`/ws/1/entitlement/privilege`) to trusted callers at the reverse proxy / network layer.\n- Limit which accounts can authenticate to and query the entitlement/policy REST API.\n\n## Credit\n\nVulnerability independently discovered and responsibly disclosed by Zhixi \"Jace\" Sun (@manus-use).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T19:40:22Z",
+    "Severity": "HIGH",
+    "Summary": "OpenAM: LDAP injection in entitlement REST API",
+    "UpdatedAt": "2026-12-22T19:40:26Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.1,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "16.1.2"
+      },
+      "VulnerableVersionRange": "\u003c= 16.1.1"
+    }
+  ]
+}

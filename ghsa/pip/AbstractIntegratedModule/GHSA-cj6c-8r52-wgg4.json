@@ -1,0 +1,62 @@
+{
+  "Severity": "CRITICAL",
+  "UpdatedAt": "2026-12-22T19:44:22Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "AbstractIntegratedModule"
+  },
+  "Advisory": {
+    "DatabaseId": 562338,
+    "Id": "GSA_kwCzR0hTQS1jajZjLThyNTItd2dnNM4ACJSi",
+    "GhsaId": "GHSA-cj6c-8r52-wgg4",
+    "References": [
+      {
+        "Url": "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/security/advisories/GHSA-cj6c-8r52-wgg4"
+      },
+      {
+        "Url": "https://github.com/Micro-Novelty/IntegratedPipeline-Specialized-Non-LLM-AI-Agent-Framework/security/advisories/GHSA-cj6c-8r52-wgg4"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97386"
+      },
+      {
+        "Url": "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/commit/21501da815a782d18383b2746fffc1115a367e50"
+      },
+      {
+        "Url": "https://github.com/Micro-Novelty/abstract-modules/releases/tag/v0.8.2"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-cj6c-8r52-wgg4"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-cj6c-8r52-wgg4"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-97386"
+      }
+    ],
+    "Description": "- Vulnerabilities and Impacts\nAbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes:\n\n- Vulnerability — pickle.loads() before signature verification (line 6797)\nCONFIRMED. The exact sequence is:\nmessage = pickle.loads(data) # line 6797 — deserializes first\nif not self._verify_signature(...): # line 6802 — verifies AFTER\nThis is a real pre-auth deserialization vulnerability.\nAny attacker who can reach the socket can send crafted pickle\ndata that executes arbitrary code BEFORE the signature is ever checked.\n\n- Patches\nThe Problem Has been Patched, the underlying patches are:\nFixed in 0.8.2:\n→ Empty allowed_ips in PRODUCTION/HARDENED mode now DENIES\nexternal IPs instead of allowing all\n→ Startup validation warns about dangerous config combinations\n→ Loopback (127.0.0.1) always permitted for local agent comms\n→ DEVELOPMENT/STAGING retains allow-all behavior with explicit warning\nsince local P2P testing requires it\n-\u003e used json.loads encoded with utf-8 for better security.\n\nAll users who must use P2P For Deployment must use version 0.8.2+ To avoid the Stated vulnerabilities.\n\n- Workarounds\nAbstractIntegratedModule Already Has Robust SSL Based Authentication and Rate Limiting security to prevent this Vulnerabilities in older version, these Security features are already hardened.\n\n- Credits:\nDU Hongfei\nInstitute of Software, Chinese Academy of Sciences",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T19:44:18Z",
+    "Severity": "CRITICAL",
+    "Summary": "AbstractIntegratedModule: Pickle loads Security Vulnerability in the P2P Layer",
+    "UpdatedAt": "2026-12-22T19:44:22Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 0.1.0, \u003c 0.8.2"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-22T19:45:26Z",
+  "Package": {
+    "Ecosystem": "GO",
+    "Name": "github.com/netbirdio/netbird"
+  },
+  "Advisory": {
+    "DatabaseId": 562342,
+    "Id": "GSA_kwCzR0hTQS0yOHE1LWo5cW0tZ3gzNc4ACJSm",
+    "GhsaId": "GHSA-28q5-j9qm-gx35",
+    "References": [
+      {
+        "Url": "https://github.com/netbirdio/netbird/security/advisories/GHSA-28q5-j9qm-gx35"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149154"
+      },
+      {
+        "Url": "https://github.com/netbirdio/netbird/pull/6975"
+      },
+      {
+        "Url": "https://github.com/netbirdio/netbird/commit/feecb993f42163475b2673e974bb90713c2af195"
+      },
+      {
+        "Url": "https://github.com/netbirdio/netbird/releases/tag/v0.76.1"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-28q5-j9qm-gx35"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-28q5-j9qm-gx35"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-149154"
+      }
+    ],
+    "Description": "### Summary\n\nAny unprivileged local user can make the NetBird daemon read arbitrary files as root.\n\nThe daemon socket at `/var/run/netbird.sock` accepts unauthenticated local requests. By setting an arbitrary path through `RegisterUILog` and then requesting a debug bundle, an attacker can cause the root-privileged daemon to include that file in the bundle and upload it to an attacker-controlled loopback endpoint.\n\n### Details\n\nThe issue is probably caused by the interaction between `RegisterUILog` and `DebugBundle`.\n\n`RegisterUILog` accepts a caller-controlled filesystem path without restricting it to a legitimate NetBird log file. `DebugBundle` later opens that path using the daemon’s privileges and adds its contents to the generated archive.\n\nThe caller also controls the bundle upload endpoint. As a result, an unprivileged local process can point the UI log path at a root-only file, request a bundle, and receive the file contents over e.g. `127.0.0.1`.\n\nNo NetBird account, administrative privileges, user interaction, or external network access are required.\n\n### Impact\n\nThis is a local arbitrary file-read vulnerability in a root-privileged service.\n\nAny unprivileged user or compromised local process on an affected system may be able to read files accessible to the NetBird daemon, including password hashes, private keys, service credentials, authentication material, and data belonging to other users.\n\nThe issue breaks the local operating-system privilege boundary and may expose credentials that enable further local or remote compromise.\n\n### Fix\n\nFixed in 0.76.1 ([#6975](https://github.com/netbirdio/netbird/pull/6975)). Three changes close the chain:\n\n- `RegisterUILog` now requires a caller the daemon can identify from the control channel, and accepts only an absolute local path whose file name is the UI log's. UNC and device paths are refused, so the root daemon cannot be pointed at a remote or device namespace.\n- The bundle opens the UI log as the requesting user rather than as root, so a caller only ever collects a file it already owns. A caller whose identity cannot be established gets no UI log in the bundle at all.\n- The upload destination is restricted. NetBird's public upload service stays open to any caller, since the CLI and the desktop UI use it, but any other endpoint, and any relaxed transport security, requires a privileged caller.\n\n### Affected platforms\n\nDesktop clients on Linux, macOS, Windows and FreeBSD. The Android and iOS apps are not affected: they embed the client engine directly and never expose the daemon control socket the attack requires.\n\n### Credits\n\nSecurity research and disclosure by Frederick Stempfle on behalf of Whitelisthackers.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T19:45:23Z",
+    "Severity": "MODERATE",
+    "Summary": "NetBird: Arbitrary Root File Read via Unauthenticated NetBird Daemon Socket",
+    "UpdatedAt": "2026-12-22T19:45:26Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 5.5,
+      "VectorString": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.76.1"
+      },
+      "VulnerableVersionRange": "\u003e= 0.75.0, \u003c 0.76.1"
+    }
+  ]
+}

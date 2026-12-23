@@ -1,0 +1,53 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-22T22:50:57Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "snowflake-core"
+  },
+  "Advisory": {
+    "DatabaseId": 403401,
+    "Id": "GSA_kwCzR0hTQS1xZnBnLXY2NjktOHAzaM4ABifJ",
+    "GhsaId": "GHSA-qfpg-v669-8p3h",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19594"
+      },
+      {
+        "Url": "https://pypi.org/project/snowflake.core/1.13.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-qfpg-v669-8p3h"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-qfpg-v669-8p3h"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-19594"
+      }
+    ],
+    "Description": "Insufficient input sanitization in Snowflake Python API (`snowflake.core`) versions prior to 1.13.0 allowed confused-deputy privilege escalation through two related weaknesses: path traversal (CWE-22) via unencoded `..` identifier path segments, and HTTP parameter pollution (CWE-141) via unencoded `\u0026`/`#`/`=` characters in query string values. An attacker with access to a downstream application built on snowflake.core could exploit the path traversal by supplying `..` as an object name, causing `snowflake.core` to issue REST requests against a parent resource or exploit the parameter pollution by injecting `\u0026`/`#`/`=` into a free-form name field to override constraints on swap, clone, or rename operations — all executed under the application's privileged session. Successful exploitation requires the attacker to control an identifier or object-name string in an application built on snowflake.core that passes it to `snowflake.core` under a higher-privileged Snowflake session (e.g., an EXECUTE AS OWNER stored procedure, Streamlit app, or Native App). The fix is available in Snowflake Python API version 1.13.0, which also addresses several additional security findings. Users must manually upgrade.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-08-12T06:30:51Z",
+    "Severity": "HIGH",
+    "Summary": "Snowflake Python API vulnerable to confused-deputy privilege escalation through path traversal and HTTP parameter pollution",
+    "UpdatedAt": "2026-12-22T22:50:57Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 8.1,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.13.0"
+      },
+      "VulnerableVersionRange": "\u003c 1.13.0"
+    }
+  ]
+}

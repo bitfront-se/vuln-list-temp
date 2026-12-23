@@ -1,0 +1,62 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-22T22:46:26Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "openclaw"
+  },
+  "Advisory": {
+    "DatabaseId": 562479,
+    "Id": "GSA_kwCzR0hTQS1jcmc5LWM2MnctajJwNc4ACJUv",
+    "GhsaId": "GHSA-crg9-c62w-j2p5",
+    "References": [
+      {
+        "Url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-crg9-c62w-j2p5"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100597"
+      },
+      {
+        "Url": "https://github.com/openclaw/openclaw/commit/c6f5725906dcaaaeeb0b5942addc844ffc579caf"
+      },
+      {
+        "Url": "https://github.com/openclaw/openclaw/releases/tag/v2026.7.1"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-path-traversal-via-filesystem-race"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-crg9-c62w-j2p5"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-crg9-c62w-j2p5"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-100597"
+      }
+    ],
+    "Description": "### Summary\n\nOpenShell filesystem mutations could race path validation. In affected versions, `remove`, `mkdir`, or `rename` could act on a different filesystem target after OpenClaw completed its sandbox path-safety check.\n\nThis advisory is scoped to OpenShell local mirror mutations during a concurrent path change. It does not rely on an operator intentionally granting host filesystem access outside the sandbox.\n\n### Impact\n\nAn attacker able to win the filesystem race could cause a sandboxed operation to mutate a host path outside the intended mirror root. Practical impact could include unauthorized deletion, directory creation, or rename operations with the OpenClaw process user's permissions.\n\n### Patched Versions\n\nThe first stable patched version is `2026.7.1`.\n\n### Mitigations\n\nupgrade to `openclaw@2026.7.1` or later. Before upgrading, disable OpenShell filesystem mutation operations for lower-trust workloads and avoid concurrent changes to mirror paths.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T22:46:23Z",
+    "Severity": "HIGH",
+    "Summary": "OpenClaw : OpenShell filesystem mutations could race path validation",
+    "UpdatedAt": "2026-12-22T22:46:26Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.8,
+      "VectorString": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2026.7.1"
+      },
+      "VulnerableVersionRange": "\u003c 2026.7.1"
+    }
+  ]
+}

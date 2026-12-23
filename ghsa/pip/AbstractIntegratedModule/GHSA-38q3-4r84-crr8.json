@@ -1,0 +1,62 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-22T19:43:12Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "AbstractIntegratedModule"
+  },
+  "Advisory": {
+    "DatabaseId": 562337,
+    "Id": "GSA_kwCzR0hTQS0zOHEzLTRyODQtY3JyOM4ACJSh",
+    "GhsaId": "GHSA-38q3-4r84-crr8",
+    "References": [
+      {
+        "Url": "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/security/advisories/GHSA-38q3-4r84-crr8"
+      },
+      {
+        "Url": "https://github.com/Micro-Novelty/IntegratedPipeline-Specialized-Non-LLM-AI-Agent-Framework/security/advisories/GHSA-38q3-4r84-crr8"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97385"
+      },
+      {
+        "Url": "https://github.com/Micro-Novelty/IntegratedPipeline-Framework-for-Continual-learning-Machine-Learning-Models/commit/21501da815a782d18383b2746fffc1115a367e50"
+      },
+      {
+        "Url": "https://github.com/Micro-Novelty/abstract-modules/releases/tag/v0.8.2"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-38q3-4r84-crr8"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-38q3-4r84-crr8"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-97385"
+      }
+    ],
+    "Description": "- Vulnerabilities and Impacts\nAbstractIntegratedModule has a Vulnerability in its P2P Layer using Socket based comms, The Vulnerability includes:\n\n✅ Vulnerability — allowed_ips empty = allow all (line 5714)\nCONFIRMED. The logic:\nif self.allowed_ips and ip not in self.allowed_ips:\nreturn False\nWhen allowed_ips is an empty set (default, line 5652),\nthe condition short-circuits to False → return True → all IPs allowed.\nThis is by design per the comment \"Empty = allow all\" but combined\nwith claim 1, means ANY IP can trigger the unsafe deserialization.\n\n- Patches\nThe Problem Has been Patched along with other related Vulnerabilities, the underlying patches are:\nFixed in 0.8.2:\n→ Empty allowed_ips in PRODUCTION/HARDENED mode now DENIES\nexternal IPs instead of allowing all\n→ Startup validation warns about dangerous config combinations\n→ Loopback (127.0.0.1) always permitted for local agent comms\n→ DEVELOPMENT/STAGING retains allow-all behavior with explicit warning\nsince local P2P testing requires it\n-\u003e used json.loads encoded with utf-8 for better security.\n\nAll users who must use P2P For Deployment must use version 0.8.2+ To avoid the Stated vulnerabilities.\n\n- Workarounds\nAbstractIntegratedModule Already Has Robust SSL Based Authentication and Rate Limiting security to prevent this Vulnerabilities in older version, these Security features are already hardened.\n\n- Credits:\nDU Hongfei\nInstitute of Software, Chinese Academy of Sciences",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T19:43:09Z",
+    "Severity": "MODERATE",
+    "Summary": "AbstractIntegratedModule: Any IPs Allowed in specific edge Case Security Vulnerability in the P2P Layer",
+    "UpdatedAt": "2026-12-22T19:43:12Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.8.2"
+      },
+      "VulnerableVersionRange": "\u003e= 0.1.0, \u003c 0.8.2"
+    }
+  ]
+}

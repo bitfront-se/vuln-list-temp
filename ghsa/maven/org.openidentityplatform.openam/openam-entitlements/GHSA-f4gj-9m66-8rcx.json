@@ -1,0 +1,50 @@
+{
+  "Severity": "CRITICAL",
+  "UpdatedAt": "2026-12-22T19:39:08Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.openidentityplatform.openam:openam-entitlements"
+  },
+  "Advisory": {
+    "DatabaseId": 562329,
+    "Id": "GSA_kwCzR0hTQS1mNGdqLTltNjYtOHJjeM4ACJSZ",
+    "GhsaId": "GHSA-f4gj-9m66-8rcx",
+    "References": [
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/security/advisories/GHSA-f4gj-9m66-8rcx"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-f4gj-9m66-8rcx"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-f4gj-9m66-8rcx"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-63468"
+      }
+    ],
+    "Description": "## Summary\n\nThe XACML policy import endpoint (`/xacml/policies`) instantiates arbitrary classes from attacker-controlled XACML XML. `XACMLPrivilegeUtils.createDefaultObject()` calls `Class.forName(className).newInstance()`, where `className` is taken from the `DataType` attribute of `\u003cAttributeValue\u003e` elements in the imported policy, with no allowlist. The `instanceof` type check runs only *after* instantiation, so the target class's static initializer and constructor already execute. Any class on the OpenAM classpath with a no-argument constructor can be instantiated, enabling **remote code execution**. A related sink in the resource-attribute path (`ResourceAttributeUtil`) is reachable from the same import.\n\n## Impact\n\n- Remote code execution via arbitrary class instantiation (static initializers / constructors run regardless of the later type check).\n- Exploitable by a realm administrator importing a crafted XACML policy — a privilege escalation to code execution on the OpenAM host.\n\n## Affected / Fix\n\n- Affects OpenAM releases up to and including **16.1.1**.\n- A fix is prepared: the class is loaded without initialization and rejected unless it implements the expected entitlement type before any instantiation, at both import sinks.\n\n## Mitigation (before upgrading)\n\n- Restrict access to the XACML import endpoint (`/xacml/policies`) and grant realm-administration/policy-import privileges only to fully trusted operators.\n- Restrict the endpoint at the reverse proxy / network layer where XACML import is not required.\n\n## Credit\n\nVulnerability independently discovered and responsibly disclosed by Zhixi \"Jace\" Sun (@manus-use).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T19:38:36Z",
+    "Severity": "CRITICAL",
+    "Summary": "OpenAM has remote code execution via XACML policy import",
+    "UpdatedAt": "2026-12-22T19:39:08Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 9.1,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "16.1.2"
+      },
+      "VulnerableVersionRange": "\u003c= 16.1.1"
+    }
+  ]
+}

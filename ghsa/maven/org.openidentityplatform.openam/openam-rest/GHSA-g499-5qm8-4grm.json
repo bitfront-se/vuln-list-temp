@@ -1,0 +1,59 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-22T19:39:45Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.openidentityplatform.openam:openam-rest"
+  },
+  "Advisory": {
+    "DatabaseId": 562331,
+    "Id": "GSA_kwCzR0hTQS1nNDk5LTVxbTgtNGdybc4ACJSb",
+    "GhsaId": "GHSA-g499-5qm8-4grm",
+    "References": [
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/security/advisories/GHSA-g499-5qm8-4grm"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63484"
+      },
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/commit/f5fc722ccf8bbe8a085a647ef20e03fe153d2501"
+      },
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/releases/tag/16.1.2"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-g499-5qm8-4grm"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-g499-5qm8-4grm"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-63484"
+      }
+    ],
+    "Description": "## Summary\n\nThe entitlement listener REST endpoint (`POST /openam/ws/1/entitlement/listener`) registers a client-supplied `url` as a policy-change notification callback without validating its scheme, host or address. When any entitlement policy is created, modified or deleted, OpenAM issues an HTTP POST (with policy metadata in the body) to every registered URL — a **persistent, stored server-side request forgery (SSRF)**. The callback is persisted, so it fires on every policy change until removed. Registration requires an authenticated caller with entitlement/policy-administration (delegation) privileges.\n\n## Impact\n\n- SSRF to internal services and cloud metadata endpoints (e.g. `169.254.169.254`).\n- Internal network/port probing (persistent, with retries).\n- Disclosure of policy-change metadata (realm, privilege name, resource patterns) in the POST body.\n\n## Affected / Fix\n\n- Affects OpenAM releases up to and including **16.1.1**. (On 16.1.1 the `/ws/*` servlet is non-functional out of the box due to an unrelated Jersey/Jakarta configuration regression; the vulnerable code is unchanged and exploitable where `/ws/*` is functional.)\n- A fix is prepared: registered listener URLs are validated (http/https only; loopback, link-local, private and metadata addresses rejected) at registration and before each notification, with a runtime opt-out for internal deployments.\n\n## Mitigation (before upgrading)\n\n- Restrict entitlement/policy-administration (delegation) privileges to trusted operators.\n- Restrict access to `/ws/1/entitlement/listener` at the reverse proxy / network layer.\n- Apply egress filtering to outbound HTTP from the OpenAM host.\n\n## Credit\n\nVulnerability independently discovered and responsibly disclosed by Zhixi \"Jace\" Sun (@manus-use).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T19:39:42Z",
+    "Severity": "MODERATE",
+    "Summary": "OpenAM has stored SSRF via entitlement listener registration",
+    "UpdatedAt": "2026-12-22T19:39:45Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 5.4,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "16.1.2"
+      },
+      "VulnerableVersionRange": "\u003c 16.1.2"
+    }
+  ]
+}

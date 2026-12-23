@@ -1,0 +1,64 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-22T18:47:11Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "hono"
+  },
+  "Advisory": {
+    "DatabaseId": 558288,
+    "Id": "GSA_kwCzR0hTQS13aDR3LXF3NzMtY3cyNc4ACITQ",
+    "GhsaId": "GHSA-wh4w-qw73-cw25",
+    "References": [
+      {
+        "Url": "https://github.com/honojs/hono/security/advisories/GHSA-fchq-xxfc-3c5m"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154431"
+      },
+      {
+        "Url": "https://github.com/honojs/hono/commit/1639ded0ea69a47cf157c768c6f179c479e69015"
+      },
+      {
+        "Url": "https://github.com/honojs/hono/commit/dac2420fa00e7fdc586e739b9e31ad7ad0267896"
+      },
+      {
+        "Url": "https://github.com/honojs/hono/blob/44b51ce9995b297365f7808f5c3bf47d52973ecb/src/adapter/aws-lambda/handler.ts#L347-L352"
+      },
+      {
+        "Url": "https://github.com/honojs/hono/releases/tag/v4.13.26"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/hono-before-4.13.26-aws-lambda-adapter-path-confusion-via-host-header"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-wh4w-qw73-cw25"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-wh4w-qw73-cw25"
+      }
+    ],
+    "Description": "## Duplicate Advisory\n\nThis advisory has been withdrawn because it is a duplicate of GHSA-fchq-xxfc-3c5m. This link is maintained to preserve external references.\n\n## Original Description\nHono before 4.13.26, and @hono/aws-lambda and @hono/lambda-edge before 1.0.3, contain a path confusion vulnerability that allows remote unauthenticated attackers to alter request routing by injecting characters into the Host header. Attackers can send a Host value like x/admin# through an Application Load Balancer so requests are routed to /admin, bypassing path-based access restrictions.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-17T00:34:49Z",
+    "Severity": "MODERATE",
+    "Summary": "Duplicate Advisory: AWS Lambda adapters put the `Host` header into the request URL without a check, leading to path confusion behind an Application Load Balancer",
+    "UpdatedAt": "2026-12-22T18:47:11Z",
+    "WithdrawnAt": "2026-12-22T18:47:09Z",
+    "CVSS": {
+      "Score": 6.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003c 4.13.26"
+    }
+  ]
+}

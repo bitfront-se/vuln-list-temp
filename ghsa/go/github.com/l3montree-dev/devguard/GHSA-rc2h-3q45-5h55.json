@@ -1,0 +1,62 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-22T19:36:12Z",
+  "Package": {
+    "Ecosystem": "GO",
+    "Name": "github.com/l3montree-dev/devguard"
+  },
+  "Advisory": {
+    "DatabaseId": 562324,
+    "Id": "GSA_kwCzR0hTQS1yYzJoLTNxNDUtNWg1Nc4ACJSU",
+    "GhsaId": "GHSA-rc2h-3q45-5h55",
+    "References": [
+      {
+        "Url": "https://github.com/l3montree-dev/devguard/security/advisories/GHSA-rc2h-3q45-5h55"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63479"
+      },
+      {
+        "Url": "https://github.com/l3montree-dev/devguard/pull/2204"
+      },
+      {
+        "Url": "https://github.com/l3montree-dev/devguard/commit/b52a8dd142c5a2b75748362a30ca50112a1bad72"
+      },
+      {
+        "Url": "https://github.com/l3montree-dev/devguard/releases/tag/v1.8.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-rc2h-3q45-5h55"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-rc2h-3q45-5h55"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-63479"
+      }
+    ],
+    "Description": "### Summary\n \nDevGuard's multi-tenant backend exposes several **read** (`GET`) endpoints that look up resources—dependency vulnerabilities and releases—by a raw UUID taken from the URL path, without verifying that the UUID belongs to the organization/project/asset identified in the same URL, or to the authenticated user. Route-level RBAC only authorizes the *carrier* path (org/project/asset slugs); it does **not** scope the object identified by the UUID. Any authenticated user who has `read` access on *any* asset can therefore read the same object type belonging to *any other tenant*, including **private** assets they are not a member of.\n \nThis is a **confidentiality-only** Broken Object-Level Authorization (BOLA / IDOR) flaw, independent of the `IsPublic` exemption addressed by CVE-2026-48089.\n \n### Distinct from CVE-2026-48089 (GHSA-6p54-fw2f-q7gf)\n \nThat advisory covered a **public-asset WRITE** bypass patched in **v1.4.2** by adding `DisallowPublicRequests` middleware to POST routes. This report covers the **READ** side (`GET`) and is exploitable against **private** assets. The v1.4.2 patch touched neither `dependency_vuln_repository.Read` nor `release_repository.ReadRecursive`. A different fix is required.\n \n### Proof of Concept\n \n```http\nGET /api/v1/organizations/\u003cattacker-org\u003e/projects/\u003cattacker-project\u003e/assets/\u003cattacker-asset\u003e/refs/default/dependency-vulns/\u003cvictim-dependencyVulnID-uuid\u003e/\nAuthorization: Bearer \u003cattacker-low-priv-PAT-or-session\u003e\n```\n \nReturns HTTP 200 with the victim's vulnerability JSON (CVE ID, CVSS, EPSS, exploit references, CWE weaknesses, affected artifacts) even though the attacker has no access to the victim's org/project/asset. Full request-level steps are in `POC.md §1` of the accompanying audit bundle.\n \n### Suggested Fix\n \nScope each affected read lookup by the context tenant:\n- Dependency vulnerabilities: `.First(\u0026t, \"id = ? AND asset_id = ?\", id, assetID)`\n- Releases: `WHERE id = ? AND project_id = ?`\n \nAnd/or verify the loaded object's `AssetID` / `ProjectID` against the request-path tenant before serialization. This mirrors the existing correctly-scoped `EventMiddleware` + `HasAccessToEvent` pattern used for vuln-event reads.\n \n### Affected source files\n \n| File | Symbol |\n|---|---|\n| `database/repositories/dependency_vuln_repository.go:240` | `Read` |\n| `database/repositories/release_repository.go:44` | `ReadRecursive` |\n| `controllers/dependency_vuln_controller.go` | `Read`, `Hints`, `Events` |\n| `controllers/release_controller.go` | `Read`, `SBOMJSON`, `SBOMXML`, `VEXJSON`, `VEXXML`, `StatsRiskHistory` |\n \n### Related\n- OWASP Top 10:2021 — A01 Broken Access Control\n- Related (distinct) prior advisory: GHSA-6p54-fw2f-q7gf (CVE-2026-48089) — public-asset write bypass, patched v1.4.2; does **not** address these read paths.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T19:36:09Z",
+    "Severity": "MODERATE",
+    "Summary": "DevGuard: Broken Object-Level Authorization on GET endpoints leaks dependency-vulnerability details and release SBOMs/VEX across tenants (including private assets)",
+    "UpdatedAt": "2026-12-22T19:36:12Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.8.0"
+      },
+      "VulnerableVersionRange": "\u003c= 1.7.3"
+    }
+  ]
+}

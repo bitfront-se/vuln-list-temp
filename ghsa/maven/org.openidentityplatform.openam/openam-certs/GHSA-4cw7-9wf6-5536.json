@@ -1,0 +1,59 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-22T19:40:10Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.openidentityplatform.openam:openam-certs"
+  },
+  "Advisory": {
+    "DatabaseId": 562332,
+    "Id": "GSA_kwCzR0hTQS00Y3c3LTl3ZjYtNTUzNs4ACJSc",
+    "GhsaId": "GHSA-4cw7-9wf6-5536",
+    "References": [
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/security/advisories/GHSA-4cw7-9wf6-5536"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63485"
+      },
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/commit/296ff102f7fecc8ae270b3caf6ac62596ddf92a4"
+      },
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/releases/tag/16.1.2"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-4cw7-9wf6-5536"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-4cw7-9wf6-5536"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-63485"
+      }
+    ],
+    "Description": "## Summary\n\nWhen CRL checking is enabled in the certificate authentication module, OpenAM fetches the CRL Distribution Point URL taken from a presented client certificate **before** completing PKIX trust-chain validation. An unauthenticated attacker can present a self-signed certificate carrying a crafted `crlDistributionPoints` extension and make the server issue an HTTP request to an arbitrary URL — a **server-side request forgery (SSRF)**. Because the fetch happens before the untrusted certificate is rejected, no valid certificate is required.\n\n## Impact\n\n- SSRF to internal services and cloud metadata endpoints (e.g. `169.254.169.254`).\n- Internal network/port probing via a response/timing oracle.\n- Possible `file://` reachability on the server host.\n\n## Affected / Fix\n\n- Affects OpenAM releases up to and including **16.1.1**.\n- A fix is prepared: the certificate's trust chain is validated first, so the CRL Distribution Point of an untrusted certificate is never fetched.\n\n## Mitigation (before upgrading)\n\n- Disable certificate authentication, or disable \"update CRLs from the certificate's Distribution Point\", where not required.\n- Apply egress filtering to outbound HTTP from the OpenAM host.\n- Restrict access to the certificate-authentication entry points at the reverse proxy / network layer.\n\n## Credit\n\nVulnerability independently discovered and responsibly disclosed by Zhixi \"Jace\" Sun (@manus-use).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T19:40:07Z",
+    "Severity": "MODERATE",
+    "Summary": "OpenAM has pre-authentication SSRF (CRL Distribution Point fetch)",
+    "UpdatedAt": "2026-12-22T19:40:10Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "16.1.2"
+      },
+      "VulnerableVersionRange": "\u003c= 16.1.1"
+    }
+  ]
+}

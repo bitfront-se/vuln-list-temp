@@ -1,0 +1,62 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-22T19:48:49Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "@enclave-vm/core"
+  },
+  "Advisory": {
+    "DatabaseId": 562349,
+    "Id": "GSA_kwCzR0hTQS01aHA5LTc1MjItZnY5Ns4ACJSt",
+    "GhsaId": "GHSA-5hp9-7522-fv96",
+    "References": [
+      {
+        "Url": "https://github.com/agentfront/enclave/security/advisories/GHSA-5hp9-7522-fv96"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129313"
+      },
+      {
+        "Url": "https://github.com/agentfront/enclave/pull/110"
+      },
+      {
+        "Url": "https://github.com/agentfront/enclave/commit/59aa24c56815466584ea8f84a122332201fb3067"
+      },
+      {
+        "Url": "https://github.com/agentfront/enclave/releases/tag/v2.19.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-5hp9-7522-fv96"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-5hp9-7522-fv96"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-129313"
+      }
+    ],
+    "Description": "### Summary\n\nWith the reference sidecar enabled and `allowComposites: false` (the default at `STRICT` and `SECURE`), a script could still make the host resolve a composite of stored references. The policy was applied where a composite is built by the `+` operator, not where it is resolved.\n\n### Details\n\nAll references are to v2.18.0, `libs/core/src/sidecar/reference-resolver.ts`.\n\nThe sidecar keeps large tool results on the host and gives the script a reference. Concatenating references produces a composite handle that the host expands when the value is passed to a tool. `allowComposites: false` forbids that: the concatenation helper refuses to build one.\n\n`resolve()` did not look at the policy. A composite handle is plain data of a known shape, so an object of that shape written by the script was expanded like one the operator had built.\n\nThe fix: `resolve()` applies the policy, so a hand-written handle is refused like the operator that would have built it.\n\n### Proof of concept\n\nNo reproduction is given here. Regression tests, in the private repository `agentfront/enclave-security-tests`: ATK-SIDECAR-01 and -02 (`specs/core/enclave.sidecar.security.spec.ts`, `specs/core/sidecar/reference-resolver.security.spec.ts`).\n\n### Impact\n\nA configured restriction did not hold: at the levels that forbid composites a script could have several stored values joined into one tool argument. The size limits of the sidecar (`maxResolvedSize`) still applied. Applications that do not enable the sidecar are not affected.\n\n### Patches\n\nFixed in 2.19.0.\n\n### Workarounds\n\nNone.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T19:48:45Z",
+    "Severity": "MODERATE",
+    "Summary": "@enclave-vm/core: Sidecar policy allowComposites: false can be bypassed",
+    "UpdatedAt": "2026-12-22T19:48:49Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.19.0"
+      },
+      "VulnerableVersionRange": "\u003c= 2.18.0"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-22T19:48:54Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "domutils"
+  },
+  "Advisory": {
+    "DatabaseId": 562350,
+    "Id": "GSA_kwCzR0hTQS02N3F4LTlnOXItMzVxcs4ACJSu",
+    "GhsaId": "GHSA-67qx-9g9r-35qr",
+    "References": [
+      {
+        "Url": "https://github.com/fb55/domutils/security/advisories/GHSA-67qx-9g9r-35qr"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145164"
+      },
+      {
+        "Url": "https://github.com/fb55/domutils/pull/2409"
+      },
+      {
+        "Url": "https://github.com/fb55/domutils/commit/d57784b5a89b71b56abd63e6d8e625b6f6df185b"
+      },
+      {
+        "Url": "https://github.com/fb55/domutils/releases/tag/v4.1.0"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/domutils-2.8.0-before-4.1.0-memory-exhaustion-via-getfeed-nested-feed-items"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-67qx-9g9r-35qr"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-67qx-9g9r-35qr"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-145164"
+      }
+    ],
+    "Description": "### Impact\n\nApplications that read RSS or Atom feeds from untrusted input with domutils' `getFeed()`, including through htmlparser2's `parseFeed()`, are affected. `getFeed()` collected `item` and `entry` elements at any depth, and the media elements at any depth below each of them. An item nested in another item became an item of its own, and its media were collected again for every item around it, so N nested items around M media elements give N × M media objects. With domutils 4.0.2 on Node.js, a 74 KB feed (N = M = 2,000) produces 4,000,000 media objects, and a 296 KB feed (N = M = 8,000) exhausts the default heap after about 40 seconds and terminates the process, which `try`/`catch` cannot prevent.\n\n### Affected versions\n\n`\u003e= 2.8.0, \u003c= 4.0.2`. `getFeed()` was added in 2.8.0.\n\n### Patches\n\nFixed in 4.1.0, which treats an item nested in another item as part of that item.\n\n### Workarounds\n\nReject feeds that have an `item` or `entry` element inside another one before calling `getFeed()`.\n\n### Proof of concept\n\n```js\nimport { parseDocument } from \"htmlparser2\";\nimport { getFeed } from \"domutils\";\n\nconst n = 400;\nconst xml = \"\u003crss\u003e\u003cchannel\u003e\" + \"\u003citem\u003e\".repeat(n) +\n  '\u003cmedia:content url=\"x\"/\u003e'.repeat(n) + \"\u003c/item\u003e\".repeat(n) +\n  \"\u003c/channel\u003e\u003c/rss\u003e\";\nconst feed = getFeed(parseDocument(xml, { xmlMode: true }).children);\nconsole.log(feed.items.reduce((sum, item) =\u003e sum + item.media.length, 0));\n// 160000 with domutils 4.0.2 (15 KB of input)\n```",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T19:48:52Z",
+    "Severity": "HIGH",
+    "Summary": "domutils: Nested feed items multiply media objects in getFeed()",
+    "UpdatedAt": "2026-12-22T19:48:54Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.1.0"
+      },
+      "VulnerableVersionRange": "\u003e= 2.8.0, \u003c= 4.0.2"
+    }
+  ]
+}

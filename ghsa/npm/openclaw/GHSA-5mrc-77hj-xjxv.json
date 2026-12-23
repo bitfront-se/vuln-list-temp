@@ -1,0 +1,65 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-22T22:43:50Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "openclaw"
+  },
+  "Advisory": {
+    "DatabaseId": 562474,
+    "Id": "GSA_kwCzR0hTQS01bXJjLTc3aGoteGp4ds4ACJUq",
+    "GhsaId": "GHSA-5mrc-77hj-xjxv",
+    "References": [
+      {
+        "Url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-5mrc-77hj-xjxv"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100570"
+      },
+      {
+        "Url": "https://github.com/openclaw/openclaw/pull/103918"
+      },
+      {
+        "Url": "https://github.com/openclaw/openclaw/commit/99ca3599d61d403bda604d6bd4b40b4777fda33c"
+      },
+      {
+        "Url": "https://github.com/openclaw/openclaw/releases/tag/v2026.8.1"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/openclaw-before-2026.8.1-remote-code-execution-via-cloudsdk-python-args"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-5mrc-77hj-xjxv"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-5mrc-77hj-xjxv"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-100570"
+      }
+    ],
+    "Description": "### Summary\n\nWorkspace Cloud SDK arguments could execute code during Gmail setup. In affected versions, an untrusted workspace `.env` could set `CLOUDSDK_PYTHON_ARGS`. Gmail setup inherited that value when starting `gcloud`, whose launcher passed it as arguments to Python.\n\nThis advisory is scoped to operators who started OpenClaw in attacker-controlled workspace content and then invoked the Gmail setup flow.\n\n### Impact\n\nA crafted `CLOUDSDK_PYTHON_ARGS` value could make the trusted Python interpreter execute attacker-supplied code when Gmail setup ran `gcloud`. The code ran with the OpenClaw host user's permissions and could read credentials, modify files, or start other processes.\n\n### Patched Versions\n\nThe first stable patched version is `2026.8.1`.\n\n### Mitigations\n\nUpgrade to `openclaw@2026.8.1` or later. Before upgrading, run Gmail setup only from trusted workspaces and clear inherited `CLOUDSDK_*` variables before invoking it.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T22:43:47Z",
+    "Severity": "HIGH",
+    "Summary": "OpenClaw: Workspace Cloud SDK arguments could execute code during Gmail setup",
+    "UpdatedAt": "2026-12-22T22:43:50Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.8,
+      "VectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2026.8.1"
+      },
+      "VulnerableVersionRange": "\u003e= 2026.3.28, \u003c 2026.8.1"
+    }
+  ]
+}

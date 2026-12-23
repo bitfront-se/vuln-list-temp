@@ -1,0 +1,59 @@
+{
+  "Severity": "CRITICAL",
+  "UpdatedAt": "2026-12-22T19:35:54Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.openidentityplatform.openam:openam-scripting"
+  },
+  "Advisory": {
+    "DatabaseId": 562323,
+    "Id": "GSA_kwCzR0hTQS01aGdqLTZqNTMtcDcyOc4ACJST",
+    "GhsaId": "GHSA-5hgj-6j53-p729",
+    "References": [
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/security/advisories/GHSA-5hgj-6j53-p729"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-62261"
+      },
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/commit/57a39069631f4c79d7d21b86cf244fcfc650ba1a"
+      },
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/releases/tag/16.1.2"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-5hgj-6j53-p729"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-5hgj-6j53-p729"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-62261"
+      }
+    ],
+    "Description": "## Summary\nOpenAM sandboxes Groovy scripts with `org.kohsuke.groovy.sandbox`, which only intercepts **runtime** calls. The Groovy compiler is configured with no AST-transform restriction, so compile-time annotations such as `@groovy.transform.ASTTest` and `@Grab` execute arbitrary code **during compilation**, before the runtime sandbox applies. Validating or creating a server-side script compiles it, so submitting a script is enough to run code.\n\n## Impact\nAny authenticated user with **script validate or create rights in any realm** — including delegated realm administrators, not only the super-admin — can execute arbitrary OS commands as the OpenAM JVM user, compromising the whole instance and every realm/tenant it hosts. The `validate` action alone triggers execution; no persistence or script-execution flow is required. The JVM `SecurityManager` backstop is inert on modern JDKs (returns `null` on JDK 24+).\n\n## Affected\nOpenAM server-side scripting (Groovy); confirmed on 16.1.1. The endpoint `/json/{realm}/scripts` is authorized only by realm `MODIFY` delegation.\n\n## Root cause\nThe Groovy `CompilerConfiguration` adds only the runtime sandbox transformer; it has no `SecureASTCustomizer` or AST-transform rejection, so local compile-time transformation annotations run during compilation — before any runtime control.\n\n## Remediation\nReject compile-time AST transforms (`@ASTTest`, `@Grab` family) in the Groovy `CompilerConfiguration` at the `CONVERSION` phase, before they execute, and disable Grape. Defense-in-depth: compile untrusted scripts under OS-level confinement (non-root, no network egress, seccomp/AppArmor).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T19:35:49Z",
+    "Severity": "CRITICAL",
+    "Summary": "OpenAM: Groovy script sandbox escape leads to authenticated RCE",
+    "UpdatedAt": "2026-12-22T19:35:54Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 9.9,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "16.1.2"
+      },
+      "VulnerableVersionRange": "\u003c= 16.1.1"
+    }
+  ]
+}

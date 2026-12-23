@@ -1,0 +1,65 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-22T22:45:51Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "openclaw"
+  },
+  "Advisory": {
+    "DatabaseId": 562478,
+    "Id": "GSA_kwCzR0hTQS1xOWo1LTR4cjYteHFxd84ACJUu",
+    "GhsaId": "GHSA-q9j5-4xr6-xqqw",
+    "References": [
+      {
+        "Url": "https://github.com/openclaw/openclaw/security/advisories/GHSA-q9j5-4xr6-xqqw"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-100593"
+      },
+      {
+        "Url": "https://github.com/openclaw/openclaw/pull/97838"
+      },
+      {
+        "Url": "https://github.com/openclaw/openclaw/commit/3d4b7cade9cda614a29b920d6953ecd96219c476"
+      },
+      {
+        "Url": "https://github.com/openclaw/openclaw/releases/tag/v2026.7.1"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/openclaw-before-2026.7.1-authentication-bypass-via-activation"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-q9j5-4xr6-xqqw"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-q9j5-4xr6-xqqw"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-100593"
+      }
+    ],
+    "Description": "### Summary\n\nGroup activation changes could omit owner authorization. In affected versions, an authorized non-owner channel sender could change whether a group required mention-based activation.\n\nThis advisory is scoped to persistent `/activation` policy changes. It does not make session presence or conversation ownership a security boundary; the failed control is the documented owner requirement for changing channel trigger policy.\n\n### Impact\n\nA non-owner sender could make the agent respond more broadly in a group or suppress expected activation behavior. This could expose responses to additional group traffic or reduce availability until an owner restored the intended setting.\n\n### Patched Versions\n\nThe first stable patched version is `2026.7.1`.\n\n### Mitigations\n\nupgrade to `openclaw@2026.7.1` or later. Before upgrading, disable activation-setting commands in shared channels and verify group activation configuration after untrusted command activity.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T22:45:48Z",
+    "Severity": "MODERATE",
+    "Summary": "OpenClaw: Group activation changes could omit owner authorization",
+    "UpdatedAt": "2026-12-22T22:45:51Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 5.4,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2026.7.1"
+      },
+      "VulnerableVersionRange": "\u003c 2026.7.1"
+    }
+  ]
+}

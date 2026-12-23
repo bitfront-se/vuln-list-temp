@@ -1,0 +1,62 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-22T19:37:04Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "keyguard-express"
+  },
+  "Advisory": {
+    "DatabaseId": 562326,
+    "Id": "GSA_kwCzR0hTQS1mM2g1LWg2Y2gtY2hwMs4ACJSW",
+    "GhsaId": "GHSA-f3h5-h6ch-chp2",
+    "References": [
+      {
+        "Url": "https://github.com/tyrmoga/keyguard_express/security/advisories/GHSA-f3h5-h6ch-chp2"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-81874"
+      },
+      {
+        "Url": "https://github.com/tyrmoga/keyguard_express/pull/6"
+      },
+      {
+        "Url": "https://github.com/tyrmoga/keyguard_express/commit/52c3835c42c4e3885dfbab19d8e9af1965c6e10b"
+      },
+      {
+        "Url": "https://github.com/tyrmoga/keyguard_express/releases/tag/0.4.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-f3h5-h6ch-chp2"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-f3h5-h6ch-chp2"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-81874"
+      }
+    ],
+    "Description": "keyguard-express supports two admin token roles: owner (full access) and org_admin (intended to be scoped to a single organization). The middleware requireOrgAccess only verified that a calling token had an organization assigned to it — it did not verify that the organization matched the specific resource being acted on. As a result, the following endpoints performed no ownership check against the target resource:\n\nPOST /keys/:keyId/rotate\nDELETE /keys/:keyId\nGET /orgs/:orgId/route-limits\nPUT /orgs/:orgId/route-limits\n\nAny valid org_admin token could revoke, rotate, or view/modify keys and rate limits for any other organization.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T19:37:00Z",
+    "Severity": "HIGH",
+    "Summary": "KeyGuard Express has cross-tenant authorization bypass in org-scoped admin tokens",
+    "UpdatedAt": "2026-12-22T19:37:04Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.4.0"
+      },
+      "VulnerableVersionRange": "\u003c 0.4.0"
+    }
+  ]
+}

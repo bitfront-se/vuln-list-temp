@@ -1,0 +1,74 @@
+{
+  "Severity": "LOW",
+  "UpdatedAt": "2026-12-22T18:47:30Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "hono"
+  },
+  "Advisory": {
+    "DatabaseId": 562315,
+    "Id": "GSA_kwCzR0hTQS1mY2hxLXh4ZmMtM2M1bc4ACJSL",
+    "GhsaId": "GHSA-fchq-xxfc-3c5m",
+    "References": [
+      {
+        "Url": "https://github.com/honojs/hono/security/advisories/GHSA-fchq-xxfc-3c5m"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154431"
+      },
+      {
+        "Url": "https://github.com/honojs/hono/commit/1639ded0ea69a47cf157c768c6f179c479e69015"
+      },
+      {
+        "Url": "https://github.com/honojs/hono/commit/dac2420fa00e7fdc586e739b9e31ad7ad0267896"
+      },
+      {
+        "Url": "https://github.com/honojs/hono/blob/44b51ce9995b297365f7808f5c3bf47d52973ecb/src/adapter/aws-lambda/handler.ts#L347-L352"
+      },
+      {
+        "Url": "https://github.com/honojs/hono/releases/tag/%40hono/aws-lambda%401.0.3"
+      },
+      {
+        "Url": "https://github.com/honojs/hono/releases/tag/%40hono/lambda-edge%401.0.3"
+      },
+      {
+        "Url": "https://github.com/honojs/hono/releases/tag/v4.13.26"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/hono-before-4.13.26-aws-lambda-adapter-path-confusion-via-host-header"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-fchq-xxfc-3c5m"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-fchq-xxfc-3c5m"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-154431"
+      }
+    ],
+    "Description": "### Summary\n\nThe AWS Lambda adapter joined the `Host` header and the path as text to build the request URL, and did not check the `Host` value. A value such as `x/admin#` changed the path that Hono routes on.\n\n### Details\n\nWhen the event has no `requestContext.domainName`, the adapter takes the host from the `Host` header. Events from an Application Load Balancer are like this. With `Host: x/admin#`, a request to `/public` got the URL `https://x/admin#/public` and was handled as `/admin`.\n\nThe adapters now answer `400` for such a host. The Lambda@Edge adapter had the same code and gets the same fix. Applications behind API Gateway are not affected.\n\nFor Hono v4, the fix is in `hono` 4.13.26. `@hono/aws-lambda` and `@hono/lambda-edge` also work with Hono v4.13.9 or later.\n\n### Impact\n\nA client may make Hono route a request with a different path from the one in the request line. This matters when a component in front of the application, such as a path rule of the load balancer, restricts access by path. Middleware inside Hono runs for the changed path, so routes protected by it stay protected.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T18:47:27Z",
+    "Severity": "LOW",
+    "Summary": "Hono: AWS Lambda adapters put the `Host` header into the request URL without a check, leading to path confusion behind an Application Load Balancer",
+    "UpdatedAt": "2026-12-22T18:47:30Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 3.7,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.13.26"
+      },
+      "VulnerableVersionRange": "\u003c 4.13.26"
+    }
+  ]
+}

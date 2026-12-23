@@ -1,0 +1,59 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-22T19:39:09Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.openidentityplatform.openam:openam-oauth2"
+  },
+  "Advisory": {
+    "DatabaseId": 562330,
+    "Id": "GSA_kwCzR0hTQS03YzdwLTRtZmYtYzl2Z84ACJSa",
+    "GhsaId": "GHSA-7c7p-4mff-c9vg",
+    "References": [
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/security/advisories/GHSA-7c7p-4mff-c9vg"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63467"
+      },
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/commit/29b493862393631dd2174cf69b9a24369b9de8e1"
+      },
+      {
+        "Url": "https://github.com/OpenIdentityPlatform/OpenAM/releases/tag/16.1.2"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-7c7p-4mff-c9vg"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-7c7p-4mff-c9vg"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-63467"
+      }
+    ],
+    "Description": "## Summary\n\nThe OpenID Connect dynamic client registration endpoint (`POST /oauth2/connect/register`) fetches the client-supplied `sector_identifier_uri` without validating the URL's scheme, host, or address. This lets an attacker make the server issue an HTTP GET to an arbitrary URL — a **server-side request forgery (SSRF)**. When open dynamic client registration is enabled, it is exploitable **without authentication**; otherwise any holder of a valid access token can exploit it.\n\n## Impact\n\n- SSRF to internal services and cloud metadata endpoints (e.g. `169.254.169.254`).\n- Internal network/port probing via a blind response/timing oracle.\n- `file://` reachability on the server host.\n\n## Affected / Fix\n\n- Affects OpenAM releases up to and including **16.1.1**.\n- A fix is prepared for the next release: the `sector_identifier_uri` is validated before fetching (https-only, private/loopback/link-local addresses blocked), with a runtime toggle.\n\n## Mitigation (before upgrading)\n\n- Disable OIDC dynamic client registration (especially open/unauthenticated registration) where not required.\n- Restrict access to `/oauth2/connect/register` at the reverse proxy or network layer.\n- Apply egress filtering to outbound HTTP from the OpenAM host.\n\n## Credit\n\nVulnerability independently discovered and responsibly disclosed by Zhixi \"Jace\" Sun (@manus-use).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-22T19:38:13Z",
+    "Severity": "MODERATE",
+    "Summary": "OpenAM has SSRF in OIDC dynamic client registration",
+    "UpdatedAt": "2026-12-22T19:39:09Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 4.8,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "16.1.2"
+      },
+      "VulnerableVersionRange": "\u003c= 16.1.1"
+    }
+  ]
+}
