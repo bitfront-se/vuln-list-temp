@@ -1,0 +1,59 @@
+{
+  "Severity": "CRITICAL",
+  "UpdatedAt": "2026-12-28T20:44:11Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "apache-iotdb"
+  },
+  "Advisory": {
+    "DatabaseId": 369450,
+    "Id": "GSA_kwCzR0hTQS1ycGc0LXI5M3AtdzZnZ84ABaMq",
+    "GhsaId": "GHSA-rpg4-r93p-w6gg",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24014"
+      },
+      {
+        "Url": "https://lists.apache.org/thread/38298f803gb5j9nlhf0l9zkf34o90h3m"
+      },
+      {
+        "Url": "http://www.openwall.com/lists/oss-security/2026/07/06/12"
+      },
+      {
+        "Url": "https://github.com/pypa/advisory-database/tree/main/vulns/apache-iotdb/PYSEC-2026-2081.yaml"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-rpg4-r93p-w6gg"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-rpg4-r93p-w6gg"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-24014"
+      }
+    ],
+    "Description": "Apache IoTDB DataNode’s internal RPC interface for creating Trigger instances uses the uploaded Trigger JAR name to build a file path without sufficient validation. If the internal DataNode RPC port is exposed to an untrusted network, an attacker may use path traversal sequences in the JAR name to write files outside the intended Trigger installation directory. This could allow arbitrary file write with the permissions of the IoTDB process.\n\nThis issue affects Apache IoTDB: from 1.3.3 before 2.0.8.\n\nUsers are recommended to upgrade to version 2.0.8, which fixes the issue.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-07-06T09:30:28Z",
+    "Severity": "CRITICAL",
+    "Summary": "Apache IoTDB uses uploaded Trigger JAR name to build a file path without sufficient validation",
+    "UpdatedAt": "2026-12-28T20:44:11Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 9.8,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.0.8"
+      },
+      "VulnerableVersionRange": "\u003e= 1.3.3, \u003c 2.0.8"
+    }
+  ]
+}

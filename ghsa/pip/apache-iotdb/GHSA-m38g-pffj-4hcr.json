@@ -1,0 +1,59 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-28T20:53:10Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "apache-iotdb"
+  },
+  "Advisory": {
+    "DatabaseId": 369451,
+    "Id": "GSA_kwCzR0hTQS1tMzhnLXBmZmotNGhjcs4ABaMr",
+    "GhsaId": "GHSA-m38g-pffj-4hcr",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-24012"
+      },
+      {
+        "Url": "https://lists.apache.org/thread/0g5th1t2vj6j8hm5t9w3xh9n6f6ht9z8"
+      },
+      {
+        "Url": "http://www.openwall.com/lists/oss-security/2026/07/06/10"
+      },
+      {
+        "Url": "https://github.com/pypa/advisory-database/tree/main/vulns/apache-iotdb/PYSEC-2026-2079.yaml"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-m38g-pffj-4hcr"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-m38g-pffj-4hcr"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-24012"
+      }
+    ],
+    "Description": "Uncontrolled Resource Consumption vulnerability in Apache IoTDB. \n\nSome interface fails to impose reasonable limits on the time span and aggregation interval of the query. An attacker can construct a request with extreme parameters (e.g., a very large time range combined with a minimal interval). This forces the DataNode to build an enormous result set in memory, which exhausts the Java heap and causes the DataNode process to crash.\n\nThis issue affects Apache IoTDB: from 1.3.3 before 2.0.8.\n\nUsers are recommended to upgrade to version 2.0.8, which fixes the issue.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-07-06T09:30:28Z",
+    "Severity": "HIGH",
+    "Summary": "Apache IoTDB has an Uncontrolled Resource Consumption vulnerability",
+    "UpdatedAt": "2026-12-28T20:53:10Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.0.8"
+      },
+      "VulnerableVersionRange": "\u003e= 1.3.3, \u003c 2.0.8"
+    }
+  ]
+}

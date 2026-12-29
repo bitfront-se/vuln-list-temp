@@ -1,0 +1,56 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-28T21:22:33Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.apache.iotdb:iotdb-server"
+  },
+  "Advisory": {
+    "DatabaseId": 370607,
+    "Id": "GSA_kwCzR0hTQS00NjQ0LWhwZmcteDQ0cc4ABaev",
+    "GhsaId": "GHSA-4644-hpfg-x44q",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-40007"
+      },
+      {
+        "Url": "https://lists.apache.org/thread/tr23kh6kp8drrsv8ypv1mqm4v5kyy23m"
+      },
+      {
+        "Url": "http://www.openwall.com/lists/oss-security/2026/07/10/4"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-4644-hpfg-x44q"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-4644-hpfg-x44q"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-40007"
+      }
+    ],
+    "Description": "Uncontrolled Recursion, Uncontrolled Resource Consumption vulnerability in Apache IoTDB.\n\nWhen pipe_air_gap_receiver_enabled=true, the IoTDB AirGap receiver's readLength method calls itself recursively each time it recognises the E-language prefix in socket data, with no depth limit. An unauthenticated attacker can send a stream of repeated E-language prefixes that drives the recursion arbitrarily deep, exhausting the receiver thread's JVM stack and raising StackOverflowError.\n\nThis issue affects Apache IoTDB: from 1.0.0 before 2.0.10.\n\nUsers are recommended to upgrade to version 2.0.10, which fixes the issue.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-07-10T09:31:37Z",
+    "Severity": "HIGH",
+    "Summary": "Apache IoTDB has Uncontrolled Recursion, Uncontrolled Resource Consumption",
+    "UpdatedAt": "2026-12-28T21:22:33Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.0.10"
+      },
+      "VulnerableVersionRange": "\u003e= 1.0.0, \u003c 2.0.10"
+    }
+  ]
+}

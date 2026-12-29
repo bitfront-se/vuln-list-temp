@@ -1,0 +1,56 @@
+{
+  "Severity": "LOW",
+  "UpdatedAt": "2026-12-28T17:00:13Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "node-forge"
+  },
+  "Advisory": {
+    "DatabaseId": 564670,
+    "Id": "GSA_kwCzR0hTQS00ZjI0LWo1MjgtNDlyM84ACJ2-",
+    "GhsaId": "GHSA-4f24-j528-49r3",
+    "References": [
+      {
+        "Url": "https://github.com/digitalbazaar/forge/security/advisories/GHSA-4f24-j528-49r3"
+      },
+      {
+        "Url": "https://github.com/digitalbazaar/forge/commit/77662cfdcfb4ccace304d98ef80cfa17a5b0a7f9"
+      },
+      {
+        "Url": "https://github.com/digitalbazaar/forge/releases/tag/v1.5.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-4f24-j528-49r3"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-4f24-j528-49r3"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-159115"
+      }
+    ],
+    "Description": "### Summary\nnode-forge verified the signature of a certificate over a new DER encoding of the parsed certificate instead of the received bytes. Without any key, an attacker could change the encoding of a certificate, including its `serialNumber`, while the signature still verified. Fixed in node-forge 1.5.0.\n\n### Details\n`cert.verify()` and `pki.verifyCertificateChain()` converted the parsed TBSCertificate to DER and hashed the result. For example, a serial number that was changed from 05 to 0005 was converted back to 05, so the signature was valid, but `cert.serialNumber` was '0005'. Lengths that are not minimal had no effect on the hash either.\n\nIn addition, the `signatureAlgorithm` field, which is not signed, was not compared with the signed `signature` field. RFC 5280, section 4.1.1.2, requires that they are the same.\n\nWith the fix, the received bytes are hashed, and a certificate with different algorithm fields fails to verify. The same applies to the encoding of certification requests (CSRs).\n\n### Patches\nFixed in node-forge 1.5.0.\n\n### Workarounds\nCompare certificates by issuer and numeric serial number, without leading zeros, instead of the `serialNumber` string or a fingerprint.\n### Impact\nApplications that look up certificates by `serialNumber` string or by fingerprint, for example in a list of revoked certificates, are affected. The holder of such a certificate could change it so that it isn't found and still verifies. The names, public key, validity and extension values can't be changed. node-forge itself doesn't check revocation.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-28T17:00:10Z",
+    "Severity": "LOW",
+    "Summary": "Forge: Certificates can be changed without invalidating their signature through another encoding",
+    "UpdatedAt": "2026-12-28T17:00:13Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 3.7,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.5.0"
+      },
+      "VulnerableVersionRange": "\u003c 1.5.0"
+    }
+  ]
+}
