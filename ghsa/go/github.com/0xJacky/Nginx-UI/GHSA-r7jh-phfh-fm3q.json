@@ -1,0 +1,62 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-29T18:02:27Z",
+  "Package": {
+    "Ecosystem": "GO",
+    "Name": "github.com/0xJacky/Nginx-UI"
+  },
+  "Advisory": {
+    "DatabaseId": 565400,
+    "Id": "GSA_kwCzR0hTQS1yN2poLXBoZmgtZm0zcc4ACKCY",
+    "GhsaId": "GHSA-r7jh-phfh-fm3q",
+    "References": [
+      {
+        "Url": "https://github.com/0xJacky/nginx-ui/security/advisories/GHSA-r7jh-phfh-fm3q"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161188"
+      },
+      {
+        "Url": "https://github.com/0xJacky/nginx-ui/commit/d29d549d043e00ea911a70dfc2181e75985fcdd1"
+      },
+      {
+        "Url": "https://github.com/0xJacky/nginx-ui/commit/e9c97f2e470c5a824ddbb74a6699672810971875"
+      },
+      {
+        "Url": "https://github.com/0xJacky/nginx-ui/releases/tag/v3.0.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-r7jh-phfh-fm3q"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-r7jh-phfh-fm3q"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-161188"
+      }
+    ],
+    "Description": "### Summary\nNginx UI mounted the cosy debug router under `/api/debug`, which any authenticated caller could reach, including `api:read` service tokens. It served an in-memory trace store of audited requests and responses, and pprof. The audit sanitizer only redacted login and second-factor bodies. Credentials submitted elsewhere stayed in plain text in that store and in the configured audit log sink: password changes, user creation, settings, DNS and notifier credentials, and certificate keys.\n\n### Impact\nA holder of a read-only `api:read` token could read credentials that administrators submitted while the token was valid, and use them to take over accounts or DNS provider accounts.\n\n### Patches\nFixed in v3.0.0 (d29d549d04, e9c97f2e47). `/api/debug` is no longer served. Audit logs now redact credential-bearing routes, credential-like headers, query parameters and JSON fields, and private keys, from a per-request snapshot.\n\n### Workarounds\nUntil you upgrade, revoke `api:read` tokens held by anyone who shouldn't see credentials. After you upgrade, rotate passwords and provider credentials that were submitted while such tokens existed.\n\n### Credits\nReported by Sai Sreewathsa Kovalluri, Shon Babu and Kannan K (Innspark Solutions).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-29T18:02:22Z",
+    "Severity": "HIGH",
+    "Summary": "Nginx UI: Debug request-trace endpoints leak plaintext credentials to read-only (api:read) personal access tokens",
+    "UpdatedAt": "2026-12-29T18:02:27Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.9.10-0.20261105023258-e9c97f2e470c"
+      },
+      "VulnerableVersionRange": "\u003e= 1.9.10-0.20260730024017-2b3007ca4e73, \u003c 1.9.10-0.20261105023258-e9c97f2e470c"
+    }
+  ]
+}

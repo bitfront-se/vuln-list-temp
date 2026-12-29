@@ -1,0 +1,62 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-29T20:59:46Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "uproot"
+  },
+  "Advisory": {
+    "DatabaseId": 565689,
+    "Id": "GSA_kwCzR0hTQS02OTQ2LW1xNTItZzQzOM4ACKG5",
+    "GhsaId": "GHSA-6946-mq52-g438",
+    "References": [
+      {
+        "Url": "https://github.com/scikit-hep/uproot5/security/advisories/GHSA-6946-mq52-g438"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9147"
+      },
+      {
+        "Url": "https://github.com/scikit-hep/uproot5/commit/c045c2824295d907d2e705f31110c742928e50e7"
+      },
+      {
+        "Url": "https://github.com/SaiTeja-Erukude/CVE-2026-9147-uproot-rce"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/uproot-and-before-code-injection-via-tstreamerinfo-metadata"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-6946-mq52-g438"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-6946-mq52-g438"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-9147"
+      }
+    ],
+    "Description": "Uproot dynamically generates Python class source from ROOT TStreamerInfo records and compiles it at runtime. Some file-controlled streamer metadata fields are interpolated into generated Python source without safe quoting, such as `repr()` / `!r`.\n\nAn attacker who can provide a crafted ROOT file can place Python expression-breaking content into streamer metadata, such as a crafted element name. When uproot generates and invokes the corresponding reader method, the injected Python expression executes in the context of the process using uproot.\n\n## Impact\n\nArbitrary Python code execution in applications that open or process attacker-controlled ROOT files with affected uproot code paths.\n\n## Patches\n\nUproot [v5.7.5](https://github.com/scikit-hep/uproot5/releases/tag/v5.7.5) contains the patch.\n\nUsers of packages that depend on Uproot, such as Coffea, should update Uproot too.\n\n## References\n\n- https://nvd.nist.gov/vuln/detail/CVE-2026-9147\n- https://www.vulncheck.com/advisories/uproot-and-before-code-injection-via-tstreamerinfo-metadata",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-29T20:59:43Z",
+    "Severity": "HIGH",
+    "Summary": "Uproot: Code Injection via TStreamerInfo Metadata",
+    "UpdatedAt": "2026-12-29T20:59:46Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.8,
+      "VectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "5.7.5"
+      },
+      "VulnerableVersionRange": "\u003c= 5.7.4"
+    }
+  ]
+}

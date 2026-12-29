@@ -1,0 +1,61 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-29T20:58:24Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "uproot"
+  },
+  "Advisory": {
+    "DatabaseId": 376842,
+    "Id": "GSA_kwCzR0hTQS05OHZ2LTlwcWotZzg3ds4ABcAK",
+    "GhsaId": "GHSA-98vv-9pqj-g87v",
+    "References": [
+      {
+        "Url": "https://github.com/scikit-hep/uproot5/security/advisories/GHSA-6946-mq52-g438"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9147"
+      },
+      {
+        "Url": "https://github.com/scikit-hep/uproot5/commit/c045c2824295d907d2e705f31110c742928e50e7"
+      },
+      {
+        "Url": "https://github.com/scikit-hep/uproot5"
+      },
+      {
+        "Url": "https://www.vulncheck.com/advisories/uproot-and-before-code-injection-via-tstreamerinfo-metadata"
+      },
+      {
+        "Url": "https://github.com/SaiTeja-Erukude/CVE-2026-9147-uproot-rce"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-98vv-9pqj-g87v"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-98vv-9pqj-g87v"
+      }
+    ],
+    "Description": "### Duplicate Advisory\nThis advisory has been withdrawn because it is a duplicate of GHSA-6946-mq52-g438. This link is maintained to preserve external references.\n\n### Original Description\nuproot dynamically generates Python class source code from ROOT TStreamerInfo records in a file and compiles it at runtime. Some file-controlled streamer metadata fields (for example, streamer element names) are interpolated into the generated Python source without safe quoting via repr() or the !r format specifier. An attacker who can supply a crafted ROOT file can place Python expression-breaking content into a streamer metadata field. When uproot generates and invokes the corresponding reader method, the injected Python expression is evaluated in the context of the process opening the file, resulting in arbitrary Python code execution in applications that open or process attacker-controlled ROOT files with affected uproot code paths.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-07-18T15:31:48Z",
+    "Severity": "HIGH",
+    "Summary": "Duplicate Advisory: Code Injection via TStreamerInfo Metadata",
+    "UpdatedAt": "2026-12-29T20:58:25Z",
+    "WithdrawnAt": "2026-12-29T20:58:20Z",
+    "CVSS": {
+      "Score": 7.8,
+      "VectorString": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "5.7.5"
+      },
+      "VulnerableVersionRange": "\u003c 5.7.5"
+    }
+  ]
+}

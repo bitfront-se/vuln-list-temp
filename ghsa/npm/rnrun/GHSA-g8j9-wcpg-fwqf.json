@@ -1,0 +1,59 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-29T17:48:03Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "rnrun"
+  },
+  "Advisory": {
+    "DatabaseId": 565398,
+    "Id": "GSA_kwCzR0hTQS1nOGo5LXdjcGctZndxZs4ACKCW",
+    "GhsaId": "GHSA-g8j9-wcpg-fwqf",
+    "References": [
+      {
+        "Url": "https://github.com/RapidNative/reactnative-run/security/advisories/GHSA-g8j9-wcpg-fwqf"
+      },
+      {
+        "Url": "https://github.com/RapidNative/reactnative-run/pull/75"
+      },
+      {
+        "Url": "https://github.com/RapidNative/reactnative-run/commit/f9b8a5b5ba6290720ccbf50a86b9c89fa98e746e"
+      },
+      {
+        "Url": "https://github.com/RapidNative/reactnative-run/releases/tag/rnrun-v0.4.0"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-g8j9-wcpg-fwqf"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-g8j9-wcpg-fwqf"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-161965"
+      }
+    ],
+    "Description": "### Impact\nreactnative-esm ran `npm install` and `bun install` of user-requested packages without `--ignore-scripts`, so a malicious package's lifecycle scripts (preinstall/postinstall) executed on the server. Separately, the service listened on `0.0.0.0:5200`, making it reachable directly from the internet and bypassing the reverse proxy and any edge filtering in front of it. Anyone self-hosting reactnative-esm from a commit before the fix is affected.\n\n### Patches\nFixed in rnrun-v0.4.0 (commit f9b8a5b5ba6290720ccbf50a86b9c89fa98e746e, PR #75). All installs now pass `--ignore-scripts`, the service binds to `127.0.0.1` by default (override with `ESM_BIND_HOST`), and it runs as an unprivileged sandboxed user. Upgrade to rnrun-v0.4.0 or later.\n\n### Workarounds\nSet `ignore-scripts=true` in the `.npmrc` of the service user and firewall port 5200 from all external interfaces.\n\n### Credit\nShai Dvash (https://www.linkedin.com/in/shaidv/) for the responsible disclosure.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-29T17:48:00Z",
+    "Severity": "HIGH",
+    "Summary": "ReactNative Run: Untrusted npm lifecycle scripts executed server-side and service bound to all interfaces in reactnative-esm",
+    "UpdatedAt": "2026-12-29T17:48:03Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 8.6,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.4.0"
+      },
+      "VulnerableVersionRange": "\u003c 0.4.0"
+    }
+  ]
+}
