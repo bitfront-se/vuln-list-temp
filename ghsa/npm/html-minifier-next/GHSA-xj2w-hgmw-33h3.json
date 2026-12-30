@@ -1,0 +1,59 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-30T00:51:31Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "html-minifier-next"
+  },
+  "Advisory": {
+    "DatabaseId": 565931,
+    "Id": "GSA_kwCzR0hTQS14ajJ3LWhnbXctMzNoM84ACKKr",
+    "GhsaId": "GHSA-xj2w-hgmw-33h3",
+    "References": [
+      {
+        "Url": "https://github.com/j9t/html-minifier/security/advisories/GHSA-xj2w-hgmw-33h3"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162104"
+      },
+      {
+        "Url": "https://github.com/j9t/html-minifier/pull/54"
+      },
+      {
+        "Url": "https://github.com/j9t/html-minifier/commit/6fb5454a89d7c731b1503ee95bdacfd9a1ae6eff"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-xj2w-hgmw-33h3"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-xj2w-hgmw-33h3"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-162104"
+      }
+    ],
+    "Description": "With `minifyJS` or `minifyCSS`, HTML Minifier could write escaped ampersands in attribute values (e.g., `\\u0026#34;` in event handlers) as character references, which browsers decode, so that untrusted text could end the string it’s in and run as code.\n\nThe same problem affects scripts (`minifyJS`) and style sheets (`minifyCSS`) in unencoded `srcdoc` attributes, where it can add markup that runs scripts without user interaction, and `style` attributes (`minifyCSS`), where it can add styles. These affect `html-minifier` from 5.0.0 and `html-minifier-next` (`srcdoc` scripts from 1.4.x, the others from 4.x), but not `html-minifier-terser`.\n\nUpdate to `html-minifier` 5.6.3. `html-minifier-next` is deprecated and will not get a fix; switch to `html-minifier`, which continues it. If you can’t update or switch, disable `minifyJS` and `minifyCSS`.\n\nThe original report follows. It covers event handlers in 5.6.2 only; see above for the full scope and the affected versions. Don’t use the fix it suggests, as it breaks encoded event handlers when `minifyJS` is off.\n\nOriginal report:\n\n## Summary\nWith `minifyJS: true`, a string escape such as `\\u0026` in an inline event handler is written back as a plain `\u0026`. The browser then reads the text after it as a character reference. `\\u0026#34;` becomes `\u0026#34;`, which is a double quote, and it ends the JavaScript string. Markup that was harmless before minification then runs script.\n\n## Reproduce\n```js\nimport { minify } from 'html-minifier'; // 5.6.2\n\nconst html = `\u003cbutton onclick=\"f('\\\\u0026#34;);document.title=1337//')\"\u003ex\u003c/button\u003e`;\nconsole.log(await minify(html, { minifyJS: true }));\n// \u003cbutton onclick='f(\"\u0026#34;);document.title=1337//\")'\u003ex\u003c/button\u003e\n```\n\nClicking the button in a real browser (Playwright's browser, one run each):\n\n| Page | `document.title` after the click | Argument that `f` received |\n|---|---|---|\n| Before minification | unchanged | the full text |\n| After minification | `1337` | empty string |\n\nThe same happens when the value is escaped as `\\u0026quot\\u003B)\\u003Bhit()//`, the style of a JavaScript-string escaper that also encodes `;`.\n\n| Options | Injected code ran |\n|---|---|\n| none | no |\n| `minifyJS: true` | yes |\n| `preset: 'comprehensive'` | no, `\u0026` is written as `\u0026amp;` |\n\nThis table comes from parsing the output with parse5 and running the handler in Node.\n\n## What an attacker needs\nControl over text that the page puts in a JavaScript string inside an event handler, correctly escaped for JavaScript, and a site that minifies the rendered page with `minifyJS` but not with the comprehensive preset. A visitor must trigger the handler.\n\n## Cause and suggested fix, tested\nIn `cleanAttributeValue` (`src/lib/attributes.js`), the minified handler is passed through `reEncode` only when the source value already contains `\u0026`. A value that contains only `\\u0026` takes the second path, where the result is returned without it.\n\nPassing the result of the second path through the same `reEncode` fixes it, when `decodeEntities` is off (with it on, `normalizeAttrFinish` already does this):\n\n```js\nconst result = options.minifyJS(attrValue, true);\nif (isThenable(result)) {\n  return result.then(reEncode, err =\u003e { /* unchanged */ });\n}\nreturn reEncode(result);\n```\n\nTested on a copy of `main`: the injected code no longer runs in either example, and `Tom \\u0026 Jerry` still becomes `Tom \u0026 Jerry`. `node --test \"test/**/*.test.js\"` gives the same result with and without the change: 936 passed, 7 skipped.\n\nThe parse5 check gives the same result on 5.6.2 and on `main` (51b12ca, 2026-12-26). Tested on Windows 10, Node 22.24.0. No affected public site or application was looked for.\n\n## Script\nNeeds `html-minifier` 5.6.2 and `parse5`. It runs the handler before and after minification.\n\n```js\nimport { minify } from 'html-minifier'\nimport { parseFragment } from 'parse5'\nconst run = html =\u003e { const a = parseFragment(html).childNodes[0].attrs.find(x =\u003e x.name === 'onclick').value; let hit = 0, arg; try { new Function('f', 'alert', a)(x =\u003e { arg = x }, () =\u003e { hit++ }) } catch (e) { arg = e.name } return { handler: a, arg, injectedRan: hit } }\nconst src = `\u003ca onclick=\"f('\\\\u0026#34;);alert(1)//')\"\u003ex\u003c/a\u003e`\nconsole.log('before      ', run(src))\nfor (const [n, o] of [['minifyJS', { minifyJS: true }], ['minifyJS+decodeEntities', { minifyJS: true, decodeEntities: true }], ['no options', {}]]) console.log(n, run(await minify(src, o)))\n```",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-30T00:51:28Z",
+    "Severity": "MODERATE",
+    "Summary": "HTML Minifier: Cross-site scripting through CSS and JavaScript escapes in attribute values",
+    "UpdatedAt": "2026-12-30T00:51:31Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 4.7,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003c= 9.1.4"
+    }
+  ]
+}

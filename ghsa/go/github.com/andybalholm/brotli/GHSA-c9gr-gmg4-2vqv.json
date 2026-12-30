@@ -1,0 +1,55 @@
+{
+  "Severity": "LOW",
+  "UpdatedAt": "2026-12-29T23:27:58Z",
+  "Package": {
+    "Ecosystem": "GO",
+    "Name": "github.com/andybalholm/brotli"
+  },
+  "Advisory": {
+    "DatabaseId": 565831,
+    "Id": "GSA_kwCzR0hTQS1jOWdyLWdtZzQtMnZxds4ACKJH",
+    "GhsaId": "GHSA-c9gr-gmg4-2vqv",
+    "References": [
+      {
+        "Url": "https://github.com/andybalholm/brotli/security/advisories/GHSA-c9gr-gmg4-2vqv"
+      },
+      {
+        "Url": "https://github.com/andybalholm/brotli/commit/33c2a9884269798192b5ecf171288f98939dbe42"
+      },
+      {
+        "Url": "https://github.com/google/brotli/commit/0ed4268a4401abcb4472096340477cf4af7d1a2b"
+      },
+      {
+        "Url": "https://github.com/andybalholm/brotli/releases/tag/v1.2.7"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-c9gr-gmg4-2vqv"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-c9gr-gmg4-2vqv"
+      }
+    ],
+    "Description": "### Summary\n\nThis is the same bug as CVE-2026-111497, but since Go does bounds checking, it is just a panic or infinite loop (potential denial of service) instead of a buffer overflow and RCE.\n\n### Details\n\nAn invalid block-switch command in the compressed data could cause the decoder to read past the end of the input.\n\n### Impact\n\nDenial of service, when an attacker provides invalid data that crashes the process.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-29T23:27:56Z",
+    "Severity": "LOW",
+    "Summary": "github.com/andybalholm/brotli has a panic when decoding malformed brotli-compressed data",
+    "UpdatedAt": "2026-12-29T23:27:58Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.2.7"
+      },
+      "VulnerableVersionRange": "\u003c 1.2.7"
+    }
+  ]
+}

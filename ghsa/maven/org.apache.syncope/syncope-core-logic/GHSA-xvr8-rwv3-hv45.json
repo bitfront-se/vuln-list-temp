@@ -1,0 +1,68 @@
+{
+  "Severity": "CRITICAL",
+  "UpdatedAt": "2026-12-30T00:12:55Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.apache.syncope:syncope-core-logic"
+  },
+  "Advisory": {
+    "DatabaseId": 377626,
+    "Id": "GSA_kwCzR0hTQS14dnI4LXJ3djMtaHY0Nc4ABcMa",
+    "GhsaId": "GHSA-xvr8-rwv3-hv45",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-53405"
+      },
+      {
+        "Url": "https://lists.apache.org/thread/vdq0tk6ylffz6trbgbllj9kb1ndzff7k"
+      },
+      {
+        "Url": "http://www.openwall.com/lists/oss-security/2026/07/20/6"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-xvr8-rwv3-hv45"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-xvr8-rwv3-hv45"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-53405"
+      }
+    ],
+    "Description": "Improper Isolation or Compartmentalization vulnerability in Apache Syncope.\n\nAn administrator with adequate entitlements can import arbitrary BPMN process definitions via the REST API and then start the process. When a BPMN process containing a Groovy scriptTask is imported and started, the Groovy script is executed directly on the server, with no sandbox.\n\n\nThis issue affects Apache Syncope: from 3.0.0-M0 through 3.0.16, from 4.0.0-M0 Through 4.0.6, from 4.1.0-M0 through 4.1.1.\n\n\n\n\nUsers are recommended to upgrade to version 4.0.7 / 4.1.2, which fix this issue by wrapping Flowable's Groovy scriptTasks with security sandbox.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-07-20T15:32:08Z",
+    "Severity": "CRITICAL",
+    "Summary": "Apache Syncope: Improper Isolation or Compartmentalization vulnerability",
+    "UpdatedAt": "2026-12-30T00:12:55Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 9.8,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.1.2"
+      },
+      "VulnerableVersionRange": "\u003e= 4.1.0-M0, \u003c= 4.1.1"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.0.7"
+      },
+      "VulnerableVersionRange": "\u003e= 4.0.0-M0, \u003c= 4.0.6"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 3.0.0-M0, \u003c= 3.0.16"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-30T00:14:55Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.apache.sshd:sshd-scp"
+  },
+  "Advisory": {
+    "DatabaseId": 377880,
+    "Id": "GSA_kwCzR0hTQS0ydmYyLWptNHgtMmdqNM4ABcQY",
+    "GhsaId": "GHSA-2vf2-jm4x-2gj4",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-56452"
+      },
+      {
+        "Url": "https://lists.apache.org/thread/xgoqvmksmd94fsqnzqjdtfjxf35os9no"
+      },
+      {
+        "Url": "http://www.openwall.com/lists/oss-security/2026/07/20/15"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-2vf2-jm4x-2gj4"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-2vf2-jm4x-2gj4"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-56452"
+      }
+    ],
+    "Description": "Path traversal in the sshd-scp component of Apache MINA SSHD. Apache MINA SSHD is a Java library for client-side and server-side SSH.\n\nThe implementation of receiving files or directories via SCP did not validate filenames in SCP \"C\" or \"D\" commands. A malicious sender could send filenames containing paths, resulting in files to be written in attacker-controlled places.\n\nThe issue affects only\n\n  *  applications that use no longer supported Apache MINA SSHD versions \u003c 2.0.0 and use the SCP functions to receive files,\n  *  or applications using sshd-scp in Apache MINA SSHD \u003e= 2.0.0 to receive files.\n\nApplications using Apache MINA SSHD \u003e= 2.0.0 not using sshd-scp are not affected.\n\nThe issue is fixed in Apache MINA 2.19.0 and 3.0.0-M5. Affected applications are advised to upgrade to these versions.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-07-20T21:31:51Z",
+    "Severity": "HIGH",
+    "Summary": "Apache MINA SSHD has path traversal in the sshd-scp component",
+    "UpdatedAt": "2026-12-30T00:14:55Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "3.0.0-M5"
+      },
+      "VulnerableVersionRange": "\u003e= 3.0.0-M1, \u003c 3.0.0-M5"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.19.0"
+      },
+      "VulnerableVersionRange": "\u003e= 2.0.0, \u003c 2.19.0"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "3.0.0-M5"
+      },
+      "VulnerableVersionRange": "\u003e= 3.0.0-M1, \u003c 3.0.0-M5"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.19.0"
+      },
+      "VulnerableVersionRange": "\u003e= 2.0.0, \u003c 2.19.0"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "Severity": "CRITICAL",
+  "UpdatedAt": "2026-12-29T23:51:35Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.apache.syncope:syncope-core"
+  },
+  "Advisory": {
+    "DatabaseId": 377632,
+    "Id": "GSA_kwCzR0hTQS1wMzg2LTg2MjMtMjQzZ84ABcMg",
+    "GhsaId": "GHSA-p386-8623-243g",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-62183"
+      },
+      {
+        "Url": "https://lists.apache.org/thread/6r8cngvy43y2yk4jj3w060dt8vx0yzpr"
+      },
+      {
+        "Url": "http://www.openwall.com/lists/oss-security/2026/07/20/9"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-p386-8623-243g"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-p386-8623-243g"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-62183"
+      }
+    ],
+    "Description": "Improper Privilege Management vulnerability in Apache Syncope.\n\nWhen:\n\n* the all-Java user workflow adapter is configured, or\n* the Flowable user workflow adapter is configured, bearing a BPMN definition not requiring admin approval for user self registration of self update requests,\n\nthe following scenario could happen:\n\nA REST API call can allow the user to grant themselves one or more of defined Roles, thus gaining their Entitlements and becoming in fact an administrator; the actual Entitlements gained depend on the Roles that are effectively defined on the specific Syncope deployment.\n\n\nThis issue affects Apache Syncope: from 3.0.0-M0 through 3.0.16, from 4.0.0-M0 Through 4.0.6, from 4.1.0-M0 through 4.1.1.\n\nUsers are recommended to upgrade to version 4.0.7 / 4.1.2, which fix this issue.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-07-20T15:32:08Z",
+    "Severity": "CRITICAL",
+    "Summary": "Apache Syncope: Improper Privilege Management vulnerability",
+    "UpdatedAt": "2026-12-29T23:51:35Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 9.8,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.1.2"
+      },
+      "VulnerableVersionRange": "\u003e= 4.1.0-M0, \u003c= 4.1.1"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "4.0.7"
+      },
+      "VulnerableVersionRange": "\u003e= 4.0.0-M0, \u003c= 4.0.6"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003e= 3.0.0-M0, \u003c= 3.0.16"
+    }
+  ]
+}

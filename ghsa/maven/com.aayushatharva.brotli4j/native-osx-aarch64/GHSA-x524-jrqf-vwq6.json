@@ -1,0 +1,58 @@
+{
+  "Severity": "CRITICAL",
+  "UpdatedAt": "2026-12-29T23:20:43Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "com.aayushatharva.brotli4j:native-osx-aarch64"
+  },
+  "Advisory": {
+    "DatabaseId": 565827,
+    "Id": "GSA_kwCzR0hTQS14NTI0LWpycWYtdndxNs4ACKJD",
+    "GhsaId": "GHSA-x524-jrqf-vwq6",
+    "References": [
+      {
+        "Url": "https://github.com/hyperxpro/Brotli4j/security/advisories/GHSA-x524-jrqf-vwq6"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111497"
+      },
+      {
+        "Url": "https://github.com/hyperxpro/Brotli4j/pull/273"
+      },
+      {
+        "Url": "https://github.com/google/brotli/commit/b418fa81"
+      },
+      {
+        "Url": "https://github.com/google/brotli/releases/tag/v1.2.1"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-x524-jrqf-vwq6"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-x524-jrqf-vwq6"
+      }
+    ],
+    "Description": "### Impact\n\nBrotli4j bundles its own native build of the Brotli C library. Every release up to and including 1.23.0 ships a decoder from Brotli 1.0.9, 1.1.0 or 1.2.0. All of them contain CVE-2026-111497, an out-of-bounds write in the decoder. A crafted compressed stream can corrupt memory in the process that decodes it. Upstream rates this as critical and states it can lead to remote code execution.\n\nAny code path that decompresses untrusted data is exposed: Decoder, DirectDecompress, BrotliInputStream, BrotliDecoderChannel and DecoderJNI. Typical entry points are HTTP servers and clients that handle Content-Encoding: br through Netty or Apache HttpClient, and anything that parses untrusted files containing Brotli streams. The encoder is not affected.\n\nPatching the operating system's libbrotli does not help, because Brotli4j loads the copy bundled in the native-* jars. Java's memory safety does not help either, because the decoder runs in native code through JNI.\n\n### Patches\n\nFixed in Brotli4j 1.24.0, which syncs the vendored sources to Brotli 1.2.1. Upgrade brotli4j and every native-* artifact you ship to 1.24.0 or later. If you import brotli4j-bom, bump the BOM.\n\n### Workarounds\n\nNone within Brotli4j. Until you can upgrade, do not decompress Brotli data from untrusted sources. For HTTP stacks, remove br from the accepted Content-Encoding values.\n\n### References\n\n- https://nvd.nist.gov/vuln/detail/CVE-2026-111497\n- https://github.com/google/brotli/releases/tag/v1.2.1\n- https://github.com/google/brotli/commit/b418fa81\n- https://github.com/hyperxpro/Brotli4j/pull/273",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-29T23:20:38Z",
+    "Severity": "CRITICAL",
+    "Summary": "Brotli4j has out-of-bounds write in bundled Brotli decoder (CVE-2026-111497)",
+    "UpdatedAt": "2026-12-29T23:20:43Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 0,
+      "VectorString": ""
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "1.24.0"
+      },
+      "VulnerableVersionRange": "\u003c= 1.23.0"
+    }
+  ]
+}

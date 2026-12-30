@@ -1,0 +1,59 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-30T00:52:22Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "html-minifier-terser"
+  },
+  "Advisory": {
+    "DatabaseId": 565932,
+    "Id": "GSA_kwCzR0hTQS1mcXF3LTh3ODItOXdocs4ACKKs",
+    "GhsaId": "GHSA-fqqw-8w82-9whr",
+    "References": [
+      {
+        "Url": "https://github.com/j9t/html-minifier/security/advisories/GHSA-fqqw-8w82-9whr"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162103"
+      },
+      {
+        "Url": "https://github.com/j9t/html-minifier/pull/55"
+      },
+      {
+        "Url": "https://github.com/j9t/html-minifier/commit/33ba4fabbed3563a70f4546ca5e0b0c7190c1329"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-fqqw-8w82-9whr"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-fqqw-8w82-9whr"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-162103"
+      }
+    ],
+    "Description": "### Summary\n\nHTML Minifier decodes character references as well as CSS and JavaScript escapes. In doing so, it could write template delimiters that the source had escaped, for example `\u0026lt;%` or `\\x3c%` as `\u003c%`. If the output then goes through a template engine, untrusted text that was correctly escaped runs as template code.\n\nYou’re only affected if all of the following apply:\n\n1. The file contains untrusted text (escaped) *before* it is minified.\n2. You use one of the options below. Default options are only affected in the `content` of viewport `meta` elements.\n3. A template engine (e.g., EJS, ERB, PHP, Handlebars, or a client-side one like Vue) processes the output *after* minification.\n\n### Details\n\n| Where | Option |\n| --- | --- |\n| Event handler attributes | `minifyJS`, `decodeEntities` |\n| Other attributes | `decodeEntities` |\n| Text, including `title` and `textarea` elements | `decodeEntities` |\n| `srcdoc` attributes | Any option that minifies their content (e.g., `collapseWhitespace`) |\n| Scripts | `minifyJS` |\n| Style sheets and `style` attributes | `minifyCSS` |\n| JSON scripts | `minifyJSON` |\n| SVG | `minifySVG` |\n| Templates in scripts | `processScripts` with `decodeEntities` |\n\nIn text, JSON, and SVG, `\u003c` stays escaped, so that only delimiters without it are affected (e.g., `{{`).\n\nDelimiters could also form where minification joins what was separate: strings in scripts (`\"{\" + \"{a}}\"`, with `minifyJS`), text around removed comments or empty elements (`{\u003c!-- --\u003e{a}}`, with `removeComments` or `removeEmptyElements`), and whitespace in some attribute values (`customAttrCollapse`, `minifyURLs`, and, with default options, the `content` of `viewport` `meta` elements).\n\nThe `comprehensive` preset is affected by most of these, the `conservative` preset through `srcdoc` and removed comments.\n\nThis is related to GHSA-xwg2-h89f-j6f4, but not covered by its fix.\n\n### Proof of Concept\n\nWith `html-minifier@5.6.3` and `ejs`:\n\n```js\nimport ejs from 'ejs';\nimport { minify } from 'html-minifier';\n\nconst html = `\u003cp onclick=\"f('\u0026lt;%= process.version %\u0026gt;')\"\u003ex\u003c/p\u003e`;\nconst output = await minify(html, { minifyJS: true });\n// → \u003cp onclick='f(\"\u003c%= process.version %\u003e\")'\u003ex\u003c/p\u003e\n\nejs.render(html); // Unchanged\nejs.render(output);\n// → \u003cp onclick='f(\"v26.15.1\")'\u003ex\u003c/p\u003e\n```\n\nThe same happens with:\n\n```js\nawait minify('\u003cp title=\"\u0026lt;%= a %\u0026gt;\"\u003ex\u003c/p\u003e', { decodeEntities: true });\n// → \u003cp title=\"\u003c%= a %\u003e\"\u003ex\u003c/p\u003e\n\nawait minify('\u003cscript\u003ef(\"\\\\x3c%= a %\u003e\")\u003c/script\u003e', { minifyJS: true });\n// → \u003cscript\u003ef(\"\u003c%= a %\u003e\")\u003c/script\u003e\n\nawait minify('\u003ciframe srcdoc=\"\u003cp\u003e\u0026lt;%= a %\u0026gt;\u003c/p\u003e\"\u003e\u003c/iframe\u003e', { collapseWhitespace: true });\n// → \u003ciframe srcdoc=\"\u003cp\u003e\u003c%= a %\u003e\u003c/p\u003e\"\u003e\u003c/iframe\u003e\n\nawait minify('\u003cp\u003e\u0026#123;\u0026#123;a}}\u003c/p\u003e', { decodeEntities: true });\n// → \u003cp\u003e{{a}}\u003c/p\u003e\n```\n\n### Impact\n\nAttackers who can get text into a page before it is minified can inject template code. Depending on the template engine, that means running code on the server, reading data available to the template, or, with client-side engines, running scripts in the browser.\n\nPages that no template engine processes after minification are not affected.\n\n### Patches\n\nFixed in `html-minifier` 5.6.4. Template delimiters that the source doesn’t have now stay escaped or separated. This covers the delimiters of common template engines as well as those in `ignoreCustomFragments`.\n\n* `html-minifier-next` is deprecated and will not be patched. Please [switch to `html-minifier`](https://meiert.com/blog/html-minifier-next-to-html-minifier/) 5.6.4 or later.\n* `html-minifier-terser` is affected in all versions through 8.0.0 (the latest when last checked, 2026-12-27), and there is no known patched version. Later versions may be affected, too.\n\nNot all versions are affected in all the ways listed. All versions are affected through `removeComments`, `html-minifier` as of 0.6.0 through `minifyJS` and as of 1.5.0 through `decodeEntities`, and all versions of the other two packages through both.\n\n### Workarounds\n\n* Minify after the template engine has run, not before, and don’t pass the output through a template engine again.\n* Otherwise, turn off the options listed above, including presets, or place `\u003c!-- htmlmin:ignore --\u003e` before and after markup that contains untrusted text.\n\n### Related\n\n* GHSA-xwg2-h89f-j6f4",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-30T00:52:20Z",
+    "Severity": "HIGH",
+    "Summary": "HTML Minifier: Template injection through escaped template delimiters that minification decodes",
+    "UpdatedAt": "2026-12-30T00:52:22Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 8.1,
+      "VectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003c= 8.0.0"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-30T00:14:14Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "html-minifier-next"
+  },
+  "Advisory": {
+    "DatabaseId": 565859,
+    "Id": "GSA_kwCzR0hTQS04cW01LWhqOGYtMmpjZ84ACKJj",
+    "GhsaId": "GHSA-8qm5-hj8f-2jcg",
+    "References": [
+      {
+        "Url": "https://github.com/j9t/html-minifier/security/advisories/GHSA-8qm5-hj8f-2jcg"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162107"
+      },
+      {
+        "Url": "https://github.com/j9t/html-minifier/pull/48"
+      },
+      {
+        "Url": "https://github.com/j9t/html-minifier/commit/f74015d893aefd40c55f350d5ad6cc8be872e3b4"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-8qm5-hj8f-2jcg"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-8qm5-hj8f-2jcg"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-162107"
+      }
+    ],
+    "Description": "### Summary\n\nHTML Minifier read some malformed markup differently than browsers do. Text that browsers treat as part of a tag, a comment, or an attribute value could therefore become a tag in the output, and run scripts. Default options are affected.\n\n### Details\n\nWith default options:\n\n1. **End tags with quoted values.** Browsers ignore attributes on end tags, including any `\u003e` in their values. HTML Minifier ended the tag at the first `\u003e` where the value also contained a `\u003c`, so the rest of the value became markup.\n2. **Unusual tag names.** Browsers read `\u003ctextarea@x\u003e` as an unknown element, HTML Minifier read it as `textarea`, and wrote it that way.\n3. **Split tags.** Where `\u003c!-- htmlmin:ignore --\u003e` comments split a tag, removing them joined it.\n\nWith `continueOnParseError`:\n\n4. **Removed markup.** Where a comment (`removeComments`), an empty element (`removeEmptyElements`), or a stray end tag (no other option needed) followed a `\u003c` kept as text, removing it joined the `\u003c` with the text after it.\n5. **Tags, comments, and doctypes that are never closed or can’t be parsed.** HTML Minifier kept their `\u003c` as text but processed what follows as markup, so that changes to it, for example through `decodeEntities`, could turn it into tags.\n\n### Proof of concept\n\nWith `html-minifier@5.6.0`:\n\n```js\nimport { minify } from 'html-minifier';\n\n// 1. End tag with a quoted value\nawait minify('\u003cb\u003ex\u003c/b a=\"\u003e\u003cimg src=x onerror=alert(1)\u003e\"\u003e');\n// → \u003cb\u003ex\u003c/b\u003e\u003cimg src=x onerror=alert(1)\u003e\"\u003e\n\n// 2. Unusual tag name\nawait minify('\u003ctextarea@x\u003e\u003cp title=\"\u003c/textarea\u003e\u003cimg src=x onerror=alert(1)\u003e\"\u003ex\u003c/p\u003e');\n// → \u003ctextarea @x\u003e\u003cp title=\"\u003c/textarea\u003e\u003cimg src=x onerror=alert(1)\u003e\"\u003ex\u003c/p\u003e\n\n// 3. Split tag\nawait minify('\u003c!-- htmlmin:ignore --\u003e\u003c\u003c!-- htmlmin:ignore --\u003eimg src=x onerror=alert(1)\u003e');\n// → \u003cimg src=x onerror=alert(1)\u003e\n\n// 4. Removed markup\nawait minify('\u003c\u003c/x\u003eimg src=x onerror=alert(1)\u003e', { continueOnParseError: true });\n// → \u003cimg src=x onerror=alert(1)\u003e\n\n// 5. Comment that is never closed\nawait minify('\u003c!-- \u003cimg src=x onerror=alert(1)\u003e', { continueOnParseError: true, decodeEntities: true });\n// → \u0026lt;!-- \u003cimg src=x onerror=alert(1)\u003e\n```\n\nIn browsers, none of the inputs runs a script, but all outputs do.\n\n### Impact\n\nApplications that minify untrusted HTML may serve attacker-controlled scripts (stored or reflected XSS), even if that HTML was checked or found harmless before it was minified. Values in which `\u003c` is escaped are generally not affected, but can be with `decodeEntities`.\n\n### Patches\n\nFixed in `html-minifier` 5.6.1. End tags and tag names are now read as in browsers, and ignore comments that split a tag are kept. Where a `\u003c` starts something that is never closed or can’t be parsed, everything from there on is kept as written, and where markup after a `\u003c` is removed, the `\u003c` is escaped.\n\nHTML Minifier is not a sanitizer. If you process untrusted HTML, sanitize the output, not only the input.\n\n* `html-minifier-next` is deprecated and will not be patched. Please [switch to `html-minifier`](https://meiert.com/blog/html-minifier-next-to-html-minifier/) 5.6.1 or later.\n* `html-minifier-terser` is affected in all versions through 8.0.0 (the latest when last checked, 2026-12-26), and there is no known patched version. Later versions may be affected, too.\n\n### Workarounds\n\nSanitize untrusted HTML after minifying it, not before. Alternatively, pass it through a sanitizer or parser that writes well-formed HTML before minifying it, and don’t use `continueOnParseError` with it.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-30T00:14:11Z",
+    "Severity": "MODERATE",
+    "Summary": "HTML Minifier: XSS through malformed markup read differently than in browsers",
+    "UpdatedAt": "2026-12-30T00:14:14Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.1,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003c= 9.1.4"
+    }
+  ]
+}

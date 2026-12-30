@@ -1,0 +1,62 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-30T00:10:03Z",
+  "Package": {
+    "Ecosystem": "NPM",
+    "Name": "html-minifier-terser"
+  },
+  "Advisory": {
+    "DatabaseId": 565858,
+    "Id": "GSA_kwCzR0hTQS1yaGozLTh2N3YtOXg5ds4ACKJi",
+    "GhsaId": "GHSA-rhj3-8v7v-9x9v",
+    "References": [
+      {
+        "Url": "https://github.com/j9t/html-minifier/security/advisories/GHSA-rhj3-8v7v-9x9v"
+      },
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162109"
+      },
+      {
+        "Url": "https://github.com/j9t/html-minifier/pull/48"
+      },
+      {
+        "Url": "https://github.com/j9t/html-minifier/commit/4d95f7249cb1add067c7fc0ccb866fbb140229aa"
+      },
+      {
+        "Url": "https://github.com/j9t/html-minifier/commit/909ca9522c2c5eb9465dafe4a3d8cdd0afbb1925"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-rhj3-8v7v-9x9v"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-rhj3-8v7v-9x9v"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-162109"
+      }
+    ],
+    "Description": "### Summary\n\nBrowsers read the content of `noscript` (with scripting enabled), `noframes`, and `noembed` elements as text that ends at the first matching end tag, even one in an attribute value, comment, script, or style sheet. HTML Minifier processed this content as markup, without regard for such end tags. Harmless input could therefore become output that runs scripts.\n\n### Details\n\nThere are two ways this happens:\n\n1. **Decoded end tags.** `decodeEntities`, `minifyCSS`, `minifyJS`, and the minification of `srcdoc` attributes could turn escaped end tags (`\u0026lt;/noscript\u0026gt;`, `\\3c/noscript\\3e`, `\\x3c/noscript\u003e`) into literal ones, which end the element early.\n2. **Removed end tags.** Where a comment, script, or style sheet in the element contains the element’s end tag, browsers end the element there. With `removeComments`, `minifyCSS`, or `minifyJS`, that end tag could be removed, so that a later one, for example in an attribute value, ended the element instead.\n\nDefault options are not affected. The `comprehensive` preset is affected by both, the `conservative` preset by the second (through `removeComments`).\n\n### Proof of concept\n\nWith `html-minifier@5.6.0`:\n\n```js\nimport { minify } from 'html-minifier';\n\n// 1. Decoded end tag\nawait minify('\u003cnoscript\u003e\u003cimg alt=\"\u0026lt;/noscript\u0026gt;\u0026lt;img src=x onerror=alert(1)\u0026gt;\"\u003e\u003c/noscript\u003e', { decodeEntities: true });\n// → \u003cnoscript\u003e\u003cimg alt=\"\u003c/noscript\u003e\u003cimg src=x onerror=alert(1)\u003e\"\u003e\u003c/noscript\u003e\n\n// 2. Removed end tag\nawait minify('\u003cnoscript\u003e\u003c!-- \u003c/noscript\u003e --\u003e\u003cp title=\"\u003c/noscript\u003e\u003cimg src=x onerror=alert(1)\u003e\"\u003ex\u003c/p\u003e\u003c/noscript\u003e', { removeComments: true });\n// → \u003cnoscript\u003e\u003cp title=\"\u003c/noscript\u003e\u003cimg src=x onerror=alert(1)\u003e\"\u003ex\u003c/p\u003e\u003c/noscript\u003e\n```\n\nIn browsers, neither input runs a script, but both outputs do.\n\n### Impact\n\nPages that put untrusted values into `noscript`, `noframes`, or `noembed` elements, though correctly escaped, may run attacker-controlled scripts once minified (stored or reflected XSS).\n\n### Patches\n\nFixed in `html-minifier` 5.6.1. End tags of these elements now stay escaped, and where browsers end such an element early, everything from there on is kept as written.\n\n* `html-minifier-next` is deprecated and will not be patched. Please [switch to `html-minifier`](https://meiert.com/blog/html-minifier-next-to-html-minifier/) 5.6.1 or later.\n* `html-minifier-terser` is affected in all versions through 8.0.0 (the latest when last checked, 2026-12-26), and there is no known patched version. Later versions may be affected, too.\n\n### Workarounds\n\nKeep untrusted values out of these elements, or exclude the elements from minification by placing `\u003c!-- htmlmin:ignore --\u003e` before and after them.\n\n### Related\n\n* GHSA-w94h-pxwq-2r67 (the same problem with `processScripts` templates)",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-12-30T00:10:01Z",
+    "Severity": "MODERATE",
+    "Summary": "HTML Minifier: XSS through content of `noscript`, `noframes`, and `noembed` elements",
+    "UpdatedAt": "2026-12-30T00:10:03Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.1,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": ""
+      },
+      "VulnerableVersionRange": "\u003c= 8.0.0"
+    }
+  ]
+}
