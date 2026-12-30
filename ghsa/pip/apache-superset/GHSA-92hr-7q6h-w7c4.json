@@ -1,0 +1,56 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-30T20:32:11Z",
+  "Package": {
+    "Ecosystem": "PIP",
+    "Name": "apache-superset"
+  },
+  "Advisory": {
+    "DatabaseId": 396701,
+    "Id": "GSA_kwCzR0hTQS05MmhyLTdxNmgtdzdjNM4ABg2d",
+    "GhsaId": "GHSA-92hr-7q6h-w7c4",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-23985"
+      },
+      {
+        "Url": "https://lists.apache.org/thread/fdy7tx7glv90ypd7qnm1g1pt7nn336qx"
+      },
+      {
+        "Url": "http://www.openwall.com/lists/oss-security/2026/07/30/7"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-92hr-7q6h-w7c4"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-92hr-7q6h-w7c4"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-23985"
+      }
+    ],
+    "Description": "A Regular Expression Denial of Service (ReDoS) vulnerability exists in Apache Superset versions 1.5.0 through 5.0.0. The vulnerability is located in the sql_parse.py component, specifically within the SQL_REGEX used for parsing SQL statements in the sqlparse library integration.\n\nThe affected regular expression contains overlapping disjunctions that share a common outer quantifier. An authenticated attacker can exploit this by sending a maliciously crafted input string (specifically a long sequence of backslashes or similar characters) to endpoints that process SQL queries\n\nThis issue affects Apache Superset: before 6.0.0.\n\nUsers are recommended to upgrade to version 6.0.0, which fixes the issue. \n\nWorkarounds:\n● WAF Rules: Implement Web Application Firewall (WAF) rules to detect and block\nrequests containing excessively long sequences of backslashes or suspicious repeated\npatterns in the queries.extras.where parameter.\n● Rate Limiting: Ensure strict rate limiting is applied to the /api/v1/chart/data endpoint to\nreduce the impact of potential attacks.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-07-30T18:31:38Z",
+    "Severity": "MODERATE",
+    "Summary": "Apache Superset Regular Expression Denial of Service (ReDoS) vulnerability",
+    "UpdatedAt": "2026-12-30T20:32:12Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "6.0.0"
+      },
+      "VulnerableVersionRange": "\u003c 6.0.0"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "Severity": "HIGH",
+  "UpdatedAt": "2026-12-30T17:45:39Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.apache.sshd:sshd-core"
+  },
+  "Advisory": {
+    "DatabaseId": 377891,
+    "Id": "GSA_kwCzR0hTQS1qMjYyLWpoNWotcDRmd84ABcQj",
+    "GhsaId": "GHSA-j262-jh5j-p4fw",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-56624"
+      },
+      {
+        "Url": "https://lists.apache.org/thread/o4c2jml522j3z80gbryqzc2f1253ltp6"
+      },
+      {
+        "Url": "http://www.openwall.com/lists/oss-security/2026/07/20/17"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-j262-jh5j-p4fw"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-j262-jh5j-p4fw"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-56624"
+      }
+    ],
+    "Description": "Improper certificate validation in Apache MINA SSHD (server-side). Apache MINA SSHD is a Java library for client-side and server-side SSH.\n\nServer-side OpenSSH user certificate validation during user authentication in an Apache MINA SSHD server did not check for the unsupported force-command or verify-required options that could be embedded in the certificate, nor did it validate these options. As a result it was possible that a user could authenticate with such a certificate that included a force-command option but still was able to execute other commands. What other command exactly would be available to the user depends on the implementation of the server.\n\nThis issue is fixed in Apache MINA SSHD 2.19.0 and 3.0.0-M5. Applications are advised to upgrade to these versions.\n\nThe fix rejects OpenSSH user certificates that include these options, since Apache MINA SSHD implements neither force-command nor sk-*-cert-v01@openssh.com user certificates (which are the only ones for which verify-required would make sense).",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-07-20T21:31:51Z",
+    "Severity": "HIGH",
+    "Summary": "Apache MINA SSHD has improper certificate validation",
+    "UpdatedAt": "2026-12-30T17:45:39Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 7.3,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "3.0.0-M5"
+      },
+      "VulnerableVersionRange": "\u003e= 3.0.0-M1, \u003c 3.0.0-M5"
+    },
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "2.19.0"
+      },
+      "VulnerableVersionRange": "\u003c 2.19.0"
+    }
+  ]
+}
