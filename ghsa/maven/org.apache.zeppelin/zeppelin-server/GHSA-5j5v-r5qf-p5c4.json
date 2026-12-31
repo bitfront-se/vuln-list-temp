@@ -1,0 +1,62 @@
+{
+  "Severity": "MODERATE",
+  "UpdatedAt": "2026-12-31T00:07:39Z",
+  "Package": {
+    "Ecosystem": "MAVEN",
+    "Name": "org.apache.zeppelin:zeppelin-server"
+  },
+  "Advisory": {
+    "DatabaseId": 397096,
+    "Id": "GSA_kwCzR0hTQS01ajV2LXI1cWYtcDVjNM4ABg8o",
+    "GhsaId": "GHSA-5j5v-r5qf-p5c4",
+    "References": [
+      {
+        "Url": "https://nvd.nist.gov/vuln/detail/CVE-2026-44615"
+      },
+      {
+        "Url": "https://github.com/apache/zeppelin/pull/5227"
+      },
+      {
+        "Url": "https://github.com/apache/zeppelin/pull/5248"
+      },
+      {
+        "Url": "https://lists.apache.org/thread/ps1f0symnyxzq8c2dc3244v051jcwp40"
+      },
+      {
+        "Url": "http://www.openwall.com/lists/oss-security/2026/07/30/2"
+      },
+      {
+        "Url": "https://github.com/advisories/GHSA-5j5v-r5qf-p5c4"
+      }
+    ],
+    "Identifiers": [
+      {
+        "Type": "GHSA",
+        "Value": "GHSA-5j5v-r5qf-p5c4"
+      },
+      {
+        "Type": "CVE",
+        "Value": "CVE-2026-44615"
+      }
+    ],
+    "Description": "Path traversal vulnerability in Apache Zeppelin. When FileSystemNotebookRepo is configured, an authenticated attacker with permission to rename a note, or access to folder operations, could supply traversal segments in note or folder paths. Zeppelin composed these values into filesystem paths using the server's filesystem or Hadoop identity without ensuring that the result remained under the configured notebook directory. This could allow notebook files or directories to be moved, written, or deleted outside the notebook root. This issue affects Apache Zeppelin versions 0.9.0 through 0.12.0. Users are recommended to upgrade to version 0.12.1, which fixes this issue.",
+    "Origin": "UNSPECIFIED",
+    "PublishedAt": "2026-07-31T12:30:30Z",
+    "Severity": "MODERATE",
+    "Summary": "Apache Zeppelin has a path traversal vulnerability",
+    "UpdatedAt": "2026-12-31T00:07:39Z",
+    "WithdrawnAt": "",
+    "CVSS": {
+      "Score": 6.5,
+      "VectorString": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+    }
+  },
+  "Versions": [
+    {
+      "FirstPatchedVersion": {
+        "Identifier": "0.12.1"
+      },
+      "VulnerableVersionRange": "\u003e= 0.9.0, \u003c 0.12.1"
+    }
+  ]
+}
